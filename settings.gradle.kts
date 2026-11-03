@@ -24,3 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "EmailGame"
 include(":app")
+include(":common")
+include(":designsystem")
+include(":home")

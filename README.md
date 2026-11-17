@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/logo.svg" width="128" alt="Logo de EmailGame"></p>
+
 # EmailGame
 
 ## Autores

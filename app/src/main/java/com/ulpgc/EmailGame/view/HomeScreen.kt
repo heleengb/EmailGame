@@ -13,7 +13,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.view.minigames.MiniGame
 
 /**
@@ -39,7 +41,7 @@ fun HomeScreen(
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("EmailGame", style = MaterialTheme.typography.headlineLarge)
+        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
 
         Button(onClick = onPlayEmailGame, modifier = Modifier.fillMaxWidth()) {
             Text("Jugar: crea tu email")

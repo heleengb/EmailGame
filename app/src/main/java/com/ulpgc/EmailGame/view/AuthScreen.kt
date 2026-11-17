@@ -19,10 +19,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.viewmodel.AuthMode
 import com.ulpgc.EmailGame.viewmodel.AuthViewModel
 
@@ -42,7 +44,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("EmailGame", style = MaterialTheme.typography.headlineLarge)
+        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
         Text(
             if (isRegister) "Crea tu cuenta" else "Inicia sesión",
             style = MaterialTheme.typography.titleMedium,

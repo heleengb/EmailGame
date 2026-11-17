@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!--
+    Logo de EmailGame. Lienzo de 108x108 = tamaño de un icono adaptativo de Android.
+    Las mismas formas y colores están en app/src/main/res/drawable/ic_launcher_*.xml
+  -->
+  <defs>
+    <radialGradient id="bg" cx="54" cy="44" r="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E2556"/>
+      <stop offset="1" stop-color="#110D22"/>
+    </radialGradient>
+    <linearGradient id="side" x1="27" y1="27" x2="81" y2="81" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7A5AD8"/>
+      <stop offset="1" stop-color="#3E2A85"/>
+    </linearGradient>
+    <linearGradient id="face" x1="30" y1="27" x2="78" y2="81" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6DCFF"/>
+      <stop offset="0.5" stop-color="#B9A2F6"/>
+      <stop offset="1" stop-color="#8C6CE6"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="54" y1="27" x2="54" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="button" cx="52" cy="52" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9CCFF"/>
+      <stop offset="1" stop-color="#8466DE"/>
+    </radialGradient>
+    <radialGradient id="sphere" cx="75.5" cy="32" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F1EBFF"/>
+      <stop offset="0.45" stop-color="#A88BF0"/>
+      <stop offset="1" stop-color="#4A3299"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="23" y1="66" x2="35" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E2D6FF"/>
+      <stop offset="1" stop-color="#6A4CC8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="108" height="108" fill="url(#bg)"/>
+
+  <!-- Todo el primer plano, reducido para caber en la zona segura del icono -->
+  <g transform="translate(55 54) scale(0.86) translate(-54 -54)">
+
+    <!-- Cruceta inclinada -->
+    <g transform="rotate(16 54 54)">
+      <!-- Grosor 3D: copias desplazadas en tono oscuro -->
+      <g fill="url(#side)">
+        <path id="cross" d="M50,27H58A5,5 0 0 1 63,32V42A3,3 0 0 0 66,45H76A5,5 0 0 1 81,50V58A5,5 0 0 1 76,63H66A3,3 0 0 0 63,66V76A5,5 0 0 1 58,81H50A5,5 0 0 1 45,76V66A3,3 0 0 0 42,63H32A5,5 0 0 1 27,58V50A5,5 0 0 1 32,45H42A3,3 0 0 0 45,42V32A5,5 0 0 1 50,27Z" transform="translate(-3.2 5)"/>
+        <use href="#cross" transform="translate(0.8 -1.25)"/>
+        <use href="#cross" transform="translate(1.6 -2.5)"/>
+        <use href="#cross" transform="translate(2.4 -3.75)"/>
+      </g>
+      <!-- Cara superior -->
+      <path d="M50,27H58A5,5 0 0 1 63,32V42A3,3 0 0 0 66,45H76A5,5 0 0 1 81,50V58A5,5 0 0 1 76,63H66A3,3 0 0 0 63,66V76A5,5 0 0 1 58,81H50A5,5 0 0 1 45,76V66A3,3 0 0 0 42,63H32A5,5 0 0 1 27,58V50A5,5 0 0 1 32,45H42A3,3 0 0 0 45,42V32A5,5 0 0 1 50,27Z"
+            fill="url(#face)" stroke="#F4EEFF" stroke-opacity="0.6" stroke-width="0.8"/>
+      <!-- Brillo (efecto cristal) -->
+      <path d="M50,29H58A3,3 0 0 1 61,32V40H47V32A3,3 0 0 1 50,29Z" fill="url(#gloss)"/>
+      <path d="M30,48H40V52H29V50A2,2 0 0 1 30,48Z" fill="#FFFFFF" fill-opacity="0.35"/>
+      <!-- Botón central -->
+      <circle cx="53.2" cy="55.6" r="6.5" fill="#5B40B0" fill-opacity="0.6"/>
+      <circle cx="54" cy="54" r="6" fill="url(#button)" stroke="#F4EEFF" stroke-opacity="0.5" stroke-width="0.6"/>
+      <circle cx="52" cy="51.8" r="2" fill="#FFFFFF" fill-opacity="0.55"/>
+    </g>
+
+    <!-- Esfera (arriba a la derecha) -->
+    <circle cx="77.5" cy="34" r="5.8" fill="url(#sphere)"/>
+    <circle cx="75.7" cy="32" r="1.6" fill="#FFFFFF" fill-opacity="0.7"/>
+
+    <!-- Anillo (abajo a la izquierda) -->
+    <ellipse cx="29" cy="71" rx="5.6" ry="3.7" transform="rotate(-25 29 71)"
+             fill="none" stroke="url(#ring)" stroke-width="2.6"/>
+  </g>
+</svg>

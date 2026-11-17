@@ -1,16 +1,17 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services) // lee app/google-services.json
 }
 
 android {
-    namespace = "com.example.emailgame"
+    namespace = "com.ulpgc.EmailGame"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.emailgame"
+        applicationId = "com.ulpgc.EmailGame"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -40,6 +41,7 @@ dependencies {
     // Módulos del proyecto. La app es la ÚNICA que conoce a todos.
     implementation(project(":core:common"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:data"))
     implementation(project(":feature:home"))
     implementation(project(":feature:emailgame"))
 

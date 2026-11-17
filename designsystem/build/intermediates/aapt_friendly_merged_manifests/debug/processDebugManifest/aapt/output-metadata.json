@@ -4,7 +4,7 @@
     "type": "AAPT_FRIENDLY_MERGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.example.emailgame.core.designsystem",
+  "applicationId": "com.ulpgc.EmailGame.core.designsystem",
   "variantName": "debug",
   "elements": [
     {

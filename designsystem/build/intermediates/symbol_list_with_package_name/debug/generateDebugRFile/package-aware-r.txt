@@ -1,1 +1,1 @@
-com.example.emailgame.core.designsystem
+com.ulpgc.EmailGame.core.designsystem

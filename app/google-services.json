@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "811492034568",
+    "project_id": "emailgame-872f8",
+    "storage_bucket": "emailgame-872f8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:811492034568:android:050814a7aa3a3dae40a9bd",
+        "android_client_info": {
+          "package_name": "com.ulpgc.EmailGame"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAdnmvj9bHM0aK-wEeCUzaZhtvF1AY_7YM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

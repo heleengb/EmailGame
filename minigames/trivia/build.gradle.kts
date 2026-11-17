@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.emailgame.minigames.trivia"
+    namespace = "com.ulpgc.EmailGame.minigames.trivia"
     compileSdk {
         version = release(37)
     }

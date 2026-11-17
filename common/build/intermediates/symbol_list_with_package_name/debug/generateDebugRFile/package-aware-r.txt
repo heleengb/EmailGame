@@ -1,1 +1,1 @@
-com.example.emailgame.core.common
+com.ulpgc.EmailGame.core.common

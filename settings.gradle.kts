@@ -34,6 +34,7 @@ include(":app")
 // core: cosas compartidas por todos (NO puede depender de feature ni minigames)
 include(":core:common")
 include(":core:designsystem")
+include(":core:data")          // modelos + repositorios (Firebase)
 
 // feature: las partes principales de la app
 include(":feature:home")

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.emailgame.feature.emailgame"
+    namespace = "com.ulpgc.EmailGame.feature.emailgame"
     compileSdk {
         version = release(37)
     }

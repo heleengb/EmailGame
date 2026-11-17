@@ -1,1 +1,1 @@
-com.example.emailgame.feature.home
+com.ulpgc.EmailGame.feature.home

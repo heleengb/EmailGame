@@ -28,6 +28,7 @@ La app sigue la arquitectura **MVVM (Model, View, ViewModel)**. Todo el código 
 | Lenguaje | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Estado | `ViewModel` + `StateFlow` |
+| Navegación | Navigation Compose |
 | Backend | Firebase (Authentication + Cloud Firestore) |
 | Build | Gradle (Kotlin DSL) + *version catalog* (`gradle/libs.versions.toml`) |
 | SDK | `minSdk 26`, `targetSdk 37` |
@@ -36,7 +37,7 @@ La app sigue la arquitectura **MVVM (Model, View, ViewModel)**. Todo el código 
 
 ```
 app/src/main/java/com/ulpgc/EmailGame/
-├── MainActivity.kt            → Punto de entrada y navegación entre pantallas
+├── MainActivity.kt            → Punto de entrada: aplica el tema y carga la navegación
 │
 ├── model/                     → M: datos y lógica de negocio
 │   ├── User.kt, Score.kt
@@ -45,11 +46,14 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   └── trivia/                  → Preguntas de la trivia
 │
 ├── viewmodel/                 → VM: estado de cada pantalla y reacción a eventos
+│   ├── AuthViewModel.kt
 │   ├── EmailGameViewModel.kt
 │   └── TriviaViewModel.kt
 │
 └── view/                      → V: pantallas (Composables). Solo pintan
+    ├── navigation/              → Rutas (Routes.kt) y mapa de navegación (AppNavHost.kt)
     ├── theme/                   → Colores, tipografía y tema
+    ├── AuthScreen.kt            → Inicio de sesión y registro
     ├── HomeScreen.kt
     ├── EmailGameScreen.kt
     └── minigames/               → Contrato MiniGame, registro y pantallas de cada minijuego
@@ -71,6 +75,12 @@ View ──evento──▶ ViewModel ──llamada──▶ Model (Repository) �
   └──── UiState ─────┘
 ```
 
+### Navegación
+
+Todas las rutas están en `view/navigation/Routes.kt`, y `view/navigation/AppNavHost.kt` indica qué pantalla corresponde a cada una (como `app.routes.ts` en Angular). Sin sesión iniciada, la app muestra `AUTH`; con sesión, `HOME`. Al iniciar o cerrar sesión cambia de pantalla automáticamente.
+
+Para añadir una pantalla: se declara su ruta en `Routes.kt` y su `composable(...)` en `AppNavHost.kt`.
+
 ### Base de datos (Cloud Firestore)
 
 ```
@@ -90,6 +100,5 @@ Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuaci�
 
 ### Pendiente
 
-- Pantalla de **inicio de sesión y registro**.
 - Pantalla de **puntuaciones** (ranking con amigos).
 - Pantalla de **ajustes del usuario**.

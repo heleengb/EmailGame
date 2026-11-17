@@ -34,9 +34,4 @@ class TriviaViewModel : ViewModel() {
             )
         }
     }
-
-    /** Vuelve a empezar (para la próxima vez que se juegue). */
-    fun restart() {
-        _uiState.value = TriviaUiState()
-    }
 }

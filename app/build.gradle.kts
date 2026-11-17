@@ -44,8 +44,9 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.kotlinx.coroutines.play.services) // permite usar await() con Firebase
 
-    // ViewModel en Compose + iconos
+    // ViewModel en Compose, navegación entre pantallas e iconos
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.compose.material.icons.core)
 
     implementation(platform(libs.androidx.compose.bom))

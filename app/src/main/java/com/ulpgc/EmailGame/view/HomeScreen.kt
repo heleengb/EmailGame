@@ -2,6 +2,7 @@ package com.ulpgc.EmailGame.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -9,6 +10,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -22,12 +24,14 @@ import com.ulpgc.EmailGame.view.minigames.MiniGame
  *
  * @param onPlayEmailGame se llama al pulsar el botón del juego principal.
  * @param onPlayMiniGame se llama al pulsar un minijuego.
+ * @param onLogout se llama al pulsar "Cerrar sesión".
  */
 @Composable
 fun HomeScreen(
     miniGames: List<MiniGame>,
     onPlayEmailGame: () -> Unit,
     onPlayMiniGame: (MiniGame) -> Unit,
+    onLogout: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -56,6 +60,12 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        TextButton(onClick = onLogout, modifier = Modifier.fillMaxWidth()) {
+            Text("Cerrar sesión")
         }
     }
 }

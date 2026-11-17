@@ -53,11 +53,7 @@ fun TriviaScreen(
             Text("¡Terminado!", style = MaterialTheme.typography.headlineMedium)
             Text("Has acertado ${state.score} de ${state.totalQuestions}")
             Button(
-                onClick = {
-                    val score = state.score
-                    viewModel.restart()
-                    onFinish(score)
-                },
+                onClick = { onFinish(state.score) },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Volver al menú")

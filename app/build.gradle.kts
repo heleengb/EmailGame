@@ -38,15 +38,15 @@ android {
 }
 
 dependencies {
-    // Módulos del proyecto. La app es la ÚNICA que conoce a todos.
-    implementation(project(":core:common"))
-    implementation(project(":core:designsystem"))
-    implementation(project(":core:data"))
-    implementation(project(":feature:home"))
-    implementation(project(":feature:emailgame"))
+    // Firebase (lo usa la capa Model: model/repository/)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.kotlinx.coroutines.play.services) // permite usar await() con Firebase
 
-    // Minijuegos (uno por línea; borra la línea para quitar el minijuego)
-    implementation(project(":minigames:trivia"))
+    // ViewModel en Compose + iconos
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.compose.material.icons.core)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

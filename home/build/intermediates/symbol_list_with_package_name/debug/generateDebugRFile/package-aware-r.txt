@@ -1,1 +1,0 @@
-com.ulpgc.EmailGame.feature.home

@@ -19,11 +19,7 @@ La app se organiza en estas vistas:
 
 ## Arquitectura
 
-> El proyecto está en una fase inicial. Lo que sigue describe la arquitectura que ya se ve en el código y las piezas que todavía faltan.
-
-### Resumen
-
-EmailGame usa una **arquitectura modular por funcionalidades** (*multi-module, feature-based*), inspirada en la guía oficial de Android y en el proyecto de referencia *Now in Android*. Cada parte de la app vive en su propio módulo de Gradle. La interfaz se construye con **Jetpack Compose**, y en las pantallas con lógica se aplica el patrón **MVVM** con **flujo de datos unidireccional** (UDF).
+La app sigue la arquitectura **MVVM (Model, View, ViewModel)**. Todo el código está en un único módulo (`app`), organizado en una carpeta por capa.
 
 ### Stack tecnológico
 
@@ -32,78 +28,68 @@ EmailGame usa una **arquitectura modular por funcionalidades** (*multi-module, f
 | Lenguaje | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Estado | `ViewModel` + `StateFlow` |
+| Backend | Firebase (Authentication + Cloud Firestore) |
 | Build | Gradle (Kotlin DSL) + *version catalog* (`gradle/libs.versions.toml`) |
 | SDK | `minSdk 26`, `targetSdk 37` |
 
-### Estructura de módulos
+### Estructura
 
 ```
-:app                    → Punto de entrada. Une todos los módulos y gestiona la navegación.
+app/src/main/java/com/ulpgc/EmailGame/
+├── MainActivity.kt            → Punto de entrada y navegación entre pantallas
 │
-├── :core
-│   ├── :core:common        → Código compartido y contratos (interfaz MiniGame).
-│   └── :core:designsystem  → Tema, colores y tipografía comunes.
+├── model/                     → M: datos y lógica de negocio
+│   ├── User.kt, Score.kt
+│   ├── repository/              → Acceso a Firebase (Auth, usuarios, puntuaciones)
+│   ├── emailgame/               → Reglas del juego del email
+│   └── trivia/                  → Preguntas de la trivia
 │
-├── :feature
-│   ├── :feature:home       → Menú principal.
-│   └── :feature:emailgame  → Juego principal "crea tu email" (MVVM).
+├── viewmodel/                 → VM: estado de cada pantalla y reacción a eventos
+│   ├── EmailGameViewModel.kt
+│   └── TriviaViewModel.kt
 │
-└── :minigames
-    └── :minigames:trivia   → Minijuego de preguntas (plantilla para nuevos minijuegos).
+└── view/                      → V: pantallas (Composables). Solo pintan
+    ├── theme/                   → Colores, tipografía y tema
+    ├── HomeScreen.kt
+    ├── EmailGameScreen.kt
+    └── minigames/               → Contrato MiniGame, registro y pantallas de cada minijuego
 ```
 
-### Reglas de dependencia
+### Responsabilidad de cada capa
 
-Las dependencias siguen una sola dirección:
+| Capa | Qué hace | Equivalente en Spring + Angular |
+|---|---|---|
+| **Model** | Clases de datos, reglas de negocio y repositorios que leen y escriben en Firebase | Entity, DTO, Repository y Service |
+| **ViewModel** | Guarda el estado de la pantalla (`UiState`), recibe eventos de la View y llama al Model | `component.ts` |
+| **View** | Pinta el estado y avisa al ViewModel de lo que hace el usuario. No tiene lógica | `component.html` |
+
+El flujo es unidireccional: la View envía eventos al ViewModel, el ViewModel actualiza su `StateFlow` y la View se vuelve a pintar automáticamente.
 
 ```
-            :app
-     ┌───────┼──────────┐
-     ▼       ▼          ▼
- :feature:*  :minigames:*
-     │            │
-     └─────┬──────┘
-           ▼
-        :core:*
+View ──evento──▶ ViewModel ──llamada──▶ Model (Repository) ──▶ Firebase
+  ▲                  │
+  └──── UiState ─────┘
 ```
 
-- `:core` no depende de ningún otro módulo del proyecto.
-- `:feature:*` y `:minigames:*` solo dependen de `:core`. No se conocen entre sí.
-- `:app` es el único módulo que conoce a todos y los conecta.
+### Base de datos (Cloud Firestore)
 
-Así cada funcionalidad queda aislada: se puede modificar o eliminar sin afectar al resto, y los módulos compilan en paralelo.
+```
+users/{uid}                      → name, email, createdAt
+users/{uid}/friends/{friendUid}  → since
+scores/{uid}_{gameId}            → uid, gameId, points, updatedAt   (mejor puntuación)
+```
 
-### Minijuegos como *plugins*
+### Añadir un minijuego
 
-Los minijuegos funcionan como piezas intercambiables:
+1. **Model**: sus datos y reglas en `model/<juego>/`.
+2. **ViewModel**: `viewmodel/<Juego>ViewModel.kt`.
+3. **View**: su pantalla y un `object` que implemente `MiniGame` en `view/minigames/<juego>/`.
+4. Añadirlo a la lista de `view/minigames/MiniGameRegistry.kt`.
 
-1. **Contrato**: `core/common/.../minigame/MiniGame.kt` define la interfaz que todo minijuego debe implementar (`id`, `title`, `description` y un `@Composable Content(onFinish: (score) -> Unit)`).
-2. **Implementación**: cada minijuego vive en su propio módulo dentro de `minigames/` y expone un único `object` que implementa `MiniGame`. El resto de su código es `internal`.
-3. **Registro**: `app/.../MiniGameRegistry.kt` contiene la lista `allMiniGames`. Es el único sitio donde se nombra cada minijuego.
-4. **Consumo**: `HomeScreen` recibe la lista de minijuegos y los pinta sin saber cuáles son. Al terminar, el minijuego devuelve la puntuación con `onFinish(score)`.
+Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuación en Firebase.
 
-Para **añadir un minijuego**: copiar `minigames/trivia`, cambiar el package y los datos y registrarlo en `settings.gradle.kts`, `app/build.gradle.kts` y `MiniGameRegistry.kt`.
+### Pendiente
 
-### Capa de presentación (MVVM + UDF)
-
-En `:feature:emailgame`:
-
-- `GameViewModel` guarda el estado de la pantalla en un `StateFlow<GameUiState>`.
-- La UI (`GameScreen`) observa ese estado y avisa al ViewModel de los eventos (`onTextChanged`).
-- La lógica de dominio (las reglas) está separada en `rules/` mediante la interfaz `Rule`. Así se puede probar con tests unitarios (`EmailRulesTest`).
-
-Los minijuegos sencillos, como `trivia`, guardan su estado directamente en Compose con `rememberSaveable`, sin ViewModel.
-
-### Navegación
-
-Por ahora la navegación es manual. `MainActivity` guarda la pantalla actual en una variable de estado (`rememberSaveable`) y decide con un `when` qué pantalla mostrar. El botón *atrás* siempre vuelve al menú.
-
-### Lo que falta por definir
-
-Con el código actual todavía no se puede definir la arquitectura completa. Faltan:
-
-- **Capa de datos**: no hay repositorios, base de datos local (p. ej. Room) ni conexión a un backend. Será necesaria para guardar puntuaciones, usuarios y amigos (ver el `TODO` en `MainActivity`).
-- **Capa de dominio**: en un futuro podría añadirse un módulo `:core:domain` con casos de uso (p. ej. "guardar puntuación", "obtener ranking de amigos").
-- **Inyección de dependencias**: no se usa ninguna librería todavía (Hilt o Koin serían opciones habituales).
-- **Vistas pendientes**: aún no existen los módulos de **ajustes** ni de **puntuaciones**. Siguiendo la estructura actual, encajarían como `:feature:settings` y `:feature:scores`.
-- **Navegación**: cuando crezca el número de pantallas, conviene migrar a *Navigation Compose*.
+- Pantalla de **inicio de sesión y registro**.
+- Pantalla de **puntuaciones** (ranking con amigos).
+- Pantalla de **ajustes del usuario**.

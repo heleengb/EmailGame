@@ -23,24 +23,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "EmailGame"
-// ---------------------------------------------------------------
-// MÓDULOS DEL PROYECTO
-// Cada include(...) es una carpeta. ":core:common" = carpeta core/common
-// ---------------------------------------------------------------
 
-// La app: arranca todo y une las piezas
+// Un único módulo. La arquitectura MVVM se organiza por carpetas dentro de app/:
+//   model/  viewmodel/  view/
 include(":app")
-
-// core: cosas compartidas por todos (NO puede depender de feature ni minigames)
-include(":core:common")
-include(":core:designsystem")
-include(":core:data")          // modelos + repositorios (Firebase)
-
-// feature: las partes principales de la app
-include(":feature:home")
-include(":feature:emailgame")
-
-// minigames: cada minijuego en su carpeta.
-// Para BORRAR un minijuego: borra su carpeta, su línea aquí,
-// su línea en app/build.gradle.kts y su línea en MiniGameRegistry.kt
-include(":minigames:trivia")

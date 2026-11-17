@@ -16,10 +16,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
-import com.ulpgc.EmailGame.core.data.repository.ScoreRepository
-import com.ulpgc.EmailGame.core.designsystem.theme.EmailGameTheme
-import com.ulpgc.EmailGame.feature.emailgame.ui.GameScreen
-import com.ulpgc.EmailGame.feature.home.HomeScreen
+import com.ulpgc.EmailGame.model.repository.ScoreRepository
+import com.ulpgc.EmailGame.view.theme.EmailGameTheme
+import com.ulpgc.EmailGame.view.EmailGameScreen
+import com.ulpgc.EmailGame.view.HomeScreen
+import com.ulpgc.EmailGame.view.minigames.allMiniGames
 import kotlinx.coroutines.launch
 
 // Nombres de las pantallas. Un minijuego se guarda como "minigame:<id>".
@@ -76,7 +77,7 @@ private fun AppNavigation(onGameFinished: (gameId: String, score: Int) -> Unit) 
             onPlayMiniGame = { game -> currentScreen = MINIGAME_PREFIX + game.id },
         )
 
-        currentScreen == EMAIL_GAME -> GameScreen()
+        currentScreen == EMAIL_GAME -> EmailGameScreen()
 
         currentScreen.startsWith(MINIGAME_PREFIX) -> {
             val id = currentScreen.removePrefix(MINIGAME_PREFIX)

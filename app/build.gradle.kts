@@ -47,7 +47,7 @@ dependencies {
     // ViewModel en Compose, navegación entre pantallas e iconos
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.compose.material.icons.extended) // todos los iconos de Material (R8 quita los que no se usan)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

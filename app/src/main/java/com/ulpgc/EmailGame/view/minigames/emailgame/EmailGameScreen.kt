@@ -1,4 +1,4 @@
-package com.ulpgc.EmailGame.view
+package com.ulpgc.EmailGame.view.minigames.emailgame
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
@@ -17,11 +17,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ulpgc.EmailGame.view.components.GradientButton
 import com.ulpgc.EmailGame.viewmodel.EmailGameViewModel
 import com.ulpgc.EmailGame.viewmodel.RuleItem
 
+/**
+ * Pantalla del juego "crea tu email".
+ * @param onFinish se llama al pulsar "Terminar", con la puntuación (nº de reglas superadas).
+ */
 @Composable
-fun EmailGameScreen(viewModel: EmailGameViewModel = viewModel()) {
+fun EmailGameScreen(
+    onFinish: (score: Int) -> Unit,
+    viewModel: EmailGameViewModel = viewModel(),
+) {
     val uiState by viewModel.uiState.collectAsState()
 
     Column(
@@ -49,6 +57,10 @@ fun EmailGameScreen(viewModel: EmailGameViewModel = viewModel()) {
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary
             )
+            GradientButton(
+                text = "Terminar",
+                onClick = { onFinish(uiState.activeRules.size) },
+            )
         }
 
         Text(
@@ -70,11 +82,11 @@ fun EmailGameScreen(viewModel: EmailGameViewModel = viewModel()) {
 @Composable
 fun RuleCard(ruleItem: RuleItem) {
     val containerColor by animateColorAsState(
-        if (ruleItem.isMet) Color(0xFFE8F5E9) else Color(0xFFFFEBEE),
+        if (ruleItem.isMet) Color(0xFF15261D) else Color(0xFF2A161B),
         label = "cardBackgroundColor"
     )
     val contentColor by animateColorAsState(
-        if (ruleItem.isMet) Color(0xFF2E7D32) else Color(0xFFC62828),
+        if (ruleItem.isMet) Color(0xFF6EE7A0) else Color(0xFFFF6B81),
         label = "cardContentColor"
     )
 

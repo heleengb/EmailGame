@@ -12,8 +12,9 @@ package com.ulpgc.EmailGame.view.navigation
  */
 object Routes {
     const val AUTH = "auth"
-    const val HOME = "home"
-    const val EMAIL_GAME = "email_game"
+    const val HOME = "home"          // pestaña "Jugar"
+    const val FRIENDS = "friends"    // pestaña "Amigos"
+    const val SETTINGS = "settings"  // pestaña "Ajustes"
 
     /** Ruta con parámetro: el {gameId} se sustituye por el id del minijuego. */
     const val MINIGAME = "minigame/{gameId}"

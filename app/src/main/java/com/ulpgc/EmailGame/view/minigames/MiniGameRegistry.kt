@@ -1,5 +1,6 @@
 package com.ulpgc.EmailGame.view.minigames
 
+import com.ulpgc.EmailGame.view.minigames.emailgame.EmailGame
 import com.ulpgc.EmailGame.view.minigames.trivia.TriviaGame
 
 /**
@@ -10,5 +11,6 @@ import com.ulpgc.EmailGame.view.minigames.trivia.TriviaGame
  *  - Para QUITAR uno: bórralo de aquí y borra sus archivos.
  */
 val allMiniGames: List<MiniGame> = listOf(
+    EmailGame,
     TriviaGame,
 )

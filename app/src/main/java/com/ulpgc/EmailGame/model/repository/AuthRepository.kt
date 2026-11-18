@@ -55,6 +55,14 @@ class AuthRepository(
         auth.signInWithEmailAndPassword(email, password).await()
     }
 
+    /**
+     * Envía un correo para restablecer la contraseña.
+     * Por seguridad, Firebase no dice si el email existe: siempre "va bien".
+     */
+    suspend fun sendPasswordReset(email: String): Result<Unit> = authCall {
+        auth.sendPasswordResetEmail(email).await()
+    }
+
     fun logout() {
         auth.signOut()
     }

@@ -1,22 +1,34 @@
 package com.ulpgc.EmailGame.view.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ulpgc.EmailGame.view.AuthScreen
-import com.ulpgc.EmailGame.view.EmailGameScreen
+import com.ulpgc.EmailGame.view.FriendsScreen
 import com.ulpgc.EmailGame.view.HomeScreen
+import com.ulpgc.EmailGame.view.SettingsScreen
+import com.ulpgc.EmailGame.view.components.MainBottomBar
+import com.ulpgc.EmailGame.view.components.MainTab
 import com.ulpgc.EmailGame.view.minigames.allMiniGames
+import com.ulpgc.EmailGame.view.theme.Night
 import com.ulpgc.EmailGame.viewmodel.AuthViewModel
+
+/** Pantallas que muestran el pie con las pestañas Ajustes / Jugar / Amigos. */
+private val ROUTES_WITH_BOTTOM_BAR = MainTab.entries.map { it.route }.toSet()
 
 /**
  * Mapa de navegación: qué pantalla se pinta en cada ruta de [Routes].
@@ -34,6 +46,7 @@ fun AppNavHost(
     authViewModel: AuthViewModel = viewModel(),
 ) {
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
     // Pantalla inicial. Se calcula una sola vez, al abrir la app.
     val startDestination = remember { if (isLoggedIn) Routes.HOME else Routes.AUTH }
@@ -49,41 +62,78 @@ fun AppNavHost(
         }
     }
 
-    NavHost(navController = navController, startDestination = startDestination) {
+    Scaffold(
+        containerColor = Night,
+        contentWindowInsets = WindowInsets(0), // los márgenes del sistema ya los pone MainActivity
+        bottomBar = {
+            if (currentRoute in ROUTES_WITH_BOTTOM_BAR) {
+                MainBottomBar(
+                    currentRoute = currentRoute,
+                    onTabSelected = { tab -> navController.navigateToTab(tab.route) },
+                )
+            }
+        },
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = startDestination,
+            modifier = Modifier.padding(padding),
+        ) {
 
-        composable(Routes.AUTH) {
-            AuthScreen(viewModel = authViewModel)
-        }
+            composable(Routes.AUTH) {
+                AuthScreen(viewModel = authViewModel)
+            }
 
-        composable(Routes.HOME) {
-            HomeScreen(
-                miniGames = allMiniGames,
-                onPlayEmailGame = { navController.navigate(Routes.EMAIL_GAME) },
-                onPlayMiniGame = { game -> navController.navigate(Routes.miniGame(game.id)) },
-                onLogout = authViewModel::logout,
-            )
-        }
+            // --- Pestañas del pie ---
 
-        composable(Routes.EMAIL_GAME) {
-            EmailGameScreen()
-        }
+            composable(Routes.HOME) {
+                HomeScreen(
+                    // Modo Arcade: un minijuego al azar
+                    onPlay = { navController.navigate(Routes.miniGame(allMiniGames.random().id)) },
+                    // TODO: abrir la pantalla de selección de modo de juego
+                    onModeClick = {},
+                )
+            }
 
-        composable(
-            route = Routes.MINIGAME,
-            arguments = listOf(navArgument(Routes.ARG_GAME_ID) { type = NavType.StringType }),
-        ) { entry ->
-            val gameId = entry.arguments?.getString(Routes.ARG_GAME_ID)
-            val game = allMiniGames.firstOrNull { it.id == gameId }
+            composable(Routes.FRIENDS) {
+                FriendsScreen()
+            }
 
-            if (game == null) {
-                // Id desconocido: volvemos atrás
-                LaunchedEffect(Unit) { navController.popBackStack() }
-            } else {
-                game.Content(onFinish = { score ->
-                    onGameFinished(game.id, score)
-                    navController.popBackStack()
-                })
+            composable(Routes.SETTINGS) {
+                SettingsScreen(onLogout = authViewModel::logout)
+            }
+
+            // --- Minijuegos (sin pie) ---
+
+            composable(
+                route = Routes.MINIGAME,
+                arguments = listOf(navArgument(Routes.ARG_GAME_ID) { type = NavType.StringType }),
+            ) { entry ->
+                val gameId = entry.arguments?.getString(Routes.ARG_GAME_ID)
+                val game = allMiniGames.firstOrNull { it.id == gameId }
+
+                if (game == null) {
+                    // Id desconocido: volvemos atrás
+                    LaunchedEffect(Unit) { navController.popBackStack() }
+                } else {
+                    game.Content(onFinish = { score ->
+                        onGameFinished(game.id, score)
+                        navController.popBackStack()
+                    })
+                }
             }
         }
+    }
+}
+
+/**
+ * Navega a una pestaña del pie sin ir acumulando pantallas en el historial:
+ * pulsar "atrás" desde Ajustes o Amigos vuelve a Jugar, y desde Jugar sale de la app.
+ */
+private fun NavHostController.navigateToTab(route: String) {
+    navigate(route) {
+        popUpTo(Routes.HOME) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
     }
 }

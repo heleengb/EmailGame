@@ -1,32 +1,70 @@
 package com.ulpgc.EmailGame.view
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.view.components.ButtonShape
+import com.ulpgc.EmailGame.view.components.GradientButton
+import com.ulpgc.EmailGame.view.theme.Lavender
+import com.ulpgc.EmailGame.view.theme.Night
+import com.ulpgc.EmailGame.view.theme.NightBorder
+import com.ulpgc.EmailGame.view.theme.NightSurface
+import com.ulpgc.EmailGame.view.theme.TextHint
+import com.ulpgc.EmailGame.view.theme.TextPrimary
+import com.ulpgc.EmailGame.view.theme.TextSecondary
+import com.ulpgc.EmailGame.view.theme.Violet
 import com.ulpgc.EmailGame.viewmodel.AuthMode
 import com.ulpgc.EmailGame.viewmodel.AuthViewModel
+import com.ulpgc.EmailGame.viewmodel.MIN_PASSWORD_LENGTH
+
+private val FieldShape = RoundedCornerShape(14.dp)
 
 /**
  * Pantalla de acceso: iniciar sesión o crear cuenta.
@@ -37,81 +75,249 @@ fun AuthScreen(viewModel: AuthViewModel) {
     val state by viewModel.uiState.collectAsState()
     val isRegister = state.mode == AuthMode.REGISTER
 
-    Column(
+    // Mostrar u ocultar la contraseña es algo puramente visual: se guarda aquí, no en el ViewModel
+    var showPassword by rememberSaveable { mutableStateOf(false) }
+
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .background(Night)
+            .background(topGlow()),
     ) {
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
-        Text(
-            if (isRegister) "Crea tu cuenta" else "Inicia sesión",
-            style = MaterialTheme.typography.titleMedium,
-        )
-
-        // El nombre solo se pide al registrarse
-        if (isRegister) {
-            OutlinedTextField(
-                value = state.name,
-                onValueChange = viewModel::onNameChange,
-                label = { Text("Nombre") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight) // ocupa toda la pantalla para poder empujar el pie abajo
+                .padding(horizontal = 24.dp, vertical = 16.dp),
+        ) {
+            // --- Cabecera: nombre y logo ---
+            Spacer(Modifier.height(24.dp))
+            Text(
+                stringResource(R.string.app_name),
+                style = MaterialTheme.typography.displaySmall,
+                color = TextPrimary,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-        }
-
-        OutlinedTextField(
-            value = state.email,
-            onValueChange = viewModel::onEmailChange,
-            label = { Text("Email") },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Email,
-                imeAction = ImeAction.Next,
-            ),
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        OutlinedTextField(
-            value = state.password,
-            onValueChange = viewModel::onPasswordChange,
-            label = { Text("Contraseña") },
-            singleLine = true,
-            visualTransformation = PasswordVisualTransformation(), // muestra •••••
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Password,
-                imeAction = ImeAction.Done,
-            ),
-            keyboardActions = KeyboardActions(onDone = { viewModel.onSubmit() }),
-            supportingText = if (isRegister) {
-                { Text("Mínimo 6 caracteres") }
-            } else null,
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        state.error?.let { error ->
-            Text(error, color = MaterialTheme.colorScheme.error)
-        }
-
-        Button(
-            onClick = viewModel::onSubmit,
-            enabled = state.canSubmit,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            if (state.isLoading) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-            } else {
-                Text(if (isRegister) "Crear cuenta" else "Entrar")
-            }
-        }
-
-        TextButton(onClick = viewModel::onToggleMode, enabled = !state.isLoading) {
-            Text(
-                if (isRegister) "¿Ya tienes cuenta? Inicia sesión"
-                else "¿No tienes cuenta? Regístrate"
+            Image(
+                painter = painterResource(R.drawable.ic_launcher_foreground),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(150.dp)
+                    .align(Alignment.CenterHorizontally),
             )
+
+            // --- Título ---
+            Text(
+                if (isRegister) "Crea tu cuenta" else "Inicia sesión",
+                style = MaterialTheme.typography.headlineLarge,
+                color = TextPrimary,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                if (isRegister) "Elige tu nick. Empieza el pique." else "Tus récords y tus amigos te esperan.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextSecondary,
+            )
+            Spacer(Modifier.height(24.dp))
+
+            // --- Campos ---
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                if (isRegister) {
+                    AuthField(
+                        label = "Nickname",
+                        value = state.name,
+                        onValueChange = viewModel::onNameChange,
+                        placeholder = "Elige tu nickname",
+                    )
+                }
+                AuthField(
+                    label = "Correo electrónico",
+                    value = state.email,
+                    onValueChange = viewModel::onEmailChange,
+                    placeholder = "tu@correo.com",
+                    keyboardType = KeyboardType.Email,
+                )
+                AuthField(
+                    label = "Contraseña",
+                    value = state.password,
+                    onValueChange = viewModel::onPasswordChange,
+                    placeholder = if (isRegister) "Crea una contraseña" else "Introduce tu contraseña",
+                    keyboardType = KeyboardType.Password,
+                    imeAction = ImeAction.Done,
+                    onDone = viewModel::onSubmit,
+                    visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailing = {
+                        TextButton(onClick = { showPassword = !showPassword }) {
+                            Text(
+                                if (showPassword) "Ocultar" else "Ver",
+                                color = Lavender,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    },
+                )
+            }
+
+            if (isRegister) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "Usa al menos $MIN_PASSWORD_LENGTH caracteres.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary,
+                )
+            } else {
+                TextButton(
+                    onClick = viewModel::onForgotPassword,
+                    enabled = !state.isLoading,
+                    modifier = Modifier.align(Alignment.End),
+                ) {
+                    Text(
+                        "He olvidado la contraseña",
+                        color = Lavender,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+
+            // --- Mensajes ---
+            state.error?.let { Message(it, MaterialTheme.colorScheme.error) }
+            state.info?.let { Message(it, Lavender) }
+            Spacer(Modifier.height(16.dp))
+
+            // --- Botones ---
+            GradientButton(
+                text = if (isRegister) "Crear cuenta" else "Iniciar sesión",
+                onClick = viewModel::onSubmit,
+                enabled = state.canSubmit,
+                isLoading = state.isLoading,
+            )
+            Spacer(Modifier.height(16.dp))
+            OutlinedButton(
+                onClick = viewModel::onToggleMode,
+                enabled = !state.isLoading,
+                shape = ButtonShape,
+                border = BorderStroke(1.dp, NightBorder),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = TextSecondary),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+            ) {
+                if (isRegister) {
+                    Text(
+                        "Ya tengo una cuenta creada",
+                        color = Lavender,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                } else {
+                    Text(
+                        buildAnnotatedString {
+                            append("¿No tienes cuenta? ")
+                            withStyle(SpanStyle(color = Lavender, fontWeight = FontWeight.SemiBold)) {
+                                append("Regístrate")
+                            }
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+
+            // --- Pie (abajo del todo) ---
+            Spacer(Modifier.weight(1f).heightIn(min = 24.dp))
+            if (isRegister) {
+                Text(
+                    buildAnnotatedString {
+                        append("Al crear tu cuenta, aceptas los ")
+                        withStyle(SpanStyle(color = Lavender)) { append("Términos de uso") }
+                        append("\ny la ")
+                        withStyle(SpanStyle(color = Lavender)) { append("Política de privacidad") }
+                        append(".")
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                Text(
+                    "¿Lograrás superar a tus amigos?",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.height(8.dp))
         }
     }
+}
+
+/** Resplandor morado suave detrás del logo. */
+@Composable
+private fun topGlow(): Brush {
+    val density = LocalDensity.current
+    return with(density) {
+        Brush.radialGradient(
+            colors = listOf(Violet.copy(alpha = 0.18f), Color.Transparent),
+            center = Offset(x = 200.dp.toPx(), y = 160.dp.toPx()),
+            radius = 320.dp.toPx(),
+        )
+    }
+}
+
+/** Campo de texto con la etiqueta encima, como en el diseño. */
+@Composable
+private fun AuthField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    imeAction: ImeAction = ImeAction.Next,
+    onDone: () -> Unit = {},
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Medium,
+            color = TextPrimary,
+        )
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            placeholder = { Text(placeholder, color = TextHint) },
+            singleLine = true,
+            shape = FieldShape,
+            visualTransformation = visualTransformation,
+            trailingIcon = trailing,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
+            keyboardActions = KeyboardActions(onDone = { onDone() }),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = NightSurface,
+                unfocusedContainerColor = NightSurface,
+                focusedBorderColor = Lavender,
+                unfocusedBorderColor = NightBorder,
+                cursorColor = Lavender,
+                focusedTextColor = TextPrimary,
+                unfocusedTextColor = TextPrimary,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun Message(text: String, color: Color) {
+    Text(
+        text,
+        color = color,
+        style = MaterialTheme.typography.bodySmall,
+        modifier = Modifier.padding(top = 8.dp),
+    )
 }

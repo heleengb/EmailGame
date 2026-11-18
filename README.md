@@ -45,20 +45,23 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   ├── User.kt, Score.kt
 │   ├── Streak.kt                → Racha de días seguidos jugando
 │   ├── DailyChallenge.kt        → Reto del día
-│   ├── repository/              → Acceso a Firebase (Auth, usuarios, puntuaciones)
+│   ├── PlayerStats.kt           → Puntos de hoy, del mes y totales (para el ranking)
+│   ├── repository/              → Acceso a Firebase (Auth, usuarios, puntuaciones, ranking)
 │   ├── emailgame/               → Reglas del juego del email
 │   └── trivia/                  → Preguntas de la trivia
 │
 ├── viewmodel/                 → VM: estado de cada pantalla y reacción a eventos
 │   ├── AuthViewModel.kt
 │   ├── HomeViewModel.kt
+│   ├── FriendsViewModel.kt
+│   ├── SettingsViewModel.kt
 │   ├── EmailGameViewModel.kt
 │   └── TriviaViewModel.kt
 │
 └── view/                      → V: pantallas (Composables). Solo pintan
     ├── navigation/              → Rutas (Routes.kt) y mapa de navegación (AppNavHost.kt)
     ├── theme/                   → Colores, tipografía y tema
-    ├── components/              → Piezas reutilizables (botón con degradado, pie de pestañas)
+    ├── components/              → Piezas reutilizables (botón con degradado, pie de pestañas, selector)
     ├── AuthScreen.kt            → Inicio de sesión y registro
     ├── HomeScreen.kt            → Pestaña "Jugar"
     ├── FriendsScreen.kt         → Pestaña "Amigos"
@@ -91,7 +94,9 @@ Para añadir una pantalla: se declara su ruta en `Routes.kt` y su `composable(..
 ### Base de datos (Cloud Firestore)
 
 ```
-users/{uid}                      → name, email, createdAt, streakDays, streakLastPlayed
+users/{uid}                      → name, email, createdAt,
+                                   streakDays, streakLastPlayed,                       (racha)
+                                   totalPoints, dayKey, dayPoints, monthKey, monthPoints (ranking)
 users/{uid}/friends/{friendUid}  → since
 scores/{uid}_{gameId}            → uid, gameId, points, updatedAt   (mejor puntuación)
 ```
@@ -108,6 +113,6 @@ Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuaci�
 ### Pendiente
 
 - Pantalla de **selección de modo de juego** (botón "Modo Arcade").
-- Contenido de **Amigos** (añadir amigos y ranking).
+- **Añadir amigos** (el ranking ya funciona).
 - Contenido de **Ajustes** (perfil, notificaciones…).
 - **Reto del día** dinámico (ahora es fijo).

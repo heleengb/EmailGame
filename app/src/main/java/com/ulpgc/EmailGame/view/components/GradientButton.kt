@@ -77,8 +77,9 @@ fun GradientButton(
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (icon != null) {
-                        Icon(icon, contentDescription = null, modifier = Modifier.size(28.dp))
-                        Spacer(Modifier.width(12.dp))
+                        // En botones bajos (p. ej. "Añadir amigos") el icono es más pequeño
+                        Icon(icon, contentDescription = null, modifier = Modifier.size(if (height < 56.dp) 20.dp else 28.dp))
+                        Spacer(Modifier.width(if (height < 56.dp) 8.dp else 12.dp))
                     }
                     Text(text, style = textStyle)
                 }

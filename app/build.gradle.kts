@@ -34,6 +34,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true // genera BuildConfig.VERSION_NAME, que se muestra en Ajustes
     }
 }
 

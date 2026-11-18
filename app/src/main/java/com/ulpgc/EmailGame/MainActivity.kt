@@ -28,15 +28,15 @@ class MainActivity : ComponentActivity() {
     private val userRepository = UserRepository()
 
     /**
-     * Al terminar una partida: guarda la puntuación y suma el día a la racha.
+     * Al terminar una partida: guarda la puntuación, suma el día a la racha y los puntos al ranking.
      * Se hace en segundo plano. Si falla (p. ej. sin internet), solo se apunta en el log.
      */
     private fun onGameFinished(gameId: String, score: Int) {
         lifecycleScope.launch {
             runCatching { scoreRepository.saveScore(gameId, score) }
                 .onFailure { Log.w("EmailGame", "No se pudo guardar la puntuación", it) }
-            runCatching { userRepository.recordPlayToday() }
-                .onFailure { Log.w("EmailGame", "No se pudo actualizar la racha", it) }
+            runCatching { userRepository.recordGamePlayed(points = score) }
+                .onFailure { Log.w("EmailGame", "No se pudo actualizar la racha y los puntos", it) }
         }
     }
 

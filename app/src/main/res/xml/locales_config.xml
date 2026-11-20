@@ -3,6 +3,6 @@
      Android 13+ los muestra en Ajustes > Apps > EmailG@me > Idioma.
      Si añadís un idioma (p. ej. values-fr/), añadidlo también aquí. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
-    <locale android:name="es" />
-    <locale android:name="en" />
+    <locale android:name="en" /> <!-- por defecto: values/ -->
+    <locale android:name="es" /> <!-- values-es/ -->
 </locale-config>

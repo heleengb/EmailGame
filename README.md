@@ -118,16 +118,17 @@ Para añadir una pantalla: se declara su ruta en `Routes.kt` y su `composable(..
 
 ### Idiomas
 
-La app está en **español** (por defecto) e **inglés**. No hace falta una librería tipo i18n: Android ya trae su propio sistema de traducciones.
+La app está en **inglés** (por defecto) y **español**. No hace falta una librería tipo i18n: Android ya trae su propio sistema de traducciones.
 
 ```
 app/src/main/res/
-├── values/strings.xml       → español (se usa si el móvil está en un idioma que no tenemos)
-├── values-en/strings.xml    → inglés
+├── values/strings.xml       → inglés (por defecto: se usa si el móvil está en un idioma que no tenemos)
+├── values-es/strings.xml    → español
 └── xml/locales_config.xml   → idiomas disponibles (los muestra Android 13+ en sus ajustes)
 ```
 
-- **Idioma por defecto:** Android elige automáticamente el que mejor encaja con los idiomas configurados en el móvil.
+- **Al abrir la app por primera vez:** Android elige automáticamente según la lista de idiomas del móvil. Si el español está antes que cualquier otro idioma disponible, la app sale en español; si no, en inglés (p. ej. un móvil en francés la ve en inglés).
+- **Por qué el inglés va en `values/`:** Android trata `values/` como "textos para cuando no encaje ningún idioma", no como un idioma concreto. Si el español estuviera ahí, un móvil configurado como *1. Español, 2. Inglés* mostraría la app en inglés, porque solo `values-en/` tendría un idioma que coincide.
 - **Cambiarlo desde la app:** en *Ajustes → Idioma*. Usa la librería **AndroidX AppCompat** (`androidx.appcompat:appcompat`), con `AppCompatDelegate.setApplicationLocales()`, que guarda la elección y funciona en todas las versiones de Android. Por eso `MainActivity` hereda de `AppCompatActivity`.
 - **En el código:** ningún texto se escribe directamente. Las Views usan `stringResource(R.string.clave)` y los ViewModels devuelven un `UiText` (la clave del texto), que la View traduce con `asString()`.
 

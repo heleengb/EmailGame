@@ -1,0 +1,7 @@
+# Saltos de línea fijos por tipo de archivo, sin depender de la configuración de Git de cada uno.
+
+# Scripts de Windows: siempre CRLF al descargarlos (si no, a veces fallan en Windows)
+*.bat text eol=crlf
+
+# Script de Linux/macOS: siempre LF (con CRLF no se puede ejecutar)
+gradlew text eol=lf

@@ -36,6 +36,30 @@ La app sigue la arquitectura **MVVM (Model, View, ViewModel)**. Todo el código 
 | Build | Gradle (Kotlin DSL) + *version catalog* (`gradle/libs.versions.toml`) |
 | SDK | `minSdk 26`, `targetSdk 37` |
 
+### Versiones
+
+Todas las versiones están centralizadas en `gradle/libs.versions.toml` (y la de Gradle en `gradle/wrapper/gradle-wrapper.properties`).
+
+| Componente | Versión |
+|---|---|
+| Gradle | 9.9.2 |
+| Android Gradle Plugin | 9.5.1 |
+| Kotlin | 2.4.21 |
+| Android SDK | `compileSdk 37.1`, `targetSdk 37`, `minSdk 26` (Android 8.0) |
+| Jetpack Compose (BOM) | 2026.11.01 (Compose 1.13.0) |
+| Navigation Compose | 2.10.2 |
+| Lifecycle (ViewModel) | 2.11.1 |
+| Activity Compose | 1.13.0 |
+| Core KTX | 1.19.1 |
+| AppCompat | 1.8.0 |
+| Material Icons | 1.7.8 |
+| Firebase (BoM) | 35.2.0 |
+| Google Services (plugin) | 4.6.0 |
+| Coroutines Play Services | 1.11.0 |
+| JUnit / AndroidX Test JUnit / Espresso | 4.13.2 / 1.3.0 / 3.7.0 |
+
+> Compose 1.13 requiere compilar contra el **Android SDK 37.1**: hay que tenerlo instalado (*Android Studio → SDK Manager → Android SDK Platform 37.1*).
+
 ### Estructura
 
 ```

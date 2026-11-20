@@ -7,7 +7,10 @@ plugins {
 android {
     namespace = "com.ulpgc.EmailGame"
     compileSdk {
-        version = release(37)
+        // 37.1: lo exige Compose 1.13 (BOM 2026.11.01)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {

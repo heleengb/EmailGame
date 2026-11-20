@@ -1,5 +1,6 @@
 package com.ulpgc.EmailGame.view.minigames
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 
 /**
@@ -16,11 +17,13 @@ interface MiniGame {
     /** Identificador único, sin espacios. Ej: "trivia" */
     val id: String
 
-    /** Nombre que se muestra en el menú. Ej: "Trivia del email" */
-    val title: String
+    /** Nombre del minijuego (clave de strings.xml). */
+    @get:StringRes
+    val titleRes: Int
 
-    /** Frase corta que explica de qué va. */
-    val description: String
+    /** Frase corta que explica de qué va (clave de strings.xml). */
+    @get:StringRes
+    val descriptionRes: Int
 
     /**
      * La pantalla del minijuego.

@@ -2,9 +2,9 @@ package com.ulpgc.EmailGame
 
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -22,7 +22,8 @@ import kotlinx.coroutines.launch
  * Punto de entrada de la app (la abre Android al pulsar el icono, ver AndroidManifest.xml).
  * Aplica el tema y carga la navegación. Las rutas están en view/navigation/.
  */
-class MainActivity : ComponentActivity() {
+// AppCompatActivity (y no ComponentActivity) para poder cambiar el idioma de la app
+class MainActivity : AppCompatActivity() {
 
     private val scoreRepository = ScoreRepository()
     private val userRepository = UserRepository()

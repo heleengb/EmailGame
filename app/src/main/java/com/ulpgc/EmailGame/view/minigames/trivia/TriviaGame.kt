@@ -1,6 +1,7 @@
 package com.ulpgc.EmailGame.view.minigames.trivia
 
 import androidx.compose.runtime.Composable
+import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.view.minigames.MiniGame
 
 /**
@@ -13,8 +14,8 @@ import com.ulpgc.EmailGame.view.minigames.MiniGame
  */
 object TriviaGame : MiniGame {
     override val id = "trivia"
-    override val title = "Trivia del email"
-    override val description = "¿Cuánto sabes sobre el correo electrónico?"
+    override val titleRes = R.string.game_trivia_title
+    override val descriptionRes = R.string.game_trivia_description
 
     @Composable
     override fun Content(onFinish: (score: Int) -> Unit) {

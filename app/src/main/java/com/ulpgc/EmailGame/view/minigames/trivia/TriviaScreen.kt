@@ -1,5 +1,7 @@
 package com.ulpgc.EmailGame.view.minigames.trivia
 
+import androidx.compose.ui.res.stringResource
+import com.ulpgc.EmailGame.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,28 +37,28 @@ fun TriviaScreen(
         if (question != null) {
             // --- Pregunta actual ---
             Text(
-                "Pregunta ${state.questionIndex + 1} de ${state.totalQuestions}",
+                stringResource(R.string.trivia_question_count, state.questionIndex + 1, state.totalQuestions),
                 style = MaterialTheme.typography.labelLarge
             )
-            Text(question.text, style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(question.text), style = MaterialTheme.typography.titleLarge)
 
             question.options.forEachIndexed { index, option ->
                 OutlinedButton(
                     onClick = { viewModel.onAnswer(index) },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(option)
+                    Text(stringResource(option))
                 }
             }
         } else {
             // --- Resultado final ---
-            Text("¡Terminado!", style = MaterialTheme.typography.headlineMedium)
-            Text("Has acertado ${state.score} de ${state.totalQuestions}")
+            Text(stringResource(R.string.trivia_finished), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.trivia_result, state.score, state.totalQuestions))
             Button(
                 onClick = { onFinish(state.score) },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Volver al menú")
+                Text(stringResource(R.string.trivia_back_to_menu))
             }
         }
     }

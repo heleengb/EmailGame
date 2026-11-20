@@ -1,6 +1,7 @@
 package com.ulpgc.EmailGame.view.minigames.emailgame
 
 import androidx.compose.runtime.Composable
+import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.view.minigames.MiniGame
 
 /**
@@ -12,8 +13,8 @@ import com.ulpgc.EmailGame.view.minigames.MiniGame
  */
 object EmailGame : MiniGame {
     override val id = "email"
-    override val title = "Crea tu email"
-    override val description = "Inventa un correo que cumpla todas las reglas."
+    override val titleRes = R.string.game_email_title
+    override val descriptionRes = R.string.game_email_description
 
     @Composable
     override fun Content(onFinish: (score: Int) -> Unit) {

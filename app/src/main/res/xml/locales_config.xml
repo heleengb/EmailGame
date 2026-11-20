@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idiomas en los que está traducida la app.
+     Android 13+ los muestra en Ajustes > Apps > EmailG@me > Idioma.
+     Si añadís un idioma (p. ej. values-fr/), añadidlo también aquí. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="es" />
+    <locale android:name="en" />
+</locale-config>

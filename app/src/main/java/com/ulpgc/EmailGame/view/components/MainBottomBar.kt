@@ -1,5 +1,8 @@
 package com.ulpgc.EmailGame.view.components
 
+import androidx.compose.ui.res.stringResource
+import com.ulpgc.EmailGame.R
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -35,10 +38,10 @@ import com.ulpgc.EmailGame.view.theme.SelectedTab
 import com.ulpgc.EmailGame.view.theme.TextSecondary
 
 /** Las pestañas del pie, en el orden en que se muestran. */
-enum class MainTab(val route: String, val label: String, val icon: ImageVector) {
-    SETTINGS(Routes.SETTINGS, "Ajustes", Icons.Outlined.Settings),
-    PLAY(Routes.HOME, "Jugar", Icons.Outlined.SportsEsports),
-    FRIENDS(Routes.FRIENDS, "Amigos", Icons.Outlined.People),
+enum class MainTab(val route: String, @StringRes val labelRes: Int, val icon: ImageVector) {
+    SETTINGS(Routes.SETTINGS, R.string.tab_settings, Icons.Outlined.Settings),
+    PLAY(Routes.HOME, R.string.tab_play, Icons.Outlined.SportsEsports),
+    FRIENDS(Routes.FRIENDS, R.string.tab_friends, Icons.Outlined.People),
 }
 
 /**
@@ -83,7 +86,7 @@ private fun TabItem(tab: MainTab, selected: Boolean, onClick: () -> Unit, modifi
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(tab.icon, contentDescription = null, tint = color, modifier = Modifier.size(24.dp))
             Text(
-                tab.label,
+                stringResource(tab.labelRes),
                 color = color,
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,

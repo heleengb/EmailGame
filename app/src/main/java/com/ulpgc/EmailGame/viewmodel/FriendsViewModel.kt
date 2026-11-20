@@ -2,6 +2,7 @@ package com.ulpgc.EmailGame.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.model.RankingEntry
 import com.ulpgc.EmailGame.model.RankingPeriod
 import com.ulpgc.EmailGame.model.repository.AuthRepository
@@ -22,7 +23,8 @@ enum class RankingScope { FRIENDS, GLOBAL }
 data class RankingRow(
     val position: Int,
     val name: String,
-    val subtitle: String,
+    /** ID público del jugador (en tu fila se muestra "Tu perfil"). */
+    val publicId: String,
     val points: Int,
     val isMe: Boolean,
 )
@@ -35,8 +37,8 @@ data class FriendsUiState(
     val rows: List<RankingRow> = emptyList(),
     val friendCount: Int = 0,
     /** Frase de ánimo bajo la tabla (p. ej. "A 210 puntos del top 3"). */
-    val motivation: String? = null,
-    val error: String? = null,
+    val motivation: UiText? = null,
+    val error: UiText? = null,
 )
 
 class FriendsViewModel(
@@ -90,7 +92,7 @@ class FriendsViewModel(
                 throw e
             } catch (e: Exception) {
                 _uiState.update {
-                    it.copy(isLoading = false, error = "No se ha podido cargar la clasificación. Revisa tu conexión.")
+                    it.copy(isLoading = false, error = UiText.Res(R.string.friends_load_error))
                 }
             }
         }
@@ -103,24 +105,23 @@ private fun List<RankingEntry>.toRows(myUid: String): List<RankingRow> =
         RankingRow(
             position = index + 1,
             name = entry.user.name.ifBlank { entry.user.email.substringBefore("@") },
-            subtitle = if (isMe) "Tu perfil" else entry.user.publicId,
+            publicId = entry.user.publicId,
             points = entry.points,
             isMe = isMe,
         )
     }
 
 /** Frase de ánimo según la posición del usuario. */
-private fun motivationFor(entries: List<RankingEntry>, myUid: String, scope: RankingScope): String {
+private fun motivationFor(entries: List<RankingEntry>, myUid: String, scope: RankingScope): UiText {
     val myIndex = entries.indexOfFirst { it.user.uid == myUid }
     return when {
-        scope == RankingScope.FRIENDS && entries.size <= 1 -> "Añade amigos para empezar el pique."
-        myIndex == -1 -> "Juega para entrar en la clasificación."
-        myIndex == 0 -> "¡Vas primero! Defiende tu puesto."
-        myIndex <= 2 -> "¡Estás en el top 3! A por el primer puesto."
+        scope == RankingScope.FRIENDS && entries.size <= 1 -> UiText.Res(R.string.motivation_add_friends)
+        myIndex == -1 -> UiText.Res(R.string.motivation_play_to_enter)
+        myIndex == 0 -> UiText.Res(R.string.motivation_first)
+        myIndex <= 2 -> UiText.Res(R.string.motivation_top3)
         else -> when (val gap = entries[2].points - entries[myIndex].points) {
-            0 -> "¡Empatado con el 3.º! Una partida más y entras en el top 3."
-            1 -> "A 1 punto del top 3. ¡Tú puedes!"
-            else -> "A $gap puntos del top 3. ¡Tú puedes!"
+            0 -> UiText.Res(R.string.motivation_tied_third)
+            else -> UiText.Plural(R.plurals.motivation_gap, gap)
         }
     }
 }

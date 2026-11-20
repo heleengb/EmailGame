@@ -1,5 +1,10 @@
 package com.ulpgc.EmailGame.view
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import com.ulpgc.EmailGame.view.components.asString
+import com.ulpgc.EmailGame.R
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -82,13 +87,13 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
                 options = RankingScope.entries,
                 selected = state.scope,
                 onSelect = viewModel::onScopeChange,
-                label = { if (it == RankingScope.FRIENDS) "Amigos" else "Global" },
+                label = { stringResource(if (it == RankingScope.FRIENDS) R.string.friends_scope_friends else R.string.friends_scope_global) },
                 modifier = Modifier
                     .weight(1f)
                     .height(48.dp),
             )
             GradientButton(
-                text = "Añadir amigos",
+                text = stringResource(R.string.friends_add),
                 icon = Icons.Outlined.PersonAddAlt,
                 onClick = { /* TODO: añadir amigos */ },
                 height = 48.dp,
@@ -101,18 +106,18 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
         Spacer(Modifier.height(20.dp))
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
-                if (state.scope == RankingScope.FRIENDS) "Amigos" else "Global",
+                stringResource(if (state.scope == RankingScope.FRIENDS) R.string.friends_scope_friends else R.string.friends_scope_global),
                 style = MaterialTheme.typography.displaySmall,
                 color = TextPrimary,
             )
-            Text("Pequeños juegos. Grandes piques.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            Text(stringResource(R.string.slogan), style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
         }
 
         // --- Clasificación ---
         Spacer(Modifier.height(20.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(
-                "CLASIFICACIÓN",
+                stringResource(R.string.friends_ranking),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 2.sp,
@@ -127,7 +132,7 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
         // --- Frase de ánimo ---
         state.motivation?.takeIf { !state.isLoading && state.error == null }?.let {
             Spacer(Modifier.height(16.dp))
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = Lavender, textAlign = TextAlign.Center)
+            Text(it.asString(), style = MaterialTheme.typography.bodyMedium, color = Lavender, textAlign = TextAlign.Center)
         }
 
         // --- Día | Mes | Histórico ---
@@ -138,9 +143,9 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
             onSelect = viewModel::onPeriodChange,
             label = {
                 when (it) {
-                    RankingPeriod.DAY -> "Día"
-                    RankingPeriod.MONTH -> "Mes"
-                    RankingPeriod.ALL_TIME -> "Histórico"
+                    RankingPeriod.DAY -> stringResource(R.string.period_day)
+                    RankingPeriod.MONTH -> stringResource(R.string.period_month)
+                    RankingPeriod.ALL_TIME -> stringResource(R.string.period_all_time)
                 }
             },
             modifier = Modifier
@@ -149,11 +154,13 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            when (state.period) {
-                RankingPeriod.DAY -> "Puntos sumados hoy"
-                RankingPeriod.MONTH -> "Puntos sumados este mes"
-                RankingPeriod.ALL_TIME -> "Puntos sumados desde siempre"
-            },
+            stringResource(
+                when (state.period) {
+                    RankingPeriod.DAY -> R.string.period_day_caption
+                    RankingPeriod.MONTH -> R.string.period_month_caption
+                    RankingPeriod.ALL_TIME -> R.string.period_all_time_caption
+                }
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = TextSecondary,
         )
@@ -161,13 +168,12 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
     }
 }
 
+@Composable
 private fun countLabel(state: FriendsUiState): String = when (state.scope) {
-    RankingScope.FRIENDS -> when (state.friendCount) {
-        0 -> "Solo tú"
-        1 -> "1 amigo + tú"
-        else -> "${state.friendCount} amigos + tú"
-    }
-    RankingScope.GLOBAL -> "Top ${state.rows.size}"
+    RankingScope.FRIENDS ->
+        if (state.friendCount == 0) stringResource(R.string.friends_only_you)
+        else pluralStringResource(R.plurals.friends_count, state.friendCount, state.friendCount)
+    RankingScope.GLOBAL -> stringResource(R.string.friends_global_top, state.rows.size)
 }
 
 @Composable
@@ -182,8 +188,8 @@ private fun RankingTable(state: FriendsUiState) {
         // Cabecera
         Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
             HeaderText("#", Modifier.width(36.dp))
-            HeaderText("JUGADOR", Modifier.weight(1f))
-            HeaderText("PUNTOS")
+            HeaderText(stringResource(R.string.friends_col_player), Modifier.weight(1f))
+            HeaderText(stringResource(R.string.friends_col_points))
         }
         HorizontalDivider(color = NightBorder)
 
@@ -191,8 +197,8 @@ private fun RankingTable(state: FriendsUiState) {
             state.isLoading -> Box(Modifier.fillMaxWidth().height(160.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = Lavender, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
             }
-            state.error != null -> TableMessage(state.error, MaterialTheme.colorScheme.error)
-            state.rows.isEmpty() -> TableMessage("Todavía nadie ha sumado puntos en este periodo.", TextSecondary)
+            state.error != null -> TableMessage(state.error.asString(), MaterialTheme.colorScheme.error)
+            state.rows.isEmpty() -> TableMessage(stringResource(R.string.friends_empty), TextSecondary)
             else -> state.rows.forEachIndexed { index, row ->
                 if (index > 0) HorizontalDivider(color = NightBorder)
                 PlayerRow(row)
@@ -265,7 +271,7 @@ private fun PlayerRow(row: RankingRow) {
                     if (row.isMe) {
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            "TÚ",
+                            stringResource(R.string.friends_you_badge),
                             color = Lavender,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
@@ -277,7 +283,7 @@ private fun PlayerRow(row: RankingRow) {
                     }
                 }
                 Text(
-                    row.subtitle,
+                    if (row.isMe) stringResource(R.string.friends_your_profile) else row.publicId,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (row.isMe) Lavender else TextSecondary,
                 )
@@ -290,11 +296,15 @@ private fun PlayerRow(row: RankingRow) {
                     fontSize = 20.sp,
                     color = if (row.isMe) Lavender else TextPrimary,
                 )
-                Text("pts", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                Text(stringResource(R.string.friends_points_unit), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
             }
         }
     }
 }
 
-/** 2480 -> "2.480" (separador de miles con punto, también para números de 4 cifras). */
-private fun formatPoints(points: Int): String = String.format(Locale.GERMANY, "%,d", points)
+/** 2480 -> "2.480" en español, "2,480" en inglés (separador de miles según el idioma de la app). */
+@Composable
+private fun formatPoints(points: Int): String {
+    val locale = LocalConfiguration.current.locales[0] // se actualiza solo al cambiar de idioma
+    return String.format(locale, "%,d", points)
+}

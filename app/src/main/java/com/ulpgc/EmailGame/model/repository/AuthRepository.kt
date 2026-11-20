@@ -1,5 +1,8 @@
 package com.ulpgc.EmailGame.model.repository
 
+import androidx.annotation.StringRes
+import com.ulpgc.EmailGame.R
+
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
@@ -20,8 +23,7 @@ import kotlinx.coroutines.tasks.await
  *
  * login() y register() devuelven un Result:
  *  - éxito  -> Result.success(Unit)
- *  - fallo  -> Result.failure(...) con un mensaje en español listo para mostrar
- *              (result.exceptionOrNull()?.message)
+ *  - fallo  -> Result.failure(AuthException) con la clave del mensaje a mostrar (messageRes)
  */
 class AuthRepository(
     private val auth: FirebaseAuth = FirebaseAuth.getInstance(),
@@ -75,16 +77,24 @@ class AuthRepository(
         } catch (e: CancellationException) {
             throw e // la corrutina se canceló (p. ej. se cerró la pantalla): no es un error
         } catch (e: Exception) {
-            Result.failure(Exception(e.toUserMessage(), e))
+            Result.failure(AuthException(e.toMessageRes(), e))
         }
 }
 
-private fun Exception.toUserMessage(): String = when (this) {
-    is FirebaseAuthWeakPasswordException -> "La contraseña debe tener al menos 6 caracteres."
-    is FirebaseAuthUserCollisionException -> "Ya existe una cuenta con ese email."
-    is FirebaseAuthInvalidUserException -> "No existe ninguna cuenta con ese email."
-    is FirebaseAuthInvalidCredentialsException -> "Email o contraseña incorrectos."
-    is FirebaseNetworkException -> "Sin conexión a internet."
-    is FirebaseTooManyRequestsException -> "Demasiados intentos. Espera un momento y vuelve a probar."
-    else -> "Algo ha salido mal. Inténtalo de nuevo."
+/**
+ * Error de acceso con un mensaje comprensible para el usuario.
+ * [messageRes] es la clave del mensaje en strings.xml (así se traduce al idioma de la app).
+ */
+class AuthException(@StringRes val messageRes: Int, cause: Throwable) : Exception(cause)
+
+/** Traduce los errores técnicos de Firebase a mensajes para el usuario. */
+@StringRes
+private fun Exception.toMessageRes(): Int = when (this) {
+    is FirebaseAuthWeakPasswordException -> R.string.error_weak_password
+    is FirebaseAuthUserCollisionException -> R.string.error_email_in_use
+    is FirebaseAuthInvalidUserException -> R.string.error_user_not_found
+    is FirebaseAuthInvalidCredentialsException -> R.string.error_wrong_credentials
+    is FirebaseNetworkException -> R.string.error_no_connection
+    is FirebaseTooManyRequestsException -> R.string.error_too_many_requests
+    else -> R.string.error_generic
 }

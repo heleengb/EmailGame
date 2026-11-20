@@ -1,3 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">EmailG@me</string>
+    <!-- Textos de la app en ESPAÑOL (idioma por defecto).
+         Las traducciones están en values-en/strings.xml (inglés). -->
+    <string name="app_name" translatable="false">EmailG@me</string>
+
+    <!-- Acceso (inicio de sesión y registro) -->
+    <string name="auth_title_login">Inicia sesión</string>
+    <string name="auth_title_register">Crea tu cuenta</string>
+    <string name="auth_subtitle_login">Tus récords y tus amigos te esperan.</string>
+    <string name="auth_subtitle_register">Elige tu nick. Empieza el pique.</string>
+    <string name="auth_nickname_label">Nickname</string>
+    <string name="auth_nickname_placeholder">Elige tu nickname</string>
+    <string name="auth_email_label">Correo electrónico</string>
+    <string name="auth_email_placeholder">tu@correo.com</string>
+    <string name="auth_password_label">Contraseña</string>
+    <string name="auth_password_placeholder_login">Introduce tu contraseña</string>
+    <string name="auth_password_placeholder_register">Crea una contraseña</string>
+    <string name="auth_password_show">Ver</string>
+    <string name="auth_password_hide">Ocultar</string>
+    <string name="auth_password_hint">Usa al menos %1$d caracteres.</string>
+    <string name="auth_forgot_password">He olvidado la contraseña</string>
+    <string name="auth_button_login">Iniciar sesión</string>
+    <string name="auth_button_register">Crear cuenta</string>
+    <string name="auth_have_account">Ya tengo una cuenta creada</string>
+    <string name="auth_no_account">¿No tienes cuenta?</string>
+    <string name="auth_sign_up">Regístrate</string>
+    <string name="auth_terms_prefix">Al crear tu cuenta, aceptas los</string>
+    <string name="auth_terms">Términos de uso</string>
+    <string name="auth_terms_middle">y la</string>
+    <string name="auth_privacy">Política de privacidad</string>
+    <string name="auth_footer">¿Lograrás superar a tus amigos?</string>
+
+    <!-- Mensajes de error y aviso -->
+    <string name="error_invalid_email">Introduce un correo electrónico válido.</string>
+    <string name="error_password_too_short">La contraseña debe tener al menos %1$d caracteres.</string>
+    <string name="error_forgot_needs_email">Escribe tu correo electrónico arriba y vuelve a pulsar.</string>
+    <string name="info_reset_email_sent">Si existe una cuenta con ese correo, te hemos enviado un enlace para cambiar la contraseña.</string>
+    <string name="error_weak_password">La contraseña debe tener al menos 6 caracteres.</string>
+    <string name="error_email_in_use">Ya existe una cuenta con ese email.</string>
+    <string name="error_user_not_found">No existe ninguna cuenta con ese email.</string>
+    <string name="error_wrong_credentials">Email o contraseña incorrectos.</string>
+    <string name="error_no_connection">Sin conexión a internet.</string>
+    <string name="error_too_many_requests">Demasiados intentos. Espera un momento y vuelve a probar.</string>
+    <string name="error_generic">Algo ha salido mal. Inténtalo de nuevo.</string>
+
+    <!-- Comunes -->
+    <string name="slogan">Pequeños juegos. Grandes piques.</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="tab_play">Jugar</string>
+    <string name="tab_friends">Amigos</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- Pantalla principal (Jugar) -->
+    <string name="home_tagline">UN MOMENTO. MIL PARTIDAS.</string>
+    <string name="home_play">Jugar</string>
+    <string name="home_play_caption">Partidas rápidas · Diversión sin límites</string>
+    <string name="home_mode_arcade">MODO ARCADE</string>
+    <string name="home_daily_challenge">RETO DEL DÍA</string>
+    <string name="home_hours_left">%1$d h restantes</string>
+    <string name="home_challenge_reward">Supera el reto y gana %1$d puntos.</string>
+    <string name="challenge_three_wins">¿Tres victorias seguidas?</string>
+
+    <!-- Ajustes -->
+    <string name="settings_header">%1$s / TU ESPACIO</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_username">Nombre de usuario</string>
+    <string name="settings_user_id">ID de usuario · %1$s</string>
+    <string name="settings_copy_id">Copiar ID</string>
+    <string name="settings_edit">Editar</string>
+    <string name="settings_preferences">PREFERENCIAS</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_sounds">Sonidos</string>
+    <string name="settings_social">MEJOR EN COMPAÑÍA</string>
+    <string name="settings_invite">Invitar amigos</string>
+    <string name="settings_feedback">Enviar feedback</string>
+    <string name="settings_about">ACERCA DE %1$s</string>
+    <string name="settings_terms">Términos y condiciones</string>
+    <string name="settings_version">Versión de la app</string>
+    <string name="settings_logout">Cerrar sesión</string>
+    <string name="language_dialog_title">Elige el idioma</string>
+    <string name="language_system">Idioma del sistema</string>
+
+    <!-- Los nombres de los idiomas se escriben siempre en su propio idioma -->
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_english" translatable="false">English</string>
+
+    <!-- Amigos -->
+    <string name="friends_scope_friends">Amigos</string>
+    <string name="friends_scope_global">Global</string>
+    <string name="friends_add">Añadir amigos</string>
+    <string name="friends_ranking">CLASIFICACIÓN</string>
+    <string name="friends_only_you">Solo tú</string>
+    <string name="friends_global_top">Top %1$d</string>
+    <string name="friends_col_player">JUGADOR</string>
+    <string name="friends_col_points">PUNTOS</string>
+    <string name="friends_empty">Todavía nadie ha sumado puntos en este periodo.</string>
+    <string name="friends_you_badge">TÚ</string>
+    <string name="friends_points_unit">pts</string>
+    <string name="friends_your_profile">Tu perfil</string>
+    <string name="friends_load_error">No se ha podido cargar la clasificación. Revisa tu conexión.</string>
+    <string name="period_day">Día</string>
+    <string name="period_month">Mes</string>
+    <string name="period_all_time">Histórico</string>
+    <string name="period_day_caption">Puntos sumados hoy</string>
+    <string name="period_month_caption">Puntos sumados este mes</string>
+    <string name="period_all_time_caption">Puntos sumados desde siempre</string>
+    <string name="motivation_add_friends">Añade amigos para empezar el pique.</string>
+    <string name="motivation_play_to_enter">Juega para entrar en la clasificación.</string>
+    <string name="motivation_first">¡Vas primero! Defiende tu puesto.</string>
+    <string name="motivation_top3">¡Estás en el top 3! A por el primer puesto.</string>
+    <string name="motivation_tied_third">¡Empatado con el 3.º! Una partida más y entras en el top 3.</string>
+
+    <!-- Minijuegos -->
+    <string name="game_email_title">Crea tu email</string>
+    <string name="game_email_description">Inventa un correo que cumpla todas las reglas.</string>
+    <string name="game_trivia_title">Trivia del email</string>
+    <string name="game_trivia_description">¿Cuánto sabes sobre el correo electrónico?</string>
+
+    <!-- Juego: crea tu email -->
+    <string name="email_game_title">Configura tu correo</string>
+    <string name="email_game_hint">Introduce tu email…</string>
+    <string name="email_game_completed">¡Lo has conseguido! Has superado todos los desafíos.</string>
+    <string name="email_game_finish">Terminar</string>
+    <string name="email_game_active_rules">Desafíos activos (%1$d/%2$d):</string>
+    <string name="rule_min_length">Tu correo debe tener al menos 8 caracteres.</string>
+    <string name="rule_number">Debe incluir al menos un número.</string>
+    <string name="rule_uppercase">Debe incluir al menos una letra mayúscula.</string>
+    <string name="rule_at">Debe contener exactamente una @.</string>
+
+    <!-- Juego: trivia -->
+    <string name="trivia_question_count">Pregunta %1$d de %2$d</string>
+    <string name="trivia_finished">¡Terminado!</string>
+    <string name="trivia_result">Has acertado %1$d de %2$d</string>
+    <string name="trivia_back_to_menu">Volver al menú</string>
+    <string name="trivia_q1">¿Qué símbolo separa el usuario del dominio en un email?</string>
+    <string name="trivia_q1_a" translatable="false">#</string>
+    <string name="trivia_q1_b" translatable="false">\@</string>
+    <string name="trivia_q1_c" translatable="false">&amp;</string>
+    <string name="trivia_q2">¿Cuál de estos es un dominio válido?</string>
+    <string name="trivia_q2_a" translatable="false">gmail..com</string>
+    <string name="trivia_q2_b">mi correo.com</string>
+    <string name="trivia_q2_c">ejemplo.com</string>
+    <string name="trivia_q3">¿Puede un email contener números?</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+
+    <!-- Textos que cambian según la cantidad (1 día / 2 días) -->
+    <plurals name="streak_days">
+        <item quantity="one">%d día</item>
+        <item quantity="many">%d días</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <plurals name="friends_count">
+        <item quantity="one">%d amigo + tú</item>
+        <item quantity="many">%d amigos + tú</item>
+        <item quantity="other">%d amigos + tú</item>
+    </plurals>
+    <plurals name="motivation_gap">
+        <item quantity="one">A %d punto del top 3. ¡Tú puedes!</item>
+        <item quantity="many">A %d puntos del top 3. ¡Tú puedes!</item>
+        <item quantity="other">A %d puntos del top 3. ¡Tú puedes!</item>
+    </plurals>
 </resources>

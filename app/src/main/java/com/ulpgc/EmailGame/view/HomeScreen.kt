@@ -1,5 +1,6 @@
 package com.ulpgc.EmailGame.view
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -105,7 +106,7 @@ fun HomeScreen(
 
             Spacer(Modifier.height(36.dp))
             Text(
-                "UN MOMENTO. MIL PARTIDAS.",
+                stringResource(R.string.home_tagline),
                 style = MaterialTheme.typography.bodySmall,
                 letterSpacing = 3.sp,
                 fontWeight = FontWeight.Medium,
@@ -121,7 +122,7 @@ fun HomeScreen(
                 textAlign = TextAlign.Center,
             )
             Text(
-                "Pequeños juegos. Grandes piques.",
+                stringResource(R.string.slogan),
                 style = MaterialTheme.typography.bodyLarge,
                 color = TextSecondary,
             )
@@ -129,7 +130,7 @@ fun HomeScreen(
             Logo()
 
             GradientButton(
-                text = "Jugar",
+                text = stringResource(R.string.home_play),
                 icon = Icons.Outlined.PlayArrow,
                 onClick = onPlay,
                 height = 64.dp,
@@ -137,7 +138,7 @@ fun HomeScreen(
             )
             Spacer(Modifier.height(16.dp))
             Text(
-                "Partidas rápidas · Diversión sin límites",
+                stringResource(R.string.home_play_caption),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
             )
@@ -166,7 +167,7 @@ private fun TopRow(streakDays: Int, onModeClick: () -> Unit) {
             Icon(Icons.Outlined.GridView, contentDescription = null, tint = Lavender, modifier = Modifier.size(24.dp))
             Spacer(Modifier.width(12.dp))
             Text(
-                "MODO ARCADE",
+                stringResource(R.string.home_mode_arcade),
                 color = Lavender,
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Bold,
@@ -190,7 +191,7 @@ private fun TopRow(streakDays: Int, onModeClick: () -> Unit) {
                 Icon(Icons.Outlined.Bolt, contentDescription = null, tint = Lavender, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(
-                    if (streakDays == 1) "1 día" else "$streakDays días",
+                    pluralStringResource(R.plurals.streak_days, streakDays, streakDays),
                     color = TextPrimary,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
@@ -260,7 +261,7 @@ private fun DailyChallengeCard(state: HomeUiState) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "RETO DEL DÍA",
+                    stringResource(R.string.home_daily_challenge),
                     color = Lavender,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold,
@@ -268,14 +269,14 @@ private fun DailyChallengeCard(state: HomeUiState) {
                     modifier = Modifier.weight(1f),
                 )
                 Text(
-                    "${state.challengeHoursLeft} h restantes",
+                    stringResource(R.string.home_hours_left, state.challengeHoursLeft),
                     color = TextSecondary,
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            Text(state.challenge.title, color = TextPrimary, style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(state.challenge.title), color = TextPrimary, style = MaterialTheme.typography.titleMedium)
             Text(
-                "Supera el reto y gana ${state.challenge.points} puntos.",
+                stringResource(R.string.home_challenge_reward, state.challenge.points),
                 color = TextSecondary,
                 style = MaterialTheme.typography.bodySmall,
             )

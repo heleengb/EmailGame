@@ -1,5 +1,6 @@
 package com.ulpgc.EmailGame.view
 
+import com.ulpgc.EmailGame.view.components.asString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -109,13 +110,13 @@ fun AuthScreen(viewModel: AuthViewModel) {
 
             // --- Título ---
             Text(
-                if (isRegister) "Crea tu cuenta" else "Inicia sesión",
+                stringResource(if (isRegister) R.string.auth_title_register else R.string.auth_title_login),
                 style = MaterialTheme.typography.headlineLarge,
                 color = TextPrimary,
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                if (isRegister) "Elige tu nick. Empieza el pique." else "Tus récords y tus amigos te esperan.",
+                stringResource(if (isRegister) R.string.auth_subtitle_register else R.string.auth_subtitle_login),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary,
             )
@@ -125,24 +126,24 @@ fun AuthScreen(viewModel: AuthViewModel) {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (isRegister) {
                     AuthField(
-                        label = "Nickname",
+                        label = stringResource(R.string.auth_nickname_label),
                         value = state.name,
                         onValueChange = viewModel::onNameChange,
-                        placeholder = "Elige tu nickname",
+                        placeholder = stringResource(R.string.auth_nickname_placeholder),
                     )
                 }
                 AuthField(
-                    label = "Correo electrónico",
+                    label = stringResource(R.string.auth_email_label),
                     value = state.email,
                     onValueChange = viewModel::onEmailChange,
-                    placeholder = "tu@correo.com",
+                    placeholder = stringResource(R.string.auth_email_placeholder),
                     keyboardType = KeyboardType.Email,
                 )
                 AuthField(
-                    label = "Contraseña",
+                    label = stringResource(R.string.auth_password_label),
                     value = state.password,
                     onValueChange = viewModel::onPasswordChange,
-                    placeholder = if (isRegister) "Crea una contraseña" else "Introduce tu contraseña",
+                    placeholder = stringResource(if (isRegister) R.string.auth_password_placeholder_register else R.string.auth_password_placeholder_login),
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done,
                     onDone = viewModel::onSubmit,
@@ -150,7 +151,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
                     trailing = {
                         TextButton(onClick = { showPassword = !showPassword }) {
                             Text(
-                                if (showPassword) "Ocultar" else "Ver",
+                                stringResource(if (showPassword) R.string.auth_password_hide else R.string.auth_password_show),
                                 color = Lavender,
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
@@ -163,7 +164,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
             if (isRegister) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Usa al menos $MIN_PASSWORD_LENGTH caracteres.",
+                    stringResource(R.string.auth_password_hint, MIN_PASSWORD_LENGTH),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary,
                 )
@@ -174,7 +175,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
                     modifier = Modifier.align(Alignment.End),
                 ) {
                     Text(
-                        "He olvidado la contraseña",
+                        stringResource(R.string.auth_forgot_password),
                         color = Lavender,
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
@@ -183,13 +184,13 @@ fun AuthScreen(viewModel: AuthViewModel) {
             }
 
             // --- Mensajes ---
-            state.error?.let { Message(it, MaterialTheme.colorScheme.error) }
-            state.info?.let { Message(it, Lavender) }
+            state.error?.let { Message(it.asString(), MaterialTheme.colorScheme.error) }
+            state.info?.let { Message(it.asString(), Lavender) }
             Spacer(Modifier.height(16.dp))
 
             // --- Botones ---
             GradientButton(
-                text = if (isRegister) "Crear cuenta" else "Iniciar sesión",
+                text = stringResource(if (isRegister) R.string.auth_button_register else R.string.auth_button_login),
                 onClick = viewModel::onSubmit,
                 enabled = state.canSubmit,
                 isLoading = state.isLoading,
@@ -207,7 +208,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
             ) {
                 if (isRegister) {
                     Text(
-                        "Ya tengo una cuenta creada",
+                        stringResource(R.string.auth_have_account),
                         color = Lavender,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
@@ -215,9 +216,9 @@ fun AuthScreen(viewModel: AuthViewModel) {
                 } else {
                     Text(
                         buildAnnotatedString {
-                            append("¿No tienes cuenta? ")
+                            append(stringResource(R.string.auth_no_account) + " ")
                             withStyle(SpanStyle(color = Lavender, fontWeight = FontWeight.SemiBold)) {
-                                append("Regístrate")
+                                append(stringResource(R.string.auth_sign_up))
                             }
                         },
                         style = MaterialTheme.typography.bodyMedium,
@@ -230,10 +231,10 @@ fun AuthScreen(viewModel: AuthViewModel) {
             if (isRegister) {
                 Text(
                     buildAnnotatedString {
-                        append("Al crear tu cuenta, aceptas los ")
-                        withStyle(SpanStyle(color = Lavender)) { append("Términos de uso") }
-                        append("\ny la ")
-                        withStyle(SpanStyle(color = Lavender)) { append("Política de privacidad") }
+                        append(stringResource(R.string.auth_terms_prefix) + " ")
+                        withStyle(SpanStyle(color = Lavender)) { append(stringResource(R.string.auth_terms)) }
+                        append("\n" + stringResource(R.string.auth_terms_middle) + " ")
+                        withStyle(SpanStyle(color = Lavender)) { append(stringResource(R.string.auth_privacy)) }
                         append(".")
                     },
                     style = MaterialTheme.typography.bodySmall,
@@ -243,7 +244,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
                 )
             } else {
                 Text(
-                    "¿Lograrás superar a tus amigos?",
+                    stringResource(R.string.auth_footer),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary,
                     textAlign = TextAlign.Center,

@@ -1,5 +1,10 @@
 package com.ulpgc.EmailGame.view
 
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.TextButton
+import com.ulpgc.EmailGame.model.repository.AppLanguage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -98,8 +103,8 @@ fun SettingsScreen(
         // --- Cabecera ---
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                SectionLabel("${appName.uppercase()} / TU ESPACIO", color = Lavender)
-                Text("Ajustes", style = MaterialTheme.typography.headlineLarge, color = TextPrimary)
+                SectionLabel(stringResource(R.string.settings_header, appName.uppercase()), color = Lavender)
+                Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineLarge, color = TextPrimary)
             }
             Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = Lavender, modifier = Modifier.size(28.dp))
         }
@@ -120,7 +125,7 @@ fun SettingsScreen(
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Nombre de usuario", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                    Text(stringResource(R.string.settings_username), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
                     Text(state.userName, style = MaterialTheme.typography.titleLarge, color = TextPrimary)
                 }
                 SmallIconButton(Icons.Outlined.Edit, onClick = { /* TODO: editar nombre */ })
@@ -130,22 +135,27 @@ fun SettingsScreen(
                 modifier = Modifier.padding(start = 16.dp, end = 8.dp, bottom = 8.dp),
             ) {
                 Text(
-                    "ID de usuario · ${state.userId}",
+                    stringResource(R.string.settings_user_id, state.userId),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary,
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(onClick = { /* TODO: copiar ID al portapapeles */ }) {
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = "Copiar ID", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.settings_copy_id), tint = TextSecondary, modifier = Modifier.size(16.dp))
                 }
             }
         }
 
         // --- Preferencias ---
-        Section("PREFERENCIAS") {
-            SettingsRow(Icons.Outlined.Language, "Idioma", value = state.language, onClick = { /* TODO: elegir idioma */ })
+        Section(stringResource(R.string.settings_preferences)) {
+            SettingsRow(
+                Icons.Outlined.Language,
+                stringResource(R.string.settings_language),
+                value = languageName(state.language),
+                onClick = viewModel::onLanguageClick,
+            )
             RowDivider()
-            SettingsRow(Icons.AutoMirrored.Outlined.VolumeUp, "Sonidos", onClick = { viewModel.onSoundsChange(!state.soundsEnabled) }) {
+            SettingsRow(Icons.AutoMirrored.Outlined.VolumeUp, stringResource(R.string.settings_sounds), onClick = { viewModel.onSoundsChange(!state.soundsEnabled) }) {
                 Switch(
                     checked = state.soundsEnabled,
                     onCheckedChange = viewModel::onSoundsChange,
@@ -159,22 +169,22 @@ fun SettingsScreen(
         }
 
         // --- Compartir ---
-        Section("MEJOR EN COMPAÑÍA") {
-            SettingsRow(Icons.Outlined.PersonAddAlt, "Invitar amigos", onClick = { /* TODO: compartir enlace */ })
+        Section(stringResource(R.string.settings_social)) {
+            SettingsRow(Icons.Outlined.PersonAddAlt, stringResource(R.string.settings_invite), onClick = { /* TODO: compartir enlace */ })
             RowDivider()
-            SettingsRow(Icons.Outlined.ChatBubbleOutline, "Enviar feedback", onClick = { /* TODO: abrir correo o formulario */ })
+            SettingsRow(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.settings_feedback), onClick = { /* TODO: abrir correo o formulario */ })
         }
 
         // --- Acerca de ---
-        Section("ACERCA DE ${appName.uppercase()}") {
+        Section(stringResource(R.string.settings_about, appName.uppercase())) {
             SettingsRow(
                 Icons.Outlined.Description,
-                "Términos y condiciones",
+                stringResource(R.string.settings_terms),
                 trailingIcon = Icons.Outlined.NorthEast,
                 onClick = { /* TODO: abrir la página de términos */ },
             )
             RowDivider()
-            SettingsRow(Icons.Outlined.Info, "Versión de la app", value = state.appVersion, trailingIcon = null)
+            SettingsRow(Icons.Outlined.Info, stringResource(R.string.settings_version), value = state.appVersion, trailingIcon = null)
         }
 
         // --- Cuenta ---
@@ -182,7 +192,7 @@ fun SettingsScreen(
         SettingsCard {
             SettingsRow(
                 Icons.AutoMirrored.Outlined.Logout,
-                "Cerrar sesión",
+                stringResource(R.string.settings_logout),
                 color = MaterialTheme.colorScheme.error,
                 trailingIcon = null,
                 onClick = onLogout,
@@ -190,6 +200,64 @@ fun SettingsScreen(
         }
         Spacer(Modifier.height(16.dp))
     }
+
+    if (state.isLanguagePickerOpen) {
+        LanguagePicker(
+            selected = state.language,
+            onSelect = viewModel::onLanguageSelected,
+            onDismiss = viewModel::onLanguagePickerDismiss,
+        )
+    }
+}
+
+/** Nombre de cada idioma para mostrarlo en pantalla. */
+@Composable
+private fun languageName(language: AppLanguage): String = stringResource(
+    when (language) {
+        AppLanguage.SYSTEM -> R.string.language_system
+        AppLanguage.SPANISH -> R.string.language_spanish
+        AppLanguage.ENGLISH -> R.string.language_english
+    }
+)
+
+/** Ventana para elegir el idioma de la app. */
+@Composable
+private fun LanguagePicker(
+    selected: AppLanguage,
+    onSelect: (AppLanguage) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = NightSurface,
+        title = { Text(stringResource(R.string.language_dialog_title), color = TextPrimary) },
+        text = {
+            Column {
+                AppLanguage.entries.forEach { language ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { onSelect(language) }
+                            .padding(vertical = 4.dp),
+                    ) {
+                        RadioButton(
+                            selected = language == selected,
+                            onClick = { onSelect(language) },
+                            colors = RadioButtonDefaults.colors(selectedColor = Lavender),
+                        )
+                        Text(languageName(language), style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cancel), color = Lavender)
+            }
+        },
+    )
 }
 
 /** Título de sección en mayúsculas con letras separadas. */
@@ -277,6 +345,6 @@ private fun SmallIconButton(icon: ImageVector, onClick: () -> Unit) {
             .background(SelectedTab)
             .clickable(onClick = onClick),
     ) {
-        Icon(icon, contentDescription = "Editar", tint = Lavender, modifier = Modifier.size(18.dp))
+        Icon(icon, contentDescription = stringResource(R.string.settings_edit), tint = Lavender, modifier = Modifier.size(18.dp))
     }
 }

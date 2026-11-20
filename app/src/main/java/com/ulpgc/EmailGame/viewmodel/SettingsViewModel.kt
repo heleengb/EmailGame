@@ -3,6 +3,8 @@ package com.ulpgc.EmailGame.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ulpgc.EmailGame.BuildConfig
+import com.ulpgc.EmailGame.model.repository.AppLanguage
+import com.ulpgc.EmailGame.model.repository.LanguageRepository
 import com.ulpgc.EmailGame.model.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,7 +16,9 @@ import kotlinx.coroutines.launch
 data class SettingsUiState(
     val userName: String = "",
     val userId: String = "",
-    val language: String = "Español",
+    val language: AppLanguage = AppLanguage.SYSTEM,
+    /** true mientras se muestra el selector de idioma. */
+    val isLanguagePickerOpen: Boolean = false,
     val soundsEnabled: Boolean = true,
     val appVersion: String = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
 ) {
@@ -25,9 +29,10 @@ data class SettingsUiState(
 
 class SettingsViewModel(
     private val userRepository: UserRepository = UserRepository(),
+    private val languageRepository: LanguageRepository = LanguageRepository(),
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(SettingsUiState())
+    private val _uiState = MutableStateFlow(SettingsUiState(language = languageRepository.current()))
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
     init {
@@ -41,6 +46,16 @@ class SettingsViewModel(
                 )
             }
         }
+    }
+
+    fun onLanguageClick() = _uiState.update { it.copy(isLanguagePickerOpen = true) }
+
+    fun onLanguagePickerDismiss() = _uiState.update { it.copy(isLanguagePickerOpen = false) }
+
+    /** Cambia el idioma de la app. Android vuelve a dibujar la pantalla con los textos nuevos. */
+    fun onLanguageSelected(language: AppLanguage) {
+        _uiState.update { it.copy(language = language, isLanguagePickerOpen = false) }
+        languageRepository.set(language)
     }
 
     // TODO: guardar la preferencia (p. ej. en DataStore) y usarla al reproducir sonidos

@@ -31,6 +31,7 @@ La app sigue la arquitectura **MVVM (Model, View, ViewModel)**. Todo el código 
 | UI | Jetpack Compose + Material 3 |
 | Estado | `ViewModel` + `StateFlow` |
 | Navegación | Navigation Compose |
+| Idiomas | Recursos de Android (`strings.xml`) + AndroidX AppCompat (`AppCompatDelegate`) |
 | Backend | Firebase (Authentication + Cloud Firestore) |
 | Build | Gradle (Kotlin DSL) + *version catalog* (`gradle/libs.versions.toml`) |
 | SDK | `minSdk 26`, `targetSdk 37` |
@@ -90,6 +91,23 @@ View ──evento──▶ ViewModel ──llamada──▶ Model (Repository) �
 Todas las rutas están en `view/navigation/Routes.kt`, y `view/navigation/AppNavHost.kt` indica qué pantalla corresponde a cada una (como `app.routes.ts` en Angular). Sin sesión iniciada, la app muestra `AUTH`; con sesión, `HOME`. Al iniciar o cerrar sesión cambia de pantalla automáticamente.
 
 Para añadir una pantalla: se declara su ruta en `Routes.kt` y su `composable(...)` en `AppNavHost.kt`.
+
+### Idiomas
+
+La app está en **español** (por defecto) e **inglés**. No hace falta una librería tipo i18n: Android ya trae su propio sistema de traducciones.
+
+```
+app/src/main/res/
+├── values/strings.xml       → español (se usa si el móvil está en un idioma que no tenemos)
+├── values-en/strings.xml    → inglés
+└── xml/locales_config.xml   → idiomas disponibles (los muestra Android 13+ en sus ajustes)
+```
+
+- **Idioma por defecto:** Android elige automáticamente el que mejor encaja con los idiomas configurados en el móvil.
+- **Cambiarlo desde la app:** en *Ajustes → Idioma*. Usa la librería **AndroidX AppCompat** (`androidx.appcompat:appcompat`), con `AppCompatDelegate.setApplicationLocales()`, que guarda la elección y funciona en todas las versiones de Android. Por eso `MainActivity` hereda de `AppCompatActivity`.
+- **En el código:** ningún texto se escribe directamente. Las Views usan `stringResource(R.string.clave)` y los ViewModels devuelven un `UiText` (la clave del texto), que la View traduce con `asString()`.
+
+Para **añadir un idioma** (por ejemplo, francés): crear `values-fr/strings.xml` con las mismas claves, añadir `<locale android:name="fr" />` a `locales_config.xml` y añadir la opción en `AppLanguage` (`model/repository/LanguageRepository.kt`).
 
 ### Base de datos (Cloud Firestore)
 

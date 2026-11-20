@@ -2,6 +2,8 @@ package com.ulpgc.EmailGame.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.model.repository.AuthException
 import com.ulpgc.EmailGame.model.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,9 +29,9 @@ data class AuthUiState(
     val password: String = "",
     val isLoading: Boolean = false,
     /** Mensaje de error (en rojo). */
-    val error: String? = null,
+    val error: UiText? = null,
     /** Mensaje informativo (p. ej. "te hemos enviado un correo"). */
-    val info: String? = null,
+    val info: UiText? = null,
 ) {
     /** El botón solo se activa si los campos necesarios están rellenos. */
     val canSubmit: Boolean
@@ -74,9 +76,9 @@ class AuthViewModel(
 
         val email = state.email.trim()
         val validationError = when {
-            !EMAIL_REGEX.matches(email) -> "Introduce un correo electrónico válido."
+            !EMAIL_REGEX.matches(email) -> UiText.Res(R.string.error_invalid_email)
             state.mode == AuthMode.REGISTER && state.password.length < MIN_PASSWORD_LENGTH ->
-                "La contraseña debe tener al menos $MIN_PASSWORD_LENGTH caracteres."
+                UiText.Res(R.string.error_password_too_short, listOf(MIN_PASSWORD_LENGTH))
             else -> null
         }
         if (validationError != null) {
@@ -93,7 +95,7 @@ class AuthViewModel(
             result
                 // Si va bien, isLoggedIn pasa a true y la app cambia de pantalla sola
                 .onSuccess { _uiState.value = AuthUiState() }
-                .onFailure { e -> _uiState.update { it.copy(isLoading = false, error = e.message) } }
+                .onFailure { e -> _uiState.update { it.copy(isLoading = false, error = e.toUiText()) } }
         }
     }
 
@@ -102,7 +104,7 @@ class AuthViewModel(
         val email = _uiState.value.email.trim()
         if (!EMAIL_REGEX.matches(email)) {
             _uiState.update {
-                it.copy(error = "Escribe tu correo electrónico arriba y vuelve a pulsar.", info = null)
+                it.copy(error = UiText.Res(R.string.error_forgot_needs_email), info = null)
             }
             return
         }
@@ -114,11 +116,11 @@ class AuthViewModel(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            info = "Si existe una cuenta con ese correo, te hemos enviado un enlace para cambiar la contraseña.",
+                            info = UiText.Res(R.string.info_reset_email_sent),
                         )
                     }
                 }
-                .onFailure { e -> _uiState.update { it.copy(isLoading = false, error = e.message) } }
+                .onFailure { e -> _uiState.update { it.copy(isLoading = false, error = e.toUiText()) } }
         }
     }
 
@@ -127,3 +129,7 @@ class AuthViewModel(
         _uiState.value = AuthUiState()
     }
 }
+
+/** El mensaje de un error del repositorio, o uno genérico si no lo conocemos. */
+private fun Throwable.toUiText(): UiText =
+    UiText.Res((this as? AuthException)?.messageRes ?: R.string.error_generic)

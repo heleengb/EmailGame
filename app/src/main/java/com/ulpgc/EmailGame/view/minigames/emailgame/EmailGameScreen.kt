@@ -1,5 +1,7 @@
 package com.ulpgc.EmailGame.view.minigames.emailgame
 
+import androidx.compose.ui.res.stringResource
+import com.ulpgc.EmailGame.R
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -39,32 +41,32 @@ fun EmailGameScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Configura tu Correo",
+            text = stringResource(R.string.email_game_title),
             style = MaterialTheme.typography.headlineMedium
         )
 
         OutlinedTextField(
             value = uiState.currentText,
             onValueChange = { viewModel.onTextChanged(it) },
-            label = { Text("Introduce tu email...") },
+            label = { Text(stringResource(R.string.email_game_hint)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
 
         if (uiState.isGameCompleted) {
             Text(
-                text = "¡Lo has conseguido! Has superado todos los desafíos.",
+                text = stringResource(R.string.email_game_completed),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary
             )
             GradientButton(
-                text = "Terminar",
+                text = stringResource(R.string.email_game_finish),
                 onClick = { onFinish(uiState.activeRules.size) },
             )
         }
 
         Text(
-            text = "Desafíos Activos (${uiState.activeRules.count { it.isMet }}/${uiState.activeRules.size}):",
+            text = stringResource(R.string.email_game_active_rules, uiState.activeRules.count { it.isMet }, uiState.activeRules.size),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -106,7 +108,7 @@ fun RuleCard(ruleItem: RuleItem) {
                 tint = contentColor
             )
             Text(
-                text = ruleItem.rule.description,
+                text = stringResource(ruleItem.rule.descriptionRes),
                 style = MaterialTheme.typography.bodyMedium,
                 color = contentColor
             )

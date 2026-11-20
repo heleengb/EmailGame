@@ -1,13 +1,16 @@
 package com.ulpgc.EmailGame.model
 
-/** El reto del día que aparece en la pantalla principal. */
+import androidx.annotation.StringRes
+import com.ulpgc.EmailGame.R
+
+/** El reto del día que aparece en la pantalla principal. [title] es una clave de strings.xml. */
 data class DailyChallenge(
-    val title: String,
+    @StringRes val title: Int,
     val points: Int,
 )
 
 /** De momento el reto es fijo. Más adelante podrá venir de Firestore y cambiar cada día. */
 val TODAY_CHALLENGE = DailyChallenge(
-    title = "¿Tres victorias seguidas?",
+    title = R.string.challenge_three_wins,
     points = 200,
 )

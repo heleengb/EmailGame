@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Tema base oscuro: evita un destello blanco al abrir la app.
+         Es de AppCompat porque MainActivity es una AppCompatActivity (necesario para cambiar el idioma).
          Los colores de las pantallas están en view/theme/ (Compose). -->
-    <style name="Theme.EmailGame" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.EmailGame" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/night</item>
     </style>
 </resources>

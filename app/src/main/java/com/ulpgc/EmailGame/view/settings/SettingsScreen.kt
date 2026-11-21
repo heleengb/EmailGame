@@ -1,5 +1,6 @@
 package com.ulpgc.EmailGame.view.settings
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.NorthEast
@@ -53,6 +55,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.view.components.ConfirmDialog
+import com.ulpgc.EmailGame.view.components.sendEmail
 import com.ulpgc.EmailGame.view.components.shareText
 import com.ulpgc.EmailGame.view.theme.Lavender
 import com.ulpgc.EmailGame.view.theme.NightBorder
@@ -170,7 +174,11 @@ fun SettingsScreen(
                 onClick = { context.shareText(inviteMessage, inviteTitle) },
             )
             RowDivider()
-            SettingsRow(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.settings_feedback), onClick = { /* TODO: abrir correo o formulario */ })
+            SettingsRow(
+                Icons.Outlined.ChatBubbleOutline,
+                stringResource(R.string.settings_feedback),
+                onClick = { viewModel.onOpenSheet(SettingsSheet.FEEDBACK) },
+            )
         }
 
         // --- Acerca de ---
@@ -210,6 +218,11 @@ fun SettingsScreen(
             audio = state.audio,
             onMusicVolumeChange = viewModel::onMusicVolumeChange,
             onEffectsVolumeChange = viewModel::onEffectsVolumeChange,
+            onDismiss = viewModel::onCloseSheet,
+        )
+        SettingsSheet.FEEDBACK -> FeedbackDialog(
+            appVersion = state.appVersion,
+            userId = state.userId,
             onDismiss = viewModel::onCloseSheet,
         )
         null -> Unit
@@ -303,4 +316,32 @@ private fun SmallIconButton(icon: ImageVector, onClick: () -> Unit) {
     ) {
         Icon(icon, contentDescription = stringResource(R.string.settings_edit), tint = Lavender, modifier = Modifier.size(18.dp))
     }
+}
+
+/**
+ * "Enviar feedback": explica qué va a pasar y, si el usuario acepta, abre su app de correo
+ * con el destinatario, el asunto y unos datos útiles (versión e ID) ya escritos.
+ */
+@Composable
+private fun FeedbackDialog(appVersion: String, userId: String, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val to = stringResource(R.string.feedback_email)
+    val subject = stringResource(R.string.feedback_email_subject)
+    // Deja espacio arriba para que el usuario escriba, y abajo los datos de la app
+    val body = "\n\n\n---\n" + stringResource(R.string.feedback_email_footer, appVersion, userId)
+    val noEmailApp = stringResource(R.string.no_email_app)
+
+    ConfirmDialog(
+        icon = Icons.Outlined.Email,
+        title = stringResource(R.string.settings_feedback),
+        message = stringResource(R.string.feedback_dialog_message),
+        confirmText = stringResource(R.string.feedback_dialog_confirm),
+        onConfirm = {
+            onDismiss()
+            if (!context.sendEmail(to, subject, body)) {
+                Toast.makeText(context, noEmailApp, Toast.LENGTH_LONG).show()
+            }
+        },
+        onDismiss = onDismiss,
+    )
 }

@@ -1,7 +1,9 @@
 package com.ulpgc.EmailGame.view.components
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 
 // Acciones que abren otras apps del móvil (compartir, correo, navegador...).
 // No necesitan pantalla propia: Android muestra la suya.
@@ -16,4 +18,25 @@ fun Context.shareText(text: String, chooserTitle: String) {
         putExtra(Intent.EXTRA_TEXT, text)
     }
     startActivity(Intent.createChooser(send, chooserTitle))
+}
+
+/**
+ * Abre la app de correo con un email ya preparado para [to].
+ * @return false si el móvil no tiene ninguna app de correo.
+ */
+fun Context.sendEmail(to: String, subject: String, body: String): Boolean {
+    val uri = Uri.parse("mailto:" + Uri.encode(to) +
+        "?subject=" + Uri.encode(subject) + "&body=" + Uri.encode(body))
+    val intent = Intent(Intent.ACTION_SENDTO, uri).apply {
+        // Algunas apps de correo leen los datos de aquí en vez de del "mailto:"
+        putExtra(Intent.EXTRA_EMAIL, arrayOf(to))
+        putExtra(Intent.EXTRA_SUBJECT, subject)
+        putExtra(Intent.EXTRA_TEXT, body)
+    }
+    return try {
+        startActivity(intent)
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
+    }
 }

@@ -15,8 +15,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Ventanas que se pueden abrir desde Ajustes. */
-enum class SettingsSheet { LANGUAGE, SOUNDS }
+/** Ventanas que se pueden abrir desde Ajustes (paneles inferiores y diálogos). */
+enum class SettingsSheet { LANGUAGE, SOUNDS, FEEDBACK }
 
 /** Todo lo que la pantalla de ajustes necesita pintar. */
 data class SettingsUiState(

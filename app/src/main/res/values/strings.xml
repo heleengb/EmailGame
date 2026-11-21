@@ -81,6 +81,13 @@
     <string name="invite_chooser_title">Invite a friend</string>
     <string name="invite_message">I challenge you on EmailG@me! 🎮 Small games, big rivalries. Add me with my player ID: %1$s</string>
     <string name="settings_feedback">Send feedback</string>
+    <!-- Email al que llega el feedback. CAMBIADLO por el vuestro -->
+    <string name="feedback_email" translatable="false">feedback@example.com</string>
+    <string name="feedback_dialog_message">Your email app will open so you can tell us what you think of EmailG@me: ideas, bugs or anything else. We read every message!</string>
+    <string name="feedback_dialog_confirm">Write email</string>
+    <string name="feedback_email_subject">EmailG@me feedback</string>
+    <string name="feedback_email_footer">App version: %1$s\nUser ID: %2$s</string>
+    <string name="no_email_app">There is no email app on this device.</string>
     <string name="settings_about">ABOUT %1$s</string>
     <string name="settings_terms">Terms and conditions</string>
     <string name="settings_version">App version</string>

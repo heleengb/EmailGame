@@ -3,6 +3,7 @@ package com.ulpgc.EmailGame.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.model.User
 import com.ulpgc.EmailGame.model.repository.AuthException
 import com.ulpgc.EmailGame.model.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -57,7 +58,10 @@ class AuthViewModel(
 
     // --- Eventos que llegan desde la View ---
 
-    fun onNameChange(value: String) = _uiState.update { it.copy(name = value, error = null, info = null) }
+    fun onNameChange(value: String) {
+        if (value.length > User.NAME_MAX_LENGTH) return // no deja escribir más del máximo
+        _uiState.update { it.copy(name = value, error = null, info = null) }
+    }
     fun onEmailChange(value: String) = _uiState.update { it.copy(email = value, error = null, info = null) }
     fun onPasswordChange(value: String) = _uiState.update { it.copy(password = value, error = null, info = null) }
 
@@ -75,7 +79,10 @@ class AuthViewModel(
         if (!state.canSubmit) return
 
         val email = state.email.trim()
+        val name = User.cleanName(state.name)
         val validationError = when {
+            state.mode == AuthMode.REGISTER && !User.isValidName(name) ->
+                UiText.Res(R.string.error_name_length, listOf(User.NAME_MIN_LENGTH, User.NAME_MAX_LENGTH))
             !EMAIL_REGEX.matches(email) -> UiText.Res(R.string.error_invalid_email)
             state.mode == AuthMode.REGISTER && state.password.length < MIN_PASSWORD_LENGTH ->
                 UiText.Res(R.string.error_password_too_short, listOf(MIN_PASSWORD_LENGTH))
@@ -90,7 +97,7 @@ class AuthViewModel(
         viewModelScope.launch {
             val result = when (state.mode) {
                 AuthMode.LOGIN -> authRepository.login(email, state.password)
-                AuthMode.REGISTER -> authRepository.register(state.name.trim(), email, state.password)
+                AuthMode.REGISTER -> authRepository.register(name, email, state.password)
             }
             result
                 // Si va bien, isLoggedIn pasa a true y la app cambia de pantalla sola

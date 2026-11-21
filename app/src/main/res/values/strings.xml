@@ -12,6 +12,7 @@
     <string name="auth_subtitle_register">Pick your nickname. Let the rivalry begin.</string>
     <string name="auth_nickname_label">Nickname</string>
     <string name="auth_nickname_placeholder">Choose your nickname</string>
+    <string name="auth_nickname_hint">Between %1$d and %2$d characters.</string>
     <string name="auth_email_label">Email</string>
     <string name="auth_email_placeholder">you@email.com</string>
     <string name="auth_password_label">Password</string>
@@ -69,6 +70,12 @@
     <string name="settings_user_id">User ID · %1$s</string>
     <string name="settings_copy_id">Copy ID</string>
     <string name="settings_edit">Edit</string>
+    <string name="edit_name_title">Change your username</string>
+    <string name="edit_name_message">This is how your friends will see you on the leaderboards.</string>
+    <string name="edit_name_placeholder">Your new username</string>
+    <string name="save">Save</string>
+    <string name="error_name_length">Your username must be between %1$d and %2$d characters long.</string>
+    <string name="error_save_failed">Couldn\'t save the changes. Check your connection.</string>
     <string name="settings_preferences">PREFERENCES</string>
     <string name="settings_language">Language</string>
     <string name="settings_sounds">Sounds</string>

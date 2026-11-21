@@ -27,6 +27,13 @@ class UserRepository(
     suspend fun getUser(uid: String): User? =
         db.collection(USERS).document(uid).get().await().toUser()
 
+    /** Cambia el nombre del usuario con sesión iniciada. */
+    suspend fun updateName(name: String) {
+        db.collection(USERS).document(myUid())
+            .set(mapOf("name" to name), SetOptions.merge()) // solo cambia el nombre
+            .await()
+    }
+
     /** Busca un usuario por su email (para añadirlo como amigo). */
     suspend fun findByEmail(email: String): User? =
         db.collection(USERS).whereEqualTo("email", email).limit(1)

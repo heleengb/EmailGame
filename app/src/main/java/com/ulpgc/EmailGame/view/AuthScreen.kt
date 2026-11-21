@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.model.User
 import com.ulpgc.EmailGame.view.components.ButtonShape
 import com.ulpgc.EmailGame.view.components.GradientButton
 import com.ulpgc.EmailGame.view.theme.Lavender
@@ -124,12 +125,17 @@ fun AuthScreen(viewModel: AuthViewModel) {
 
             // --- Campos ---
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                if (isRegister) {
+                if (isRegister) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     AuthField(
                         label = stringResource(R.string.auth_nickname_label),
                         value = state.name,
                         onValueChange = viewModel::onNameChange,
                         placeholder = stringResource(R.string.auth_nickname_placeholder),
+                    )
+                    Text(
+                        stringResource(R.string.auth_nickname_hint, User.NAME_MIN_LENGTH, User.NAME_MAX_LENGTH),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextSecondary,
                     )
                 }
                 AuthField(

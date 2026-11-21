@@ -55,7 +55,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.model.User
 import com.ulpgc.EmailGame.view.components.ConfirmDialog
+import com.ulpgc.EmailGame.view.components.TextInputDialog
+import com.ulpgc.EmailGame.view.components.asString
 import com.ulpgc.EmailGame.view.components.openUrl
 import com.ulpgc.EmailGame.view.components.sendEmail
 import com.ulpgc.EmailGame.view.components.shareText
@@ -133,7 +136,7 @@ fun SettingsScreen(
                     Text(stringResource(R.string.settings_username), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
                     Text(state.userName, style = MaterialTheme.typography.titleLarge, color = TextPrimary)
                 }
-                SmallIconButton(Icons.Outlined.Edit, onClick = { /* TODO: editar nombre */ })
+                SmallIconButton(Icons.Outlined.Edit, onClick = { viewModel.onOpenSheet(SettingsSheet.EDIT_NAME) })
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -227,6 +230,19 @@ fun SettingsScreen(
             onDismiss = viewModel::onCloseSheet,
         )
         SettingsSheet.TERMS -> TermsDialog(onDismiss = viewModel::onCloseSheet)
+        SettingsSheet.EDIT_NAME -> TextInputDialog(
+            icon = Icons.Outlined.Edit,
+            title = stringResource(R.string.edit_name_title),
+            message = stringResource(R.string.edit_name_message),
+            initialValue = state.userName,
+            placeholder = stringResource(R.string.edit_name_placeholder),
+            confirmText = stringResource(R.string.save),
+            onConfirm = viewModel::onSaveName,
+            onDismiss = viewModel::onCloseSheet,
+            maxLength = User.NAME_MAX_LENGTH,
+            error = state.nameError?.asString(),
+            isLoading = state.isSavingName,
+        )
         null -> Unit
     }
 }

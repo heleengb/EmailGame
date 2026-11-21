@@ -9,6 +9,7 @@
     <string name="auth_subtitle_register">Elige tu nick. Empieza el pique.</string>
     <string name="auth_nickname_label">Nickname</string>
     <string name="auth_nickname_placeholder">Elige tu nickname</string>
+    <string name="auth_nickname_hint">Entre %1$d y %2$d caracteres.</string>
     <string name="auth_email_label">Correo electrónico</string>
     <string name="auth_email_placeholder">tu@correo.com</string>
     <string name="auth_password_label">Contraseña</string>
@@ -66,6 +67,12 @@
     <string name="settings_user_id">ID de usuario · %1$s</string>
     <string name="settings_copy_id">Copiar ID</string>
     <string name="settings_edit">Editar</string>
+    <string name="edit_name_title">Cambia tu nombre de usuario</string>
+    <string name="edit_name_message">Así te verán tus amigos en las clasificaciones.</string>
+    <string name="edit_name_placeholder">Tu nuevo nombre</string>
+    <string name="save">Guardar</string>
+    <string name="error_name_length">Tu nombre debe tener entre %1$d y %2$d caracteres.</string>
+    <string name="error_save_failed">No se han podido guardar los cambios. Revisa tu conexión.</string>
     <string name="settings_preferences">PREFERENCIAS</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_sounds">Sonidos</string>

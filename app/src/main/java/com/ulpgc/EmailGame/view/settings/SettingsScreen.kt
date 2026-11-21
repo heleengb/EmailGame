@@ -46,12 +46,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.view.components.shareText
 import com.ulpgc.EmailGame.view.theme.Lavender
 import com.ulpgc.EmailGame.view.theme.NightBorder
 import com.ulpgc.EmailGame.view.theme.NightSurface
@@ -77,6 +79,10 @@ fun SettingsScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val appName = stringResource(R.string.app_name)
+    val context = LocalContext.current
+    // Mensaje para invitar a un amigo (se comparte con WhatsApp, Telegram...)
+    val inviteMessage = stringResource(R.string.invite_message, state.userId)
+    val inviteTitle = stringResource(R.string.invite_chooser_title)
 
     Column(
         modifier = Modifier
@@ -158,7 +164,11 @@ fun SettingsScreen(
 
         // --- Compartir ---
         Section(stringResource(R.string.settings_social)) {
-            SettingsRow(Icons.Outlined.PersonAddAlt, stringResource(R.string.settings_invite), onClick = { /* TODO: compartir enlace */ })
+            SettingsRow(
+                Icons.Outlined.PersonAddAlt,
+                stringResource(R.string.settings_invite),
+                onClick = { context.shareText(inviteMessage, inviteTitle) },
+            )
             RowDivider()
             SettingsRow(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.settings_feedback), onClick = { /* TODO: abrir correo o formulario */ })
         }

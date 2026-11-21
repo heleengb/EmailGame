@@ -78,6 +78,8 @@
     <string name="done">Done</string>
     <string name="settings_social">BETTER TOGETHER</string>
     <string name="settings_invite">Invite friends</string>
+    <string name="invite_chooser_title">Invite a friend</string>
+    <string name="invite_message">I challenge you on EmailG@me! 🎮 Small games, big rivalries. Add me with my player ID: %1$s</string>
     <string name="settings_feedback">Send feedback</string>
     <string name="settings_about">ABOUT %1$s</string>
     <string name="settings_terms">Terms and conditions</string>

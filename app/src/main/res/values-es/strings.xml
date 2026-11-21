@@ -75,6 +75,8 @@
     <string name="done">Listo</string>
     <string name="settings_social">MEJOR EN COMPAÑÍA</string>
     <string name="settings_invite">Invitar amigos</string>
+    <string name="invite_chooser_title">Invitar a un amigo</string>
+    <string name="invite_message">¡Te reto en EmailG@me! 🎮 Pequeños juegos, grandes piques. Agrégame con mi ID de jugador: %1$s</string>
     <string name="settings_feedback">Enviar feedback</string>
     <string name="settings_about">ACERCA DE %1$s</string>
     <string name="settings_terms">Términos y condiciones</string>

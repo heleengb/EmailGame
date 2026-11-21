@@ -1,10 +1,13 @@
 package com.ulpgc.EmailGame.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.ulpgc.EmailGame.BuildConfig
+import com.ulpgc.EmailGame.model.AudioSettings
 import com.ulpgc.EmailGame.model.repository.AppLanguage
 import com.ulpgc.EmailGame.model.repository.LanguageRepository
+import com.ulpgc.EmailGame.model.repository.PreferencesRepository
 import com.ulpgc.EmailGame.model.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -12,14 +15,17 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/** Ventanas que se pueden abrir desde Ajustes. */
+enum class SettingsSheet { LANGUAGE, SOUNDS }
+
 /** Todo lo que la pantalla de ajustes necesita pintar. */
 data class SettingsUiState(
     val userName: String = "",
     val userId: String = "",
     val language: AppLanguage = AppLanguage.SYSTEM,
-    /** true mientras se muestra el selector de idioma. */
-    val isLanguagePickerOpen: Boolean = false,
-    val soundsEnabled: Boolean = true,
+    val audio: AudioSettings = AudioSettings(),
+    /** La ventana abierta ahora mismo, o null si no hay ninguna. */
+    val openSheet: SettingsSheet? = null,
     val appVersion: String = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
 ) {
     /** Letra del avatar: la inicial del nombre. */
@@ -27,10 +33,15 @@ data class SettingsUiState(
         get() = userName.firstOrNull()?.uppercase() ?: "?"
 }
 
-class SettingsViewModel(
-    private val userRepository: UserRepository = UserRepository(),
-    private val languageRepository: LanguageRepository = LanguageRepository(),
-) : ViewModel() {
+/**
+ * Es un AndroidViewModel (y no un ViewModel normal) porque las preferencias del móvil
+ * (DataStore) necesitan el contexto de la app para saber dónde guardarse.
+ */
+class SettingsViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val userRepository = UserRepository()
+    private val languageRepository = LanguageRepository()
+    private val preferencesRepository = PreferencesRepository(application)
 
     private val _uiState = MutableStateFlow(SettingsUiState(language = languageRepository.current()))
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
@@ -46,18 +57,37 @@ class SettingsViewModel(
                 )
             }
         }
+        // Volúmenes guardados en el móvil (se actualizan solos al cambiarlos)
+        viewModelScope.launch {
+            preferencesRepository.audioSettings.collect { audio ->
+                _uiState.update { it.copy(audio = audio) }
+            }
+        }
     }
 
-    fun onLanguageClick() = _uiState.update { it.copy(isLanguagePickerOpen = true) }
+    // --- Abrir y cerrar ventanas ---
 
-    fun onLanguagePickerDismiss() = _uiState.update { it.copy(isLanguagePickerOpen = false) }
+    fun onOpenSheet(sheet: SettingsSheet) = _uiState.update { it.copy(openSheet = sheet) }
+
+    fun onCloseSheet() = _uiState.update { it.copy(openSheet = null) }
+
+    // --- Idioma ---
 
     /** Cambia el idioma de la app. Android vuelve a dibujar la pantalla con los textos nuevos. */
     fun onLanguageSelected(language: AppLanguage) {
-        _uiState.update { it.copy(language = language, isLanguagePickerOpen = false) }
+        _uiState.update { it.copy(language = language, openSheet = null) }
         languageRepository.set(language)
     }
 
-    // TODO: guardar la preferencia (p. ej. en DataStore) y usarla al reproducir sonidos
-    fun onSoundsChange(enabled: Boolean) = _uiState.update { it.copy(soundsEnabled = enabled) }
+    // --- Sonidos ---
+
+    fun onMusicVolumeChange(volume: Int) {
+        _uiState.update { it.copy(audio = it.audio.copy(musicVolume = volume)) } // la barra responde al instante
+        viewModelScope.launch { preferencesRepository.setMusicVolume(volume) }
+    }
+
+    fun onEffectsVolumeChange(volume: Int) {
+        _uiState.update { it.copy(audio = it.audio.copy(effectsVolume = volume)) }
+        viewModelScope.launch { preferencesRepository.setEffectsVolume(volume) }
+    }
 }

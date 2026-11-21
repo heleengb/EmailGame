@@ -32,6 +32,7 @@ La app sigue la arquitectura **MVVM (Model, View, ViewModel)**. Todo el código 
 | Estado | `ViewModel` + `StateFlow` |
 | Navegación | Navigation Compose |
 | Idiomas | Recursos de Android (`strings.xml`) + AndroidX AppCompat (`AppCompatDelegate`) |
+| Preferencias del móvil | Jetpack DataStore (Preferences) |
 | Backend | Firebase (Authentication + Cloud Firestore) |
 | Build | Gradle (Kotlin DSL) + *version catalog* (`gradle/libs.versions.toml`) |
 | SDK | `minSdk 26`, `targetSdk 37` |
@@ -52,6 +53,7 @@ Todas las versiones están centralizadas en `gradle/libs.versions.toml` (y la de
 | Activity Compose | 1.13.0 |
 | Core KTX | 1.19.1 |
 | AppCompat | 1.8.0 |
+| DataStore (Preferences) | 1.3.0 |
 | Material Icons | 1.7.8 |
 | Firebase (BoM) | 35.2.0 |
 | Google Services (plugin) | 4.6.0 |
@@ -71,7 +73,9 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   ├── Streak.kt                → Racha de días seguidos jugando
 │   ├── DailyChallenge.kt        → Reto del día
 │   ├── PlayerStats.kt           → Puntos de hoy, del mes y totales (para el ranking)
-│   ├── repository/              → Acceso a Firebase (Auth, usuarios, puntuaciones, ranking)
+│   ├── AudioSettings.kt         → Volumen de música y efectos (0–10)
+│   ├── repository/              → Acceso a datos: Firebase (Auth, usuarios, puntuaciones, ranking),
+│   │                              preferencias del móvil (DataStore) e idioma
 │   ├── emailgame/               → Reglas del juego del email
 │   └── trivia/                  → Preguntas de la trivia
 │
@@ -86,11 +90,12 @@ app/src/main/java/com/ulpgc/EmailGame/
 └── view/                      → V: pantallas (Composables). Solo pintan
     ├── navigation/              → Rutas (Routes.kt) y mapa de navegación (AppNavHost.kt)
     ├── theme/                   → Colores, tipografía y tema
-    ├── components/              → Piezas reutilizables (botón con degradado, pie de pestañas, selector)
+    ├── components/              → Piezas genéricas que usa cualquier pantalla (botón con degradado,
+    │                              pie de pestañas, selector, panel inferior...)
     ├── AuthScreen.kt            → Inicio de sesión y registro
     ├── HomeScreen.kt            → Pestaña "Jugar"
     ├── FriendsScreen.kt         → Pestaña "Amigos"
-    ├── SettingsScreen.kt        → Pestaña "Ajustes"
+    ├── settings/                → Pestaña "Ajustes" y sus ventanas (sonidos, idioma...)
     └── minigames/               → Contrato MiniGame, registro y un paquete por minijuego (emailgame/, trivia/)
 ```
 

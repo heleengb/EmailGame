@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.appcompat) // cambiar el idioma solo para esta app (AppCompatDelegate)
+    implementation(libs.androidx.datastore.preferences) // guardar preferencias en el móvil (volumen...)
     implementation(libs.androidx.compose.material.icons.extended) // todos los iconos de Material (R8 quita los que no se usan)
 
     implementation(platform(libs.androidx.compose.bom))

@@ -72,6 +72,10 @@
     <string name="settings_preferences">PREFERENCES</string>
     <string name="settings_language">Language</string>
     <string name="settings_sounds">Sounds</string>
+    <string name="sounds_subtitle">Adjust the volume of the music and sound effects.</string>
+    <string name="sounds_music">Music</string>
+    <string name="sounds_effects">Sound effects</string>
+    <string name="done">Done</string>
     <string name="settings_social">BETTER TOGETHER</string>
     <string name="settings_invite">Invite friends</string>
     <string name="settings_feedback">Send feedback</string>

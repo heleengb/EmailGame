@@ -1,4 +1,4 @@
-package com.ulpgc.EmailGame.view
+package com.ulpgc.EmailGame.view.settings
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.RadioButton
@@ -39,8 +39,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -66,6 +64,7 @@ import com.ulpgc.EmailGame.view.theme.SelectedTab
 import com.ulpgc.EmailGame.view.theme.TextPrimary
 import com.ulpgc.EmailGame.view.theme.TextSecondary
 import com.ulpgc.EmailGame.view.theme.Violet
+import com.ulpgc.EmailGame.viewmodel.SettingsSheet
 import com.ulpgc.EmailGame.viewmodel.SettingsViewModel
 
 private val CardShape = RoundedCornerShape(20.dp)
@@ -152,20 +151,14 @@ fun SettingsScreen(
                 Icons.Outlined.Language,
                 stringResource(R.string.settings_language),
                 value = languageName(state.language),
-                onClick = viewModel::onLanguageClick,
+                onClick = { viewModel.onOpenSheet(SettingsSheet.LANGUAGE) },
             )
             RowDivider()
-            SettingsRow(Icons.AutoMirrored.Outlined.VolumeUp, stringResource(R.string.settings_sounds), onClick = { viewModel.onSoundsChange(!state.soundsEnabled) }) {
-                Switch(
-                    checked = state.soundsEnabled,
-                    onCheckedChange = viewModel::onSoundsChange,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = Violet,
-                        checkedBorderColor = Violet,
-                    ),
-                )
-            }
+            SettingsRow(
+                Icons.AutoMirrored.Outlined.VolumeUp,
+                stringResource(R.string.settings_sounds),
+                onClick = { viewModel.onOpenSheet(SettingsSheet.SOUNDS) },
+            )
         }
 
         // --- Compartir ---
@@ -201,12 +194,20 @@ fun SettingsScreen(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (state.isLanguagePickerOpen) {
-        LanguagePicker(
+    // --- Ventanas (solo se muestra la que esté abierta) ---
+    when (state.openSheet) {
+        SettingsSheet.LANGUAGE -> LanguagePicker(
             selected = state.language,
             onSelect = viewModel::onLanguageSelected,
-            onDismiss = viewModel::onLanguagePickerDismiss,
+            onDismiss = viewModel::onCloseSheet,
         )
+        SettingsSheet.SOUNDS -> SoundsSheet(
+            audio = state.audio,
+            onMusicVolumeChange = viewModel::onMusicVolumeChange,
+            onEffectsVolumeChange = viewModel::onEffectsVolumeChange,
+            onDismiss = viewModel::onCloseSheet,
+        )
+        null -> Unit
     }
 }
 

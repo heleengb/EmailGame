@@ -20,7 +20,7 @@ import androidx.navigation.navArgument
 import com.ulpgc.EmailGame.view.AuthScreen
 import com.ulpgc.EmailGame.view.FriendsScreen
 import com.ulpgc.EmailGame.view.HomeScreen
-import com.ulpgc.EmailGame.view.SettingsScreen
+import com.ulpgc.EmailGame.view.settings.SettingsScreen
 import com.ulpgc.EmailGame.view.components.MainBottomBar
 import com.ulpgc.EmailGame.view.components.MainTab
 import com.ulpgc.EmailGame.view.minigames.allMiniGames

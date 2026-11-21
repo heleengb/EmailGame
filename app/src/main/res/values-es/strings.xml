@@ -69,6 +69,10 @@
     <string name="settings_preferences">PREFERENCIAS</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_sounds">Sonidos</string>
+    <string name="sounds_subtitle">Ajusta el volumen de la música y de los efectos.</string>
+    <string name="sounds_music">Música</string>
+    <string name="sounds_effects">Efectos</string>
+    <string name="done">Listo</string>
     <string name="settings_social">MEJOR EN COMPAÑÍA</string>
     <string name="settings_invite">Invitar amigos</string>
     <string name="settings_feedback">Enviar feedback</string>

@@ -34,10 +34,17 @@ object RuleHasAt : Rule {
     override fun isValid(text: String) = text.count { it == '@' } == 1
 }
 
+object RulePolitics : Rule {
+    override val id = 5
+    override val descriptionRes = R.string.rule_politics
+    override fun isValid(text: String) = text.contains("rajoy", ignoreCase = true) 
+}
+
 /** Orden en que se van desbloqueando las reglas. */
 val ALL_RULES: List<Rule> = listOf(
     RuleMinLength,
     RuleIncludeNumber,
     RuleIncludeUppercase,
     RuleHasAt,
+    RulePolitics
 )

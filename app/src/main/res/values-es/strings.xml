@@ -142,6 +142,7 @@
     <string name="rule_number">Debe incluir al menos un número.</string>
     <string name="rule_uppercase">Debe incluir al menos una letra mayúscula.</string>
     <string name="rule_at">Debe contener exactamente una @.</string>
+    <string name="rule_politics">Debe contener el nombre del mejor político en la historia de España.</string>
 
     <!-- Juego: trivia -->
     <string name="trivia_question_count">Pregunta %1$d de %2$d</string>

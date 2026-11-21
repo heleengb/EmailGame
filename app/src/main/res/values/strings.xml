@@ -152,6 +152,8 @@
     <string name="rule_number">It must include at least one number.</string>
     <string name="rule_uppercase">It must include at least one uppercase letter.</string>
     <string name="rule_at">It must contain exactly one @.</string>
+    <string name="rule_politics">It must contain the surname of the best politician in spanish history.</string>
+
 
     <!-- Juego: trivia -->
     <string name="trivia_question_count">Question %1$d of %2$d</string>

@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.view.components.ConfirmDialog
+import com.ulpgc.EmailGame.view.components.openUrl
 import com.ulpgc.EmailGame.view.components.sendEmail
 import com.ulpgc.EmailGame.view.components.shareText
 import com.ulpgc.EmailGame.view.theme.Lavender
@@ -187,7 +188,7 @@ fun SettingsScreen(
                 Icons.Outlined.Description,
                 stringResource(R.string.settings_terms),
                 trailingIcon = Icons.Outlined.NorthEast,
-                onClick = { /* TODO: abrir la página de términos */ },
+                onClick = { viewModel.onOpenSheet(SettingsSheet.TERMS) },
             )
             RowDivider()
             SettingsRow(Icons.Outlined.Info, stringResource(R.string.settings_version), value = state.appVersion, trailingIcon = null)
@@ -225,6 +226,7 @@ fun SettingsScreen(
             userId = state.userId,
             onDismiss = viewModel::onCloseSheet,
         )
+        SettingsSheet.TERMS -> TermsDialog(onDismiss = viewModel::onCloseSheet)
         null -> Unit
     }
 }
@@ -340,6 +342,28 @@ private fun FeedbackDialog(appVersion: String, userId: String, onDismiss: () -> 
             onDismiss()
             if (!context.sendEmail(to, subject, body)) {
                 Toast.makeText(context, noEmailApp, Toast.LENGTH_LONG).show()
+            }
+        },
+        onDismiss = onDismiss,
+    )
+}
+
+/** "Términos y condiciones": pregunta si abrir la web y, si el usuario acepta, la abre en el navegador. */
+@Composable
+private fun TermsDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val url = stringResource(R.string.terms_url)
+    val noBrowser = stringResource(R.string.no_browser_app)
+
+    ConfirmDialog(
+        icon = Icons.Outlined.Description,
+        title = stringResource(R.string.settings_terms),
+        message = stringResource(R.string.terms_dialog_message),
+        confirmText = stringResource(R.string.terms_dialog_confirm),
+        onConfirm = {
+            onDismiss()
+            if (!context.openUrl(url)) {
+                Toast.makeText(context, noBrowser, Toast.LENGTH_LONG).show()
             }
         },
         onDismiss = onDismiss,

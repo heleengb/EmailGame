@@ -40,3 +40,15 @@ fun Context.sendEmail(to: String, subject: String, body: String): Boolean {
         false
     }
 }
+
+/**
+ * Abre [url] en el navegador.
+ * @return false si el móvil no tiene ningún navegador.
+ */
+fun Context.openUrl(url: String): Boolean =
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
+    }

@@ -90,6 +90,11 @@
     <string name="no_email_app">There is no email app on this device.</string>
     <string name="settings_about">ABOUT %1$s</string>
     <string name="settings_terms">Terms and conditions</string>
+    <!-- Web de los términos. De momento es una página de ejemplo: CAMBIADLA por la vuestra -->
+    <string name="terms_url" translatable="false">https://example.com</string>
+    <string name="terms_dialog_message">Our terms and conditions are on our website. Do you want to open them in your browser?</string>
+    <string name="terms_dialog_confirm">Open website</string>
+    <string name="no_browser_app">There is no web browser on this device.</string>
     <string name="settings_version">App version</string>
     <string name="settings_logout">Log out</string>
     <string name="language_subtitle">Choose the language you want to use the app in.</string>

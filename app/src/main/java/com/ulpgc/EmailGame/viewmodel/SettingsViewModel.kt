@@ -22,7 +22,7 @@ enum class SettingsSheet { LANGUAGE, SOUNDS }
 data class SettingsUiState(
     val userName: String = "",
     val userId: String = "",
-    val language: AppLanguage = AppLanguage.SYSTEM,
+    val language: AppLanguage = AppLanguage.DEFAULT,
     val audio: AudioSettings = AudioSettings(),
     /** La ventana abierta ahora mismo, o null si no hay ninguna. */
     val openSheet: SettingsSheet? = null,

@@ -1,10 +1,5 @@
 package com.ulpgc.EmailGame.view.settings
 
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.TextButton
-import com.ulpgc.EmailGame.model.repository.AppLanguage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -196,7 +191,7 @@ fun SettingsScreen(
 
     // --- Ventanas (solo se muestra la que esté abierta) ---
     when (state.openSheet) {
-        SettingsSheet.LANGUAGE -> LanguagePicker(
+        SettingsSheet.LANGUAGE -> LanguageSheet(
             selected = state.language,
             onSelect = viewModel::onLanguageSelected,
             onDismiss = viewModel::onCloseSheet,
@@ -209,56 +204,6 @@ fun SettingsScreen(
         )
         null -> Unit
     }
-}
-
-/** Nombre de cada idioma para mostrarlo en pantalla. */
-@Composable
-private fun languageName(language: AppLanguage): String = stringResource(
-    when (language) {
-        AppLanguage.SYSTEM -> R.string.language_system
-        AppLanguage.SPANISH -> R.string.language_spanish
-        AppLanguage.ENGLISH -> R.string.language_english
-    }
-)
-
-/** Ventana para elegir el idioma de la app. */
-@Composable
-private fun LanguagePicker(
-    selected: AppLanguage,
-    onSelect: (AppLanguage) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = NightSurface,
-        title = { Text(stringResource(R.string.language_dialog_title), color = TextPrimary) },
-        text = {
-            Column {
-                AppLanguage.entries.forEach { language ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable { onSelect(language) }
-                            .padding(vertical = 4.dp),
-                    ) {
-                        RadioButton(
-                            selected = language == selected,
-                            onClick = { onSelect(language) },
-                            colors = RadioButtonDefaults.colors(selectedColor = Lavender),
-                        )
-                        Text(languageName(language), style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel), color = Lavender)
-            }
-        },
-    )
 }
 
 /** Título de sección en mayúsculas con letras separadas. */

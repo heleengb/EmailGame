@@ -80,8 +80,7 @@
     <string name="settings_terms">Términos y condiciones</string>
     <string name="settings_version">Versión de la app</string>
     <string name="settings_logout">Cerrar sesión</string>
-    <string name="language_dialog_title">Elige el idioma</string>
-    <string name="language_system">Idioma del sistema</string>
+    <string name="language_subtitle">Elige en qué idioma quieres usar la app.</string>
 
 
     <!-- Amigos -->

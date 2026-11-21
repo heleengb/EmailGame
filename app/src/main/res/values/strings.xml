@@ -83,8 +83,7 @@
     <string name="settings_terms">Terms and conditions</string>
     <string name="settings_version">App version</string>
     <string name="settings_logout">Log out</string>
-    <string name="language_dialog_title">Choose your language</string>
-    <string name="language_system">System language</string>
+    <string name="language_subtitle">Choose the language you want to use the app in.</string>
 
     <!-- Los nombres de los idiomas se escriben siempre en su propio idioma -->
     <string name="language_spanish" translatable="false">Español</string>

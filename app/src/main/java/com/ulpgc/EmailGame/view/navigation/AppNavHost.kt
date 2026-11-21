@@ -53,12 +53,17 @@ fun AppNavHost(
 
     // "AuthGuard": al iniciar o cerrar sesión, cambia de pantalla y borra el historial
     // (para que el botón "atrás" no vuelva al login, ni al menú tras cerrar sesión).
+    // Solo redirige si hace falta: con sesión y en el login -> Jugar; sin sesión y fuera del login -> login.
+    // (Si se recrea la pantalla al girar el móvil o cambiar de idioma, se queda donde estaba.)
     LaunchedEffect(isLoggedIn) {
-        val target = if (isLoggedIn) Routes.HOME else Routes.AUTH
-        if (navController.currentDestination?.route != target) {
-            navController.navigate(target) {
-                popUpTo(navController.graph.id) { inclusive = true }
-            }
+        val isOnAuth = navController.currentDestination?.route == Routes.AUTH
+        val target = when {
+            isLoggedIn && isOnAuth -> Routes.HOME
+            !isLoggedIn && !isOnAuth -> Routes.AUTH
+            else -> return@LaunchedEffect
+        }
+        navController.navigate(target) {
+            popUpTo(navController.graph.id) { inclusive = true }
         }
     }
 

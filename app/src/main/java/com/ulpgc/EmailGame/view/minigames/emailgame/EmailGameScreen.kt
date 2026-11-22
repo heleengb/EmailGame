@@ -1,7 +1,5 @@
 package com.ulpgc.EmailGame.view.minigames.emailgame
 
-import androidx.compose.ui.res.stringResource
-import com.ulpgc.EmailGame.R
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -17,8 +15,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.model.emailgame.RuleExtra
 import com.ulpgc.EmailGame.view.components.GradientButton
 import com.ulpgc.EmailGame.viewmodel.EmailGameViewModel
 import com.ulpgc.EmailGame.viewmodel.RuleItem
@@ -45,12 +46,14 @@ fun EmailGameScreen(
             style = MaterialTheme.typography.headlineMedium
         )
 
+        // Varias líneas: al final el email es largo y hay que poder verlo entero
         OutlinedTextField(
             value = uiState.currentText,
             onValueChange = { viewModel.onTextChanged(it) },
             label = { Text(stringResource(R.string.email_game_hint)) },
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            maxLines = 5,
+            supportingText = { Text(uiState.currentText.codePointCount(0, uiState.currentText.length).toString()) },
         )
 
         if (uiState.isGameCompleted) {
@@ -75,14 +78,22 @@ fun EmailGameScreen(
             modifier = Modifier.weight(1f)
         ) {
             items(uiState.activeRules, key = { it.rule.id }) { ruleItem ->
-                RuleCard(ruleItem = ruleItem)
+                RuleCard(
+                    ruleItem = ruleItem,
+                    onRefreshCaptcha = viewModel::onRefreshCaptcha,
+                    modifier = Modifier.animateItem(),
+                )
             }
         }
     }
 }
 
 @Composable
-fun RuleCard(ruleItem: RuleItem) {
+fun RuleCard(
+    ruleItem: RuleItem,
+    onRefreshCaptcha: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val containerColor by animateColorAsState(
         if (ruleItem.isMet) Color(0xFF15261D) else Color(0xFF2A161B),
         label = "cardBackgroundColor"
@@ -95,23 +106,55 @@ fun RuleCard(ruleItem: RuleItem) {
     Card(
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, contentColor),
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
-        Row(
+        Column(
             modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(
-                imageVector = if (ruleItem.isMet) Icons.Default.CheckCircle else Icons.Default.Warning,
-                contentDescription = null,
-                tint = contentColor
-            )
-            Text(
-                text = stringResource(ruleItem.rule.descriptionRes),
-                style = MaterialTheme.typography.bodyMedium,
-                color = contentColor
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                if (ruleItem.isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp),
+                        strokeWidth = 2.dp,
+                        color = contentColor,
+                    )
+                } else {
+                    Icon(
+                        imageVector = if (ruleItem.isMet) Icons.Default.CheckCircle else Icons.Default.Warning,
+                        contentDescription = null,
+                        tint = contentColor
+                    )
+                }
+                Text(
+                    text = stringResource(ruleItem.rule.descriptionRes, *ruleItem.descriptionArgs.toTypedArray()),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = contentColor
+                )
+            }
+
+            if (ruleItem.isLoading) {
+                Text(
+                    text = stringResource(R.string.email_game_loading_rule),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = contentColor,
+                )
+            }
+
+            when (val extra = ruleItem.extra) {
+                is RuleExtra.Image -> ZoomablePhoto(url = extra.url)
+                is RuleExtra.Captcha -> CaptchaBox(code = extra.code, onRefresh = onRefreshCaptcha)
+                is RuleExtra.Text -> Text(
+                    // Los acertijos vienen de la base de datos en los dos idiomas
+                    text = if (stringResource(R.string.content_language) == "es") extra.es else extra.en,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                null -> Unit
+            }
         }
     }
 }

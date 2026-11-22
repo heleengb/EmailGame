@@ -54,6 +54,9 @@ dependencies {
     implementation(libs.androidx.appcompat) // cambiar el idioma solo para esta app (AppCompatDelegate)
     implementation(libs.androidx.datastore.preferences) // guardar preferencias en el móvil (volumen...)
     implementation(libs.androidx.compose.material.icons.extended) // todos los iconos de Material (R8 quita los que no se usan)
+    implementation(libs.coil.compose) // cargar fotos de Internet (reto del país)
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.okhttp) // descargar páginas web (Wordle, RAE, Spotify, YouTube)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

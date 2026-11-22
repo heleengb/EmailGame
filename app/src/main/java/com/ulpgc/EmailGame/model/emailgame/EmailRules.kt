@@ -5,46 +5,250 @@ import com.ulpgc.EmailGame.R
 // ---------------------------------------------------------------
 // TODAS LAS REGLAS DEL JUEGO
 // Cada "object" es una regla. Su texto está en res/values*/strings.xml.
-// Para añadir una nueva, copia una de
-// estas, cambia el id, la descripción y la condición, y añádela a
-// ALL_RULES (abajo del todo).
+// Para añadir una nueva, copia una de estas, cambia el id, la descripción
+// y la condición, y añádela a ALL_RULES (abajo del todo).
+//
+// Las que comparan palabras (país, Pokémon, canción...) usan containsAnyNormalized:
+// da igual mayúsculas, tildes o espacios ("Bad Bunny" = "badbunny").
 // ---------------------------------------------------------------
+
+// ===== Nivel 1: calentamiento =====
 
 object RuleMinLength : Rule {
     override val id = 1
     override val descriptionRes = R.string.rule_min_length
-    override fun isValid(text: String) = text.length >= 8
+    override fun isValid(text: String, ctx: RuleContext) = text.length >= 8
 }
 
 object RuleIncludeNumber : Rule {
     override val id = 2
     override val descriptionRes = R.string.rule_number
-    override fun isValid(text: String) = text.any { it.isDigit() }
+    override fun isValid(text: String, ctx: RuleContext) = text.any { it.isDigit() }
 }
 
 object RuleIncludeUppercase : Rule {
     override val id = 3
     override val descriptionRes = R.string.rule_uppercase
-    override fun isValid(text: String) = text.any { it.isUpperCase() }
+    override fun isValid(text: String, ctx: RuleContext) = text.any { it.isUpperCase() }
 }
 
 object RuleHasAt : Rule {
     override val id = 4
     override val descriptionRes = R.string.rule_at
-    override fun isValid(text: String) = text.count { it == '@' } == 1
+    override fun isValid(text: String, ctx: RuleContext) = text.count { it == '@' } == 1
+}
+
+object RuleBark : Rule {
+    override val id = 6
+    override val descriptionRes = R.string.rule_bark
+    override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(listOf("guau"))
+}
+
+/** Dominio de Tuvalu. */
+const val TUVALU_DOMAIN = ".tv"
+
+object RuleDomain : Rule {
+    override val id = 7
+    override val descriptionRes = R.string.rule_domain
+    override fun isValid(text: String, ctx: RuleContext) = text.endsWith(TUVALU_DOMAIN, ignoreCase = true)
+}
+
+/** Entre la @ y el ".tv" final tiene que haber al menos una letra o número ("@.tv" no vale). */
+object RuleDomainName : Rule {
+    override val id = 25
+    override val descriptionRes = R.string.rule_domain_name
+    override fun isValid(text: String, ctx: RuleContext): Boolean {
+        if ('@' !in text || !text.endsWith(TUVALU_DOMAIN, ignoreCase = true)) return false
+        val between = text.substringAfterLast('@').dropLast(TUVALU_DOMAIN.length)
+        return between.any { it.isLetterOrDigit() }
+    }
+}
+
+// ===== Nivel 2: hay que pensar un poco =====
+
+object RuleWeekday : Rule {
+    override val id = 8
+    override val descriptionRes = R.string.rule_weekday
+    override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(weekdayNames(ctx.today))
 }
 
 object RulePolitics : Rule {
     override val id = 5
     override val descriptionRes = R.string.rule_politics
-    override fun isValid(text: String) = text.contains("rajoy", ignoreCase = true) 
+    override fun isValid(text: String, ctx: RuleContext) = text.contains("rajoy", ignoreCase = true)
 }
 
-/** Orden en que se van desbloqueando las reglas. */
+object RuleMoonPhase : Rule {
+    override val id = 9
+    override val descriptionRes = R.string.rule_moon
+    override fun isValid(text: String, ctx: RuleContext) = text.contains(moonPhaseEmoji(ctx.today))
+}
+
+object RuleDigitSum : Rule {
+    const val TARGET = 25
+    override val id = 10
+    override val descriptionRes = R.string.rule_digit_sum
+    override fun descriptionArgs(ctx: RuleContext) = listOf(TARGET)
+    override fun isValid(text: String, ctx: RuleContext) =
+        text.withoutVideoUrls().filter { it.isDigit() }.sumOf { it.digitToInt() } == TARGET
+}
+
+object RulePokemon : Rule {
+    override val id = 11
+    override val descriptionRes = R.string.rule_pokemon
+    override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(NORMAL_FAIRY_POKEMON)
+}
+
+object RuleLeapYear : Rule {
+    override val id = 12
+    override val descriptionRes = R.string.rule_leap_year
+    override fun isValid(text: String, ctx: RuleContext) =
+        Regex("\\d+").findAll(text.withoutVideoUrls())
+            .mapNotNull { it.value.toLongOrNull() }
+            .any { isLeapYear(it) }
+}
+
+object RuleCaptcha : Rule {
+    override val id = 13
+    override val descriptionRes = R.string.rule_captcha
+    override fun extra(ctx: RuleContext) = RuleExtra.Captcha(ctx.captcha)
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.captcha.isNotEmpty() && text.contains(ctx.captcha, ignoreCase = true)
+}
+
+// ===== Nivel 3: toca buscar fuera =====
+
+object RuleRiddle : Rule {
+    override val id = 14
+    override val descriptionRes = R.string.rule_riddle
+    override fun availability(ctx: RuleContext) = ctx.riddle.availability
+    override fun extra(ctx: RuleContext) =
+        ctx.riddle.valueOrNull()?.let { RuleExtra.Text(es = it.questionEs, en = it.questionEn) }
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.riddle.valueOrNull()?.let { text.containsAnyNormalized(it.answers) } ?: false
+}
+
+object RuleRaeWord : Rule {
+    override val id = 15
+    override val descriptionRes = R.string.rule_rae_word
+    override fun availability(ctx: RuleContext) = ctx.raeWord.availability
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.raeWord.valueOrNull()?.let { text.containsAnyNormalized(listOf(it)) } ?: false
+}
+
+object RuleSpotifyArtist : Rule {
+    override val id = 16
+    override val descriptionRes = R.string.rule_spotify_artist
+    override fun availability(ctx: RuleContext) = ctx.spotifyTopArtist.availability
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.spotifyTopArtist.valueOrNull()?.let { text.containsAnyNormalized(listOf(it)) } ?: false
+}
+
+object RuleCountryPhoto : Rule {
+    override val id = 17
+    override val descriptionRes = R.string.rule_country_photo
+    override fun availability(ctx: RuleContext) = ctx.countryPhoto.availability
+    override fun extra(ctx: RuleContext) = ctx.countryPhoto.valueOrNull()?.let { RuleExtra.Image(it.imageUrl) }
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.countryPhoto.valueOrNull()?.let { text.containsAnyNormalized(it.answers) } ?: false
+}
+
+object RuleRomanDivisible : Rule {
+    const val DIVISOR = 17
+    override val id = 18
+    override val descriptionRes = R.string.rule_roman_divisible
+    override fun descriptionArgs(ctx: RuleContext) = listOf(DIVISOR)
+    override fun isValid(text: String, ctx: RuleContext) =
+        findRomanNumerals(text.withoutVideoUrls()).any { it % DIVISOR == 0 }
+}
+
+object RuleSpotifySong : Rule {
+    override val id = 19
+    override val descriptionRes = R.string.rule_spotify_song
+    override fun availability(ctx: RuleContext) = ctx.spotifyTopSong.availability
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.spotifyTopSong.valueOrNull()?.let { text.containsAnyNormalized(listOf(it)) } ?: false
+}
+
+object RuleSeries : Rule {
+    /** Nota mínima que debe tener la serie en IMDb. */
+    const val MIN_RATING = 9.0
+    override val id = 20
+    override val descriptionRes = R.string.rule_series
+    override fun descriptionArgs(ctx: RuleContext) = listOf(MIN_RATING.toString())
+    override fun isValid(text: String, ctx: RuleContext) =
+        text.containsAnyNormalized(SERIES_IMDB_RATINGS.filterValues { it >= MIN_RATING }.keys)
+}
+
+// ===== Nivel 4: modo experto =====
+
+object RuleElements : Rule {
+    const val TARGET = 67
+    override val id = 21
+    override val descriptionRes = R.string.rule_elements
+    override fun descriptionArgs(ctx: RuleContext) = listOf(TARGET)
+    // Cuenta TODO el texto, también los símbolos que haya en el enlace del vídeo
+    override fun isValid(text: String, ctx: RuleContext) =
+        findElements(text).sumOf { ATOMIC_NUMBERS.getValue(it) } == TARGET
+}
+
+object RuleWordle : Rule {
+    override val id = 22
+    override val descriptionRes = R.string.rule_wordle
+    override fun availability(ctx: RuleContext) = ctx.wordleWord.availability
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.wordleWord.valueOrNull()?.let { text.containsAnyNormalized(listOf(it)) } ?: false
+}
+
+object RuleVideo : Rule {
+    /** Margen en segundos: YouTube a veces redondea la duración un segundo arriba o abajo. */
+    private const val TOLERANCE = 1
+    override val id = 23
+    override val descriptionRes = R.string.rule_video
+    override fun descriptionArgs(ctx: RuleContext) = listOf(formatDuration(ctx.videoTargetSeconds))
+    override fun isValid(text: String, ctx: RuleContext) =
+        text.youtubeIds().any { videoId ->
+            val seconds = ctx.videoDurations[videoId] ?: return@any false
+            kotlin.math.abs(seconds - ctx.videoTargetSeconds) <= TOLERANCE
+        }
+}
+
+object RulePrimeLength : Rule {
+    override val id = 24
+    override val descriptionRes = R.string.rule_prime_length
+    // codePointCount: así un emoji cuenta como 1 carácter, no como 2
+    override fun isValid(text: String, ctx: RuleContext) = isPrime(text.codePointCount(0, text.length))
+}
+
+/** Orden en que se van desbloqueando las reglas (de más fácil a más difícil). */
 val ALL_RULES: List<Rule> = listOf(
+    // Nivel 1
     RuleMinLength,
     RuleIncludeNumber,
     RuleIncludeUppercase,
     RuleHasAt,
-    RulePolitics
+    RuleBark,
+    RuleDomain,
+    RuleDomainName,
+    // Nivel 2
+    RuleWeekday,
+    RulePolitics,
+    RuleMoonPhase,
+    RuleDigitSum,
+    RulePokemon,
+    RuleLeapYear,
+    RuleCaptcha,
+    // Nivel 3
+    RuleRiddle,
+    RuleRaeWord,
+    RuleSpotifyArtist,
+    RuleCountryPhoto,
+    RuleRomanDivisible,
+    RuleSpotifySong,
+    RuleSeries,
+    // Nivel 4
+    RuleElements,
+    RuleWordle,
+    RuleVideo,
+    RulePrimeLength,
 )

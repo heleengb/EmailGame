@@ -4,3 +4,5 @@ package com.ulpgc.EmailGame.model.repository
 internal const val USERS = "users"
 internal const val FRIENDS = "friends"
 internal const val SCORES = "scores"
+internal const val COUNTRY_PHOTOS = "countryPhotos" // retos del juego del email
+internal const val RIDDLES = "riddles"

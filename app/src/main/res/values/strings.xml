@@ -153,6 +153,32 @@
     <string name="rule_uppercase">It must include at least one uppercase letter.</string>
     <string name="rule_at">It must contain exactly one @.</string>
     <string name="rule_politics">It must contain the surname of the best politician in spanish history.</string>
+    <string name="rule_bark">Your email must bark: write \"guau\".</string>
+    <string name="rule_domain">It must end with the domain of Tuvalu.</string>
+    <string name="rule_domain_name">There must be at least one letter or number between the @ and the domain.</string>
+    <string name="rule_weekday">It must include what day of the week it is today.</string>
+    <string name="rule_moon">It must include the emoji of the current moon phase.</string>
+    <string name="rule_digit_sum">The digits in your email must add up to %1$d.</string>
+    <string name="rule_pokemon">It must include a Pokémon that is both Normal and Fairy type.</string>
+    <string name="rule_leap_year">It must include a leap year.</string>
+    <string name="rule_captcha">It must include this captcha:</string>
+    <string name="rule_riddle">It must include the answer to this riddle:</string>
+    <string name="rule_rae_word">It must include the word of the day from the RAE dictionary (dle.rae.es).</string>
+    <string name="rule_spotify_artist">It must include the artist with the most monthly listeners on Spotify right now.</string>
+    <string name="rule_country_photo">It must include the country where this photo was taken (tap it to zoom in):</string>
+    <string name="rule_roman_divisible">It must include a Roman numeral divisible by %1$d.</string>
+    <string name="rule_spotify_song">It must include the most streamed song in Spotify history.</string>
+    <string name="rule_series">It must include a TV series rated %1$s or higher on IMDb.</string>
+    <string name="rule_elements">The atomic numbers of the chemical symbols in your email must add up to %1$d.</string>
+    <string name="rule_wordle">It must include the Wordle word of the day (wordle.global/es).</string>
+    <string name="rule_video">It must include the link to a YouTube video that lasts exactly %1$s.</string>
+    <string name="rule_prime_length">The length of your email must be a prime number.</string>
+    <string name="email_game_loading_rule">Loading challenge…</string>
+    <string name="email_game_new_captcha">New captcha</string>
+    <string name="email_game_photo">Photo of a country</string>
+    <string name="email_game_close_photo">Close photo</string>
+    <!-- Idioma de los textos que vienen de la base de datos (acertijos) -->
+    <string name="content_language">en</string>
 
 
     <!-- Juego: trivia -->

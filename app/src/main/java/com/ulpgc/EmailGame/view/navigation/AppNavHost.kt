@@ -94,7 +94,7 @@ fun AppNavHost(
             composable(Routes.HOME) {
                 HomeScreen(
                     // Modo Arcade: un minijuego al azar
-                    onPlay = { navController.navigate(Routes.miniGame(allMiniGames.random().id)) },
+                    onPlay = { navController.navigate(Routes.miniGame(allMiniGames.get(0).id)) },
                     // TODO: abrir la pantalla de selección de modo de juego
                     onModeClick = {},
                 )

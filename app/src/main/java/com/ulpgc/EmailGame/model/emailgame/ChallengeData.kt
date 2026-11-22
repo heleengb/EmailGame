@@ -1,0 +1,214 @@
+package com.ulpgc.EmailGame.model.emailgame
+
+import java.time.Duration
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import kotlin.math.floor
+import kotlin.random.Random
+
+// ---------------------------------------------------------------
+// DATOS Y CÁLCULOS QUE USAN LAS REGLAS (sin Internet)
+// ---------------------------------------------------------------
+
+// --- Tabla periódica ---
+
+/** Símbolos de los elementos, en orden: el número atómico es su posición + 1. */
+private val ELEMENT_SYMBOLS = listOf(
+    "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne",
+    "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca",
+    "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn",
+    "Ga", "Ge", "As", "Se", "Br", "Kr", "Rb", "Sr", "Y", "Zr",
+    "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn",
+    "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd",
+    "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb",
+    "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg",
+    "Tl", "Pb", "Bi", "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th",
+    "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm",
+    "Md", "No", "Lr", "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds",
+    "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og",
+)
+
+val ATOMIC_NUMBERS: Map<String, Int> =
+    ELEMENT_SYMBOLS.withIndex().associate { (index, symbol) -> symbol to index + 1 }
+
+/**
+ * Busca los símbolos químicos del texto. Cada símbolo empieza por mayúscula:
+ * primero se prueba con dos letras ("Ca") y, si no existe, con una ("C").
+ * Ej: "PmCa" → [Pm, Ca]
+ */
+fun findElements(text: String): List<String> {
+    val found = mutableListOf<String>()
+    var i = 0
+    while (i < text.length) {
+        val two = if (i + 1 < text.length) text.substring(i, i + 2) else ""
+        val one = text[i].toString()
+        when {
+            text[i].isUpperCase() && text.getOrNull(i + 1)?.isLowerCase() == true && two in ATOMIC_NUMBERS -> {
+                found += two
+                i += 2
+            }
+            text[i].isUpperCase() && one in ATOMIC_NUMBERS -> {
+                found += one
+                i++
+            }
+            else -> i++
+        }
+    }
+    return found
+}
+
+// --- Números romanos ---
+
+private val ROMAN_VALUES = mapOf('I' to 1, 'V' to 5, 'X' to 10, 'L' to 50, 'C' to 100, 'D' to 500, 'M' to 1000)
+
+/** Convierte un número romano bien escrito ("XIV") a entero, o null si no es válido ("IIII"). */
+fun romanToInt(roman: String): Int? {
+    if (roman.isEmpty() || roman.any { it !in ROMAN_VALUES }) return null
+    var total = 0
+    for (i in roman.indices) {
+        val value = ROMAN_VALUES.getValue(roman[i])
+        val next = roman.getOrNull(i + 1)?.let { ROMAN_VALUES.getValue(it) } ?: 0
+        total += if (value < next) -value else value
+    }
+    // Solo vale si al volver a escribirlo sale igual (descarta "IIII", "VX", "IC"...)
+    return total.takeIf { it in 1..3999 && intToRoman(it) == roman }
+}
+
+fun intToRoman(number: Int): String {
+    val parts = listOf(
+        1000 to "M", 900 to "CM", 500 to "D", 400 to "CD", 100 to "C", 90 to "XC",
+        50 to "L", 40 to "XL", 10 to "X", 9 to "IX", 5 to "V", 4 to "IV", 1 to "I",
+    )
+    var rest = number
+    return buildString {
+        for ((value, symbol) in parts) {
+            while (rest >= value) { append(symbol); rest -= value }
+        }
+    }
+}
+
+/**
+ * Los números romanos del texto: cada grupo seguido de letras I V X L C D M en mayúscula.
+ * Los grupos que no son un número romano válido ("IIII") no cuentan.
+ * Ej: "LXX y C" → [70, 100]
+ */
+fun findRomanNumerals(text: String): List<Int> =
+    Regex("[IVXLCDM]+").findAll(text).mapNotNull { romanToInt(it.value) }.toList()
+
+// --- Fase de la luna ---
+
+/** Los 8 emojis de las fases, empezando por la luna nueva. */
+val MOON_PHASES = listOf("🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘")
+
+private const val SYNODIC_MONTH_DAYS = 29.530588853
+private val KNOWN_NEW_MOON: LocalDateTime = LocalDateTime.of(2000, 1, 6, 18, 14)
+
+/** El emoji de la fase de la luna de ese día (calculado a mediodía, hora UTC). */
+fun moonPhaseEmoji(date: LocalDate): String {
+    val noon = date.atTime(12, 0)
+    val days = Duration.between(KNOWN_NEW_MOON.toInstant(ZoneOffset.UTC), noon.toInstant(ZoneOffset.UTC))
+        .toMinutes() / (60.0 * 24.0)
+    val age = ((days % SYNODIC_MONTH_DAYS) + SYNODIC_MONTH_DAYS) % SYNODIC_MONTH_DAYS
+    val index = floor(age / SYNODIC_MONTH_DAYS * 8 + 0.5).toInt() % 8
+    return MOON_PHASES[index]
+}
+
+// --- Días de la semana (en español e inglés) ---
+
+private val WEEKDAYS_ES = listOf("lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo")
+private val WEEKDAYS_EN = listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+fun weekdayNames(date: LocalDate): List<String> {
+    val index = date.dayOfWeek.value - 1 // lunes = 0
+    return listOf(WEEKDAYS_ES[index], WEEKDAYS_EN[index])
+}
+
+// --- Pokémon de tipo Normal y Hada (sacado de PokéAPI) ---
+
+val NORMAL_FAIRY_POKEMON = listOf("Jigglypuff", "Wigglytuff", "Igglybuff", "Azurill", "Mega Audino")
+
+// --- Series y su nota en IMDb (aproximada; actualízala si cambia mucho) ---
+
+val SERIES_IMDB_RATINGS: Map<String, Double> = mapOf(
+    // Por encima de 9.0
+    "Breaking Bad" to 9.5,
+    "Planet Earth II" to 9.4,
+    "Band of Brothers" to 9.4,
+    "Chernobyl" to 9.3,
+    "The Wire" to 9.3,
+    "Avatar: The Last Airbender" to 9.3,
+    "The Sopranos" to 9.2,
+    "Game of Thrones" to 9.2,
+    "Rick and Morty" to 9.1,
+    "Fullmetal Alchemist: Brotherhood" to 9.1,
+    "Attack on Titan" to 9.1,
+    // 9.0 o menos
+    "Better Call Saul" to 9.0,
+    "Arcane" to 9.0,
+    "Friends" to 8.9,
+    "Seinfeld" to 8.9,
+    "True Detective" to 8.9,
+    "Death Note" to 8.9,
+    "Narcos" to 8.8,
+    "Succession" to 8.8,
+    "The Simpsons" to 8.7,
+    "Los Simpson" to 8.7,
+    "Dark" to 8.7,
+    "Peaky Blinders" to 8.7,
+    "Black Mirror" to 8.7,
+    "House" to 8.7,
+    "Stranger Things" to 8.6,
+    "The Boys" to 8.6,
+    "The Crown" to 8.6,
+    "Dexter" to 8.6,
+    "Vikings" to 8.5,
+    "Mr. Robot" to 8.5,
+    "Modern Family" to 8.5,
+    "Brooklyn Nine-Nine" to 8.4,
+    "Lost" to 8.3,
+    "Perdidos" to 8.3,
+    "Prison Break" to 8.3,
+    "How I Met Your Mother" to 8.3,
+    "Euphoria" to 8.3,
+    "La casa de papel" to 8.2,
+    "Money Heist" to 8.2,
+    "The Big Bang Theory" to 8.2,
+    "The Walking Dead" to 8.1,
+    "Squid Game" to 8.0,
+    "El juego del calamar" to 8.0,
+    "Wednesday" to 8.0,
+    "Miércoles" to 8.0,
+    "Grey's Anatomy" to 7.6,
+    "Anatomía de Grey" to 7.6,
+    "Élite" to 7.3,
+)
+
+// --- Captcha ---
+
+/** Sin letras que se confunden (l, 1, o, 0, i). Todo en minúscula. */
+private const val CAPTCHA_CHARS = "abcdefghjkmnpqrstuvwxyz23456789"
+
+fun newCaptcha(length: Int = 6, random: Random = Random.Default): String =
+    (1..length).map { CAPTCHA_CHARS[random.nextInt(CAPTCHA_CHARS.length)] }.joinToString("")
+
+// --- Vídeo ---
+
+/** Duración al azar para el reto del vídeo: entre 2:00 y 5:59 (lo que dura una canción). */
+fun randomVideoSeconds(random: Random = Random.Default): Int = random.nextInt(120, 360)
+
+fun formatDuration(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
+
+// --- Números primos ---
+
+fun isPrime(n: Int): Boolean {
+    if (n < 2) return false
+    var d = 2
+    while (d * d <= n) {
+        if (n % d == 0) return false
+        d++
+    }
+    return true
+}
+
+fun isLeapYear(year: Long): Boolean = year > 0 && (year % 4 == 0L && (year % 100 != 0L || year % 400 == 0L))

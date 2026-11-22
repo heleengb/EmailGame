@@ -143,6 +143,32 @@
     <string name="rule_uppercase">Debe incluir al menos una letra mayúscula.</string>
     <string name="rule_at">Debe contener exactamente una @.</string>
     <string name="rule_politics">Debe contener el nombre del mejor político en la historia de España.</string>
+    <string name="rule_bark">Tu correo debe ladrar: escribe \"guau\".</string>
+    <string name="rule_domain">Debe terminar con el dominio de Tuvalú.</string>
+    <string name="rule_domain_name">Debe haber al menos una letra o número entre la @ y el dominio.</string>
+    <string name="rule_weekday">Debe incluir qué día de la semana es hoy.</string>
+    <string name="rule_moon">Debe incluir el emoji de la fase actual de la luna.</string>
+    <string name="rule_digit_sum">Los dígitos de tu correo deben sumar %1$d.</string>
+    <string name="rule_pokemon">Debe incluir un Pokémon de tipo Normal y Hada a la vez.</string>
+    <string name="rule_leap_year">Debe incluir un año bisiesto.</string>
+    <string name="rule_captcha">Debe incluir este captcha:</string>
+    <string name="rule_riddle">Debe incluir la respuesta a este acertijo:</string>
+    <string name="rule_rae_word">Debe incluir la palabra del día de la RAE (dle.rae.es).</string>
+    <string name="rule_spotify_artist">Debe incluir el artista con más oyentes mensuales en Spotify ahora mismo.</string>
+    <string name="rule_country_photo">Debe incluir el país donde se hizo esta foto (tócala para ampliarla):</string>
+    <string name="rule_roman_divisible">Debe incluir un número romano divisible entre %1$d.</string>
+    <string name="rule_spotify_song">Debe incluir la canción más escuchada de la historia de Spotify.</string>
+    <string name="rule_series">Debe incluir una serie con una nota de %1$s o más en IMDb.</string>
+    <string name="rule_elements">Los números atómicos de los símbolos químicos de tu correo deben sumar %1$d.</string>
+    <string name="rule_wordle">Debe incluir la palabra de hoy del Wordle (wordle.global/es).</string>
+    <string name="rule_video">Debe incluir el enlace a un vídeo de YouTube que dure exactamente %1$s.</string>
+    <string name="rule_prime_length">La longitud de tu correo debe ser un número primo.</string>
+    <string name="email_game_loading_rule">Cargando reto…</string>
+    <string name="email_game_new_captcha">Otro captcha</string>
+    <string name="email_game_photo">Foto de un país</string>
+    <string name="email_game_close_photo">Cerrar foto</string>
+    <!-- Idioma de los textos que vienen de la base de datos (acertijos) -->
+    <string name="content_language">es</string>
 
     <!-- Juego: trivia -->
     <string name="trivia_question_count">Pregunta %1$d de %2$d</string>

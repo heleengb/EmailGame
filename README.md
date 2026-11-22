@@ -147,7 +147,26 @@ users/{uid}                      → name, email, createdAt,
                                    totalPoints, dayKey, dayPoints, monthKey, monthPoints (ranking)
 users/{uid}/friends/{friendUid}  → since
 scores/{uid}_{gameId}            → uid, gameId, points, updatedAt   (mejor puntuación)
+countryPhotos/{id}               → imageUrl, answers: ["españa", "spain"]          (reto: adivina el país)
+riddles/{id}                     → questionEs, questionEn, answers: ["sombra", "shadow"] (reto: acertijo)
 ```
+
+`countryPhotos` y `riddles` los usa el juego del email: cada partida coge un documento al azar. En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios). Las reglas de seguridad de Firestore deben permitir **leer** estas dos colecciones a cualquier usuario con sesión iniciada.
+
+### Retos del juego del email
+
+Están en `model/emailgame/EmailRules.kt`, ordenados de más fácil a más difícil (`ALL_RULES`). Los que necesitan datos de fuera los descarga `model/repository/ChallengeRepository.kt`:
+
+| Reto | De dónde sale el dato |
+|---|---|
+| Foto de un país, acertijo | Firestore (`countryPhotos`, `riddles`) |
+| Palabra del día de Wordle | `wordle.global/es` (campo `todays_word` de la página) |
+| Palabra del día de la RAE | Portada de `dle.rae.es` |
+| Artista con más oyentes / canción más escuchada de Spotify | `kworb.net` (Spotify no tiene API pública sin clave) |
+| Duración del vídeo | Página del vídeo en YouTube (`lengthSeconds`) |
+| Fase de la luna, números romanos, tabla periódica, captcha... | Se calculan en el móvil (`ChallengeData.kt`) |
+
+Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cambiado), ese reto se salta y la partida sigue. Los enlaces de YouTube no cuentan para los retos de dígitos y números romanos, pero sí para el de los elementos químicos.
 
 ### Añadir un minijuego
 

@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.model.emailgame.RuleExtra
+import com.ulpgc.EmailGame.model.emailgame.RuleGreekLetter
+import com.ulpgc.EmailGame.view.components.PlaySoundWhenTrue
 import com.ulpgc.EmailGame.view.components.GradientButton
 import com.ulpgc.EmailGame.viewmodel.EmailGameViewModel
 import com.ulpgc.EmailGame.viewmodel.RuleItem
@@ -34,6 +36,12 @@ fun EmailGameScreen(
     viewModel: EmailGameViewModel = viewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
+    // Al poner la letra griega (μ) suena su audio
+    PlaySoundWhenTrue(
+        condition = uiState.activeRules.any { it.rule == RuleGreekLetter && it.isMet },
+        soundRes = R.raw.greek_mu,
+    )
 
     Column(
         modifier = Modifier
@@ -145,7 +153,8 @@ fun RuleCard(
             }
 
             when (val extra = ruleItem.extra) {
-                is RuleExtra.Image -> ZoomablePhoto(url = extra.url)
+                is RuleExtra.Image -> ZoomablePhoto(url = extra.url, is360 = extra.is360)
+                is RuleExtra.Chess -> ChessPuzzleView(extra)
                 is RuleExtra.Captcha -> CaptchaBox(code = extra.code, onRefresh = onRefreshCaptcha)
                 is RuleExtra.Text -> Text(
                     // Los acertijos vienen de la base de datos en los dos idiomas

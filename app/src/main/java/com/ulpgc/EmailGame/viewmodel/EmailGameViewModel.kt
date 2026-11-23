@@ -3,6 +3,7 @@ package com.ulpgc.EmailGame.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ulpgc.EmailGame.model.emailgame.ALL_RULES
+import com.ulpgc.EmailGame.model.emailgame.MORSE_WORDS
 import com.ulpgc.EmailGame.model.emailgame.Availability
 import com.ulpgc.EmailGame.model.emailgame.Remote
 import com.ulpgc.EmailGame.model.emailgame.Rule
@@ -47,6 +48,7 @@ class EmailGameViewModel(
     private var context = RuleContext(
         captcha = newCaptcha(),
         videoTargetSeconds = randomVideoSeconds(),
+        morseWord = MORSE_WORDS.random(),
     )
 
     private var unlockedRulesCount = 1
@@ -73,6 +75,8 @@ class EmailGameViewModel(
     private fun loadChallengeData() {
         load({ repository.randomCountryPhoto() }) { ctx, value -> ctx.copy(countryPhoto = value) }
         load({ repository.randomRiddle() }) { ctx, value -> ctx.copy(riddle = value) }
+        load({ repository.randomChessPuzzle() }) { ctx, value -> ctx.copy(chessPuzzle = value) }
+        load({ repository.randomSongLyric() }) { ctx, value -> ctx.copy(songLyric = value) }
         load({ repository.wordleWordOfTheDay() }) { ctx, value -> ctx.copy(wordleWord = value) }
         load({ repository.raeWordOfTheDay() }) { ctx, value -> ctx.copy(raeWord = value) }
         load({ repository.spotifyTopArtist() }) { ctx, value -> ctx.copy(spotifyTopArtist = value) }

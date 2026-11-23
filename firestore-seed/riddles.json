@@ -1,0 +1,12 @@
+[
+  { "questionEs": "Oro parece, plata no es. ¿Qué es?", "questionEn": "", "answers": ["platano"] },
+  { "questionEs": "Agua pasa por mi casa, cate de mi corazón.", "questionEn": "", "answers": ["aguacate"] },
+  { "questionEs": "Lana sube, lana baja.", "questionEn": "", "answers": ["navaja"] },
+  { "questionEs": "Blanco por dentro, verde por fuera. Si quieres que te lo diga, espera.", "questionEn": "", "answers": ["pera"] },
+  { "questionEs": "Te la digo y no me entiendes, te la repito y no me comprendes.", "questionEn": "", "answers": ["tela"] },
+  { "questionEs": "Ave tengo en mi nombre y llana es mi condición.", "questionEn": "", "answers": ["avellana"] },
+  { "questionEs": "Una señorita muy aseñorada, siempre va en coche y siempre está mojada.", "questionEn": "", "answers": ["lengua"] },
+  { "questionEs": "Se pone en la mesa, se parte y se reparte, pero no se come.", "questionEn": "", "answers": ["baraja"] },
+  { "questionEs": "Si me nombras, desaparezco.", "questionEn": "If you say my name, I disappear.", "answers": ["silencio", "silence"] },
+  { "questionEs": "Cuanto más le quitas, más grande es.", "questionEn": "The more you take away, the bigger it gets.", "answers": ["agujero", "hoyo", "hole"] }
+]

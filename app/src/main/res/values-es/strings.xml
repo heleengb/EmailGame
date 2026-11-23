@@ -173,7 +173,7 @@
     <string name="rule_domain_name">Debe haber al menos una letra o número entre la @ y el dominio.</string>
     <string name="rule_weekday">Debe incluir qué día de la semana es hoy.</string>
     <string name="rule_moon">Debe incluir el emoji de la fase actual de la luna.</string>
-    <string name="rule_digit_sum">Los dígitos de tu correo deben sumar %1$d.</string>
+    <string name="rule_digit_sum">La suma de los dígitos de tu correo debe ser múltiplo de %1$d.</string>
     <string name="rule_pokemon">Debe incluir un Pokémon de tipo Normal y Hada a la vez.</string>
     <string name="rule_leap_year">Debe incluir un año bisiesto.</string>
     <string name="rule_captcha">Debe incluir este captcha:</string>
@@ -188,6 +188,14 @@
     <string name="rule_wordle">Debe incluir la palabra de hoy del Wordle (wordle.global/es).</string>
     <string name="rule_video">Debe incluir el enlace a un vídeo de YouTube que dure exactamente %1$s.</string>
     <string name="rule_prime_length">La longitud de tu correo debe ser un número primo.</string>
+    <string name="rule_greek_letter">Debe incluir la doceava letra del alfabeto griego (el símbolo, no su nombre).</string>
+    <string name="rule_morse">Debe incluir \"%1$s\" en código morse (. señal corta, - señal larga). Separa las letras con un espacio y las palabras con /.</string>
+    <string name="rule_song">Continúa esta canción (al menos %1$d palabras):</string>
+    <string name="rule_chess">Debe incluir el mejor movimiento para tu bando, en notación algebraica oficial (p. ej. Nf3, Qxf7#):</string>
+    <string name="chess_you_are_white">Juegas con blancas</string>
+    <string name="chess_you_are_black">Juegas con negras</string>
+    <string name="chess_board">Tablero de ajedrez</string>
+    <string name="email_game_photo_360">Foto 360°: arrastra para mirar alrededor</string>
     <string name="email_game_loading_rule">Cargando reto…</string>
     <string name="email_game_new_captcha">Otro captcha</string>
     <string name="email_game_photo">Foto de un país</string>

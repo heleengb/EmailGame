@@ -41,8 +41,11 @@ enum class Availability { READY, LOADING, UNAVAILABLE }
 
 /** Contenido extra de la tarjeta de una regla. La View decide cómo pintarlo. */
 sealed interface RuleExtra {
-    /** Una foto que se puede ampliar. */
-    data class Image(val url: String) : RuleExtra
+    /** Una foto que se puede ampliar. Si [is360], además se puede girar 360º. */
+    data class Image(val url: String, val is360: Boolean = false) : RuleExtra
+
+    /** Un tablero de ajedrez (dibujado desde el FEN o en foto) y con qué color juegas. */
+    data class Chess(val fen: String?, val imageUrl: String?, val playerIsWhite: Boolean) : RuleExtra
 
     /** Un captcha que se puede cambiar por otro. */
     data class Captcha(val code: String) : RuleExtra

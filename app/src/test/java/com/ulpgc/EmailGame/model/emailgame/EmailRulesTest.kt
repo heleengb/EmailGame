@@ -19,6 +19,16 @@ class EmailRulesTest {
         videoDurations = mapOf("dQw4w9WgXcQ" to 213, "abcdefghijk" to 213),
         countryPhoto = Remote.Ready(CountryPhoto("https://example.com/foto.jpg", listOf("España", "Spain"))),
         riddle = Remote.Ready(Riddle("¿Qué...?", "What...?", listOf("sombra", "shadow"))),
+        chessPuzzle = Remote.Ready(
+            ChessPuzzle(
+                fen = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+                imageUrl = null,
+                playerIsWhite = true,
+                answers = listOf("Qxf7#", "Dxf7#"),
+            )
+        ),
+        songLyric = Remote.Ready(SongLyric("Bryant Myers", "Canción", "empieza así", "uno dos tres cuatro cinco seis")),
+        morseWord = "sigma",
         wordleWord = Remote.Ready("moral"),
         raeWord = Remote.Ready("cúneo"),
         spotifyTopArtist = Remote.Ready("Bruno Mars"),
@@ -58,11 +68,62 @@ class EmailRulesTest {
     }
 
     @Test
-    fun digitSum_sumaLosDigitosSinContarLosVideos() {
-        assertTrue(RuleDigitSum.isValid("9970", ctx))
-        assertFalse(RuleDigitSum.isValid("99", ctx))
+    fun digitSum_tieneQueSerMultiploDe13() {
+        assertTrue(RuleDigitSum.isValid("94", ctx))     // 13
+        assertTrue(RuleDigitSum.isValid("9980", ctx))   // 26
+        assertFalse(RuleDigitSum.isValid("99", ctx))    // 18
+        assertFalse(RuleDigitSum.isValid("000", ctx))   // 0 no vale
         // los dígitos del id del vídeo (el 4 y el 9) no cuentan
-        assertTrue(RuleDigitSum.isValid("9970 https://youtu.be/dQw4w9WgXcQ", ctx))
+        assertTrue(RuleDigitSum.isValid("94 https://youtu.be/dQw4w9WgXcQ", ctx))
+    }
+
+    @Test
+    fun letraGriega_esLaMu() {
+        assertTrue(RuleGreekLetter.isValid("aμb", ctx))
+        assertTrue(RuleGreekLetter.isValid("Μ", ctx))   // mayúscula griega
+        assertTrue(RuleGreekLetter.isValid("µ", ctx))   // micro del teclado
+        assertFalse(RuleGreekLetter.isValid("mu", ctx))
+        assertFalse(RuleGreekLetter.isValid("λ", ctx))  // la 11ª
+    }
+
+    @Test
+    fun morse_seTraduceYSeReconoce() {
+        assertEquals("... .. --. -- .-", toMorse("sigma"))
+        assertEquals("- .-. .- .-.. .- .-.. . .-. --- / - .-. .- .-.. .- .-.. .-", toMorse("tralalero tralala"))
+        assertTrue(RuleMorse.isValid("hola ... .. --. -- .- @mail.tv", ctx))
+        assertTrue(RuleMorse.isValid("··· ·· ——· —— ·—", ctx))    // puntos y rayas del teclado
+        assertFalse(RuleMorse.isValid("....--.--.-", ctx))         // sin separar las letras
+        assertFalse(RuleMorse.isValid(".... .. --. -- .-", ctx))   // la primera letra es una H
+        assertTrue(containsMorse("- .-. .- / - .-. .-", "tra tra"))
+        assertTrue(containsMorse("- .-. .- - .-. .-", "tra tra"))
+        // todas las palabras de la lista se pueden escribir
+        MORSE_WORDS.forEach { assertTrue(it, containsMorse(toMorse(it), it)) }
+    }
+
+    @Test
+    fun ajedrez_importanLasMayusculasPeroNoLosAdornos() {
+        assertTrue(RuleChess.isValid("juego Qxf7#", ctx))
+        assertTrue(RuleChess.isValid("Qxf7", ctx))
+        assertTrue(RuleChess.isValid("Dxf7+", ctx))     // en español (D = dama)
+        assertFalse(RuleChess.isValid("qxf7", ctx))     // en minúscula sería un peón
+        assertFalse(RuleChess.isValid("Qf7", ctx))      // falta la x de la captura
+    }
+
+    @Test
+    fun ajedrez_elFenSeLeeBien() {
+        val board = com.ulpgc.EmailGame.view.minigames.emailgame.parseFenBoard(
+            "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
+        )!!
+        assertEquals('r', board[0][0])   // a8
+        assertEquals('Q', board[3][7])   // h5
+        assertEquals(null, board[4][0])  // a4 vacía
+        assertNull(com.ulpgc.EmailGame.view.minigames.emailgame.parseFenBoard("8/8/8"))
+    }
+
+    @Test
+    fun cancion_daIgualMayusculasYComas() {
+        assertTrue(RuleSong.isValid("UnoDos, tres cuatro cinco SEIS", ctx))
+        assertFalse(RuleSong.isValid("uno dos tres", ctx))
     }
 
     @Test
@@ -104,15 +165,16 @@ class EmailRulesTest {
     fun elementos_prefierenElSimboloDeDosLetras() {
         assertEquals(listOf("Pm", "C"), findElements("PmC"))
         assertEquals(listOf("Ca"), findElements("Ca"))
-        assertTrue(RuleElements.isValid("PmC", ctx))  // 61 + 6
-        assertFalse(RuleElements.isValid("Pm", ctx))
+        assertTrue(RuleElements.isValid("Cn", ctx))    // copernicio = 112
+        assertTrue(RuleElements.isValid("VAc", ctx))   // 23 + 89
+        assertFalse(RuleElements.isValid("PmC", ctx))  // 67
     }
 
     @Test
     fun elementos_cuentanTambienLosDelEnlaceDelVideo() {
         // En el id "dQw4w9WgXcQ" está la W del wolframio (74)
         assertEquals(listOf("W"), findElements("https://youtu.be/dQw4w9WgXcQ"))
-        assertFalse(RuleElements.isValid("PmC https://youtu.be/dQw4w9WgXcQ", ctx)) // 67 + 74
+        assertFalse(RuleElements.isValid("Cn https://youtu.be/dQw4w9WgXcQ", ctx)) // 112 + 74
     }
 
     @Test
@@ -148,10 +210,14 @@ class EmailRulesTest {
     fun existeUnEmailQueCumpleTodasLasReglas() {
         var email = listOf(
             "guau", "domingo", "rajoy", moonPhaseEmoji(ctx.today),
-            "2024x98",            // año bisiesto y los dígitos suman 25
+            "2024x92",            // año bisiesto · dígitos: 2+0+2+4+9+2 + el 7 de Qxf7 = 26 (2 × 13)
             "azurill", "abcdef",  // Pokémon y captcha
             "sombra", "cuneo", "brunomars", "espana", "blindinglights", "arcane", "moral",
-            "LXXXVRu",            // romano: LXXXV = 85 = 17 × 5 · elementos: V(23) + Ru(44) = 67
+            "LXXXVAc",            // romano: LXXXV = 85 = 17 × 5 · elementos: V(23) + Ac(89) = 112
+            "μ",                  // letra griega
+            "... .. --. -- .- ",  // sigma en morse
+            "unodostrescuatrocincoseis", // la canción
+            "Qxf7",               // ajedrez (Q no es un elemento químico)
             "https://youtu.be/abcdefghijk", // id sin mayúsculas: no suma elementos
         ).joinToString("") + "@mail.tv"
 

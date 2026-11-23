@@ -150,15 +150,21 @@ users/{uid}/friends/{friendUid}  → since                              (se escr
 friendRequests/{fromUid}_{toUid} → from, fromName, fromPublicId,
                                    to, toName, toPublicId, createdAt  (solicitudes de amistad pendientes)
 scores/{uid}_{gameId}            → uid, gameId, points, updatedAt   (mejor puntuación)
-countryPhotos/{id}               → imageUrl, answers: ["españa", "spain"]          (reto: adivina el país)
+countryPhotos/{id}               → imageUrl, answers: ["españa", "spain"], is360 (opcional) (reto: adivina el país)
 riddles/{id}                     → questionEs, questionEn, answers: ["sombra", "shadow"] (reto: acertijo)
+chessPuzzles/{id}                → fen (o imageUrl), side: "white"|"black", answers: ["Qxf7#", "Dxf7#"] (reto: ajedrez)
+songLyrics/{id}                  → artist, song, prompt, answer (mín. 6 palabras)  (reto: continúa la canción)
 ```
 
 Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Ese archivo es la copia oficial: al cambiarlo, hay que pegarlo también en *Firebase Console → Firestore Database → Reglas* y pulsar *Publicar*.
 
 **Amigos:** se añaden por ID de jugador y con solicitud. Enviar crea `friendRequests/{yo}_{él}`; al aceptar se escriben los dos `friends` a la vez y se borra la solicitud (`model/repository/FriendRepository.kt`). Las reglas impiden añadirse como amigo sin una solicitud previa.
 
-`countryPhotos` y `riddles` los usa el juego del email: cada partida coge un documento al azar. En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios). Las reglas de seguridad de Firestore deben permitir **leer** estas dos colecciones a cualquier usuario con sesión iniciada.
+`countryPhotos`, `riddles`, `chessPuzzles` y `songLyrics` los usa el juego del email: cada partida coge un documento al azar. En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios; **en el ajedrez sí importan las mayúsculas**, porque `Bc4` es un alfil y `bc4` un peón). Las reglas de seguridad de Firestore deben permitir **leer** estas colecciones a cualquier usuario con sesión iniciada.
+
+- **Fotos 360º:** pon `is360: true` (tipo *boolean*) en el documento. La foto tiene que ser equirectangular (el doble de ancha que de alta), que es el formato que dan las cámaras 360 y Google Street View.
+- **Ajedrez:** la posición se escribe en [FEN](https://es.wikipedia.org/wiki/Notaci%C3%B3n_de_Forsyth-Edwards) y la app dibuja el tablero (no hace falta subir fotos). Si prefieres una foto, deja `fen` vacío y pon `imageUrl`. Pon las respuestas en inglés (`Q`, `R`, `B`, `N`, `K`) y en español (`D`, `T`, `A`, `C`, `R`).
+- En `firestore-seed/` hay documentos de ejemplo para copiar en la consola (cada objeto del JSON es un documento; los campos `_comentario` no hace falta copiarlos).
 
 ### Retos del juego del email
 
@@ -166,12 +172,12 @@ Están en `model/emailgame/EmailRules.kt`, ordenados de más fácil a más difí
 
 | Reto | De dónde sale el dato |
 |---|---|
-| Foto de un país, acertijo | Firestore (`countryPhotos`, `riddles`) |
+| Foto de un país (normal o 360º), acertijo, ajedrez, continúa la canción | Firestore (`countryPhotos`, `riddles`, `chessPuzzles`, `songLyrics`) |
 | Palabra del día de Wordle | `wordle.global/es` (campo `todays_word` de la página) |
 | Palabra del día de la RAE | Portada de `dle.rae.es` |
 | Artista con más oyentes / canción más escuchada de Spotify | `kworb.net` (Spotify no tiene API pública sin clave) |
 | Duración del vídeo | Página del vídeo en YouTube (`lengthSeconds`) |
-| Fase de la luna, números romanos, tabla periódica, captcha... | Se calculan en el móvil (`ChallengeData.kt`) |
+| Fase de la luna, números romanos, tabla periódica, captcha, morse, letra griega... | Se calculan en el móvil (`ChallengeData.kt`) |
 
 Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cambiado), ese reto se salta y la partida sigue. Los enlaces de YouTube no cuentan para los retos de dígitos y números romanos, pero sí para el de los elementos químicos.
 

@@ -212,3 +212,54 @@ fun isPrime(n: Int): Boolean {
 }
 
 fun isLeapYear(year: Long): Boolean = year > 0 && (year % 4 == 0L && (year % 100 != 0L || year % 400 == 0L))
+
+// --- Código morse ---
+
+/** Palabras que pueden salir en el reto del morse. */
+val MORSE_WORDS = listOf(
+    "sigma", "mewing", "sixseven", "abascal", "rufian", "tralalero tralala",
+    "bombardiro crocodilo", "brainroot", "roblox", "keroro",
+    "Tung Tung Tung Tung Tung Tung Tung Tung Tung Sahur",
+)
+
+private val MORSE_CODE: Map<Char, String> = mapOf(
+    'a' to ".-", 'b' to "-...", 'c' to "-.-.", 'd' to "-..", 'e' to ".", 'f' to "..-.",
+    'g' to "--.", 'h' to "....", 'i' to "..", 'j' to ".---", 'k' to "-.-", 'l' to ".-..",
+    'm' to "--", 'n' to "-.", 'o' to "---", 'p' to ".--.", 'q' to "--.-", 'r' to ".-.",
+    's' to "...", 't' to "-", 'u' to "..-", 'v' to "...-", 'w' to ".--", 'x' to "-..-",
+    'y' to "-.--", 'z' to "--..",
+    '0' to "-----", '1' to ".----", '2' to "..---", '3' to "...--", '4' to "....-",
+    '5' to ".....", '6' to "-....", '7' to "--...", '8' to "---..", '9' to "----.",
+)
+
+/** "sigma" → "... .. --. -- .-" (letras separadas por espacio y palabras por " / "). */
+fun toMorse(phrase: String): String =
+    phrase.lowercase().trim().split(Regex("\\s+")).joinToString(" / ") { word ->
+        word.mapNotNull { MORSE_CODE[it] }.joinToString(" ")
+    }
+
+/**
+ * true si el texto contiene [phrase] en morse. Entre letras hay que dejar al menos un espacio
+ * (o una /) y entre palabras vale espacio o "/". Acepta también los puntos y rayas que ponen
+ * algunos teclados (·, •, —, –).
+ */
+fun containsMorse(text: String, phrase: String): Boolean {
+    val clean = text
+        .replace('·', '.').replace('•', '.')
+        .replace('—', '-').replace('–', '-').replace('−', '-')
+    val letters = phrase.lowercase().filter { it in MORSE_CODE }.map { Regex.escape(MORSE_CODE.getValue(it)) }
+    if (letters.isEmpty()) return false
+    // Que no haya más puntos o rayas pegados delante o detrás (si no, "..." valdría dentro de "....")
+    val pattern = "(?<![.\\-])" + letters.joinToString("[\\s/]+") + "(?![.\\-])"
+    return Regex(pattern).containsMatchIn(clean)
+}
+
+// --- Alfabeto griego ---
+
+/** La 12ª letra del alfabeto griego (mu): minúscula, mayúscula y el "µ" (micro) de muchos teclados. */
+val GREEK_MU = listOf('μ', 'Μ', 'µ')
+
+// --- Ajedrez ---
+
+/** Quita los adornos de una jugada ("Qxf7#!" → "Qxf7") para comparar solo la jugada. */
+fun cleanChessMove(move: String): String = move.filterNot { it in "+#!? " }

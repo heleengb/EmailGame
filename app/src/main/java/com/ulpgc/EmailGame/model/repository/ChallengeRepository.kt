@@ -2,8 +2,11 @@ package com.ulpgc.EmailGame.model.repository
 
 import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
+import com.ulpgc.EmailGame.model.emailgame.ChessPuzzle
 import com.ulpgc.EmailGame.model.emailgame.CountryPhoto
+import com.ulpgc.EmailGame.model.emailgame.MIN_SONG_WORDS
 import com.ulpgc.EmailGame.model.emailgame.Riddle
+import com.ulpgc.EmailGame.model.emailgame.SongLyric
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -25,13 +28,18 @@ class ChallengeRepository(
 ) {
     // ---------- Firestore ----------
 
-    /** Una foto de país al azar. Documento: { imageUrl: "https://...", answers: ["españa", "spain"] } */
+    /**
+     * Una foto de país al azar.
+     * Documento: { imageUrl: "https://...", answers: ["españa", "spain"], is360: false }
+     * (is360 es opcional: ponlo a true si la foto es panorámica 360º).
+     */
     suspend fun randomCountryPhoto(): CountryPhoto? = runCatching {
         db.collection(COUNTRY_PHOTOS).get().await().documents
             .mapNotNull { doc ->
                 val url = doc.getString("imageUrl")
                 val answers = doc.stringList("answers")
-                if (url.isNullOrBlank() || answers.isEmpty()) null else CountryPhoto(url, answers)
+                if (url.isNullOrBlank() || answers.isEmpty()) null
+                else CountryPhoto(url, answers, is360 = doc.getBoolean("is360") ?: false)
             }
             .randomOrNull()
     }.orNullLogging("la foto del país")
@@ -49,6 +57,48 @@ class ChallengeRepository(
             }
             .randomOrNull()
     }.orNullLogging("el acertijo")
+
+    /**
+     * Una posición de ajedrez al azar.
+     * Documento: { fen: "r1bqkb1r/...", imageUrl: "https://..." (si no hay fen),
+     *              side: "white" | "black", answers: ["Qxf7#", "Dxf7#"] }
+     * Si no hay "side", se usa el turno que dice el FEN.
+     */
+    suspend fun randomChessPuzzle(): ChessPuzzle? = runCatching {
+        db.collection(CHESS_PUZZLES).get().await().documents
+            .mapNotNull { doc ->
+                val fen = doc.getString("fen")?.trim()?.takeIf { it.isNotBlank() }
+                val url = doc.getString("imageUrl")?.trim()?.takeIf { it.isNotBlank() }
+                val answers = doc.stringList("answers")
+                val side = doc.getString("side")?.lowercase()
+                    ?: fen?.split(" ")?.getOrNull(1)?.let { if (it == "b") "black" else "white" }
+                if ((fen == null && url == null) || answers.isEmpty() || side == null) null
+                else ChessPuzzle(fen = fen, imageUrl = url, playerIsWhite = side != "black", answers = answers)
+            }
+            .randomOrNull()
+    }.orNullLogging("la posición de ajedrez")
+
+    /**
+     * Un trozo de canción al azar.
+     * Documento: { artist: "Bryant Myers", song: "...", prompt: "lo que se enseña", answer: "cómo sigue" }
+     * Se ignoran las que tengan menos de MIN_SONG_WORDS palabras en "answer".
+     */
+    suspend fun randomSongLyric(): SongLyric? = runCatching {
+        db.collection(SONG_LYRICS).get().await().documents
+            .mapNotNull { doc ->
+                val prompt = doc.getString("prompt").orEmpty().trim()
+                val answer = doc.getString("answer").orEmpty().trim()
+                val words = answer.split(Regex("\\s+")).count { it.isNotBlank() }
+                if (prompt.isBlank() || words < MIN_SONG_WORDS) null
+                else SongLyric(
+                    artist = doc.getString("artist").orEmpty().ifBlank { "Bryant Myers" },
+                    song = doc.getString("song").orEmpty(),
+                    prompt = prompt,
+                    answer = answer,
+                )
+            }
+            .randomOrNull()
+    }.orNullLogging("la canción")
 
     private fun com.google.firebase.firestore.DocumentSnapshot.stringList(field: String): List<String> =
         (get(field) as? List<*>)?.filterIsInstance<String>().orEmpty()

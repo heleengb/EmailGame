@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -30,12 +32,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontFamily
@@ -46,14 +52,18 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
+import coil3.compose.rememberAsyncImagePainter
 import com.ulpgc.EmailGame.R
 import kotlin.random.Random
 
 // Piezas de las tarjetas de los retos: la foto que se amplía y el captcha.
 
-/** Miniatura de la foto. Al tocarla se abre a pantalla completa y se puede ampliar. */
+/**
+ * Miniatura de la foto. Al tocarla se abre a pantalla completa y se puede ampliar.
+ * Si [is360] es true, a pantalla completa se puede girar arrastrando (foto panorámica 360º).
+ */
 @Composable
-fun ZoomablePhoto(url: String) {
+fun ZoomablePhoto(url: String, is360: Boolean = false) {
     var fullScreen by remember { mutableStateOf(false) }
     val description = stringResource(R.string.email_game_photo)
 
@@ -70,6 +80,18 @@ fun ZoomablePhoto(url: String) {
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
+        if (is360) {
+            Text(
+                text = "360°",
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(8.dp)
+                    .background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(50))
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+            )
+        }
         Icon(
             imageVector = Icons.Default.ZoomIn,
             contentDescription = null,
@@ -87,7 +109,11 @@ fun ZoomablePhoto(url: String) {
             onDismissRequest = { fullScreen = false },
             properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
-            ZoomableImage(url = url, description = description, onClose = { fullScreen = false })
+            if (is360) {
+                PanoramaImage(url = url, description = description, onClose = { fullScreen = false })
+            } else {
+                ZoomableImage(url = url, description = description, onClose = { fullScreen = false })
+            }
         }
     }
 }
@@ -123,6 +149,70 @@ private fun ZoomableImage(url: String, description: String, onClose: () -> Unit)
                     translationX = offset.x
                     translationY = offset.y
                 },
+        )
+        IconButton(
+            onClick = onClose,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(16.dp)
+                .background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(50)),
+        ) {
+            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.email_game_close_photo), tint = Color.White)
+        }
+    }
+}
+
+/**
+ * Foto 360º a pantalla completa. Las fotos 360 son "equirectangulares": el doble de anchas que
+ * de altas, y el borde derecho continúa en el izquierdo. Aquí la foto llena el alto de la pantalla
+ * y se repite a los lados, así que al arrastrar se da la vuelta completa sin llegar nunca al final.
+ * Con dos dedos se amplía (y entonces también se puede mirar arriba y abajo).
+ */
+@Composable
+private fun PanoramaImage(url: String, description: String, onClose: () -> Unit) {
+    val painter = rememberAsyncImagePainter(url)
+    var zoom by remember { mutableFloatStateOf(1f) }
+    var yaw by remember { mutableFloatStateOf(0f) }   // giro izquierda-derecha (en píxeles)
+    var pitch by remember { mutableFloatStateOf(0f) } // giro arriba-abajo (en píxeles)
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black),
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .semantics { contentDescription = description }
+                .pointerInput(Unit) {
+                    detectTransformGestures { _, pan, zoomChange, _ ->
+                        zoom = (zoom * zoomChange).coerceIn(1f, 4f)
+                        yaw += pan.x
+                        val maxPitch = size.height * (zoom - 1f) / 2f
+                        pitch = (pitch + pan.y).coerceIn(-maxPitch, maxPitch)
+                    }
+                },
+        ) {
+            val height = size.height * zoom
+            val width = height * 2f
+            val top = (size.height - height) / 2f + pitch.coerceIn(-(height - size.height) / 2f, (height - size.height) / 2f)
+            // Primera copia que asoma por la izquierda; después se van poniendo copias hasta llenar
+            var left = ((yaw % width) + width) % width - width
+            while (left < size.width) {
+                translate(left = left, top = top) {
+                    with(painter) { draw(Size(width, height)) }
+                }
+                left += width
+            }
+        }
+        Text(
+            text = stringResource(R.string.email_game_photo_360),
+            color = Color.White,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(24.dp)
+                .background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(50))
+                .padding(horizontal = 12.dp, vertical = 6.dp),
         )
         IconButton(
             onClick = onClose,

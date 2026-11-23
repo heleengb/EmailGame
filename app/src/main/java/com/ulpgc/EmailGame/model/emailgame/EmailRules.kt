@@ -85,12 +85,15 @@ object RuleMoonPhase : Rule {
 }
 
 object RuleDigitSum : Rule {
-    const val TARGET = 25
+    /** La suma de los dígitos tiene que ser múltiplo de este número (y mayor que 0). */
+    const val MULTIPLE_OF = 13
     override val id = 10
     override val descriptionRes = R.string.rule_digit_sum
-    override fun descriptionArgs(ctx: RuleContext) = listOf(TARGET)
-    override fun isValid(text: String, ctx: RuleContext) =
-        text.withoutVideoUrls().filter { it.isDigit() }.sumOf { it.digitToInt() } == TARGET
+    override fun descriptionArgs(ctx: RuleContext) = listOf(MULTIPLE_OF)
+    override fun isValid(text: String, ctx: RuleContext): Boolean {
+        val sum = text.withoutVideoUrls().filter { it.isDigit() }.sumOf { it.digitToInt() }
+        return sum > 0 && sum % MULTIPLE_OF == 0
+    }
 }
 
 object RulePokemon : Rule {
@@ -114,6 +117,13 @@ object RuleCaptcha : Rule {
     override fun extra(ctx: RuleContext) = RuleExtra.Captcha(ctx.captcha)
     override fun isValid(text: String, ctx: RuleContext) =
         ctx.captcha.isNotEmpty() && text.contains(ctx.captcha, ignoreCase = true)
+}
+
+/** La 12ª letra del alfabeto griego: μ (mu). Al ponerla suena un audio (lo hace la View). */
+object RuleGreekLetter : Rule {
+    override val id = 26
+    override val descriptionRes = R.string.rule_greek_letter
+    override fun isValid(text: String, ctx: RuleContext) = text.any { it in GREEK_MU }
 }
 
 // ===== Nivel 3: toca buscar fuera =====
@@ -148,7 +158,8 @@ object RuleCountryPhoto : Rule {
     override val id = 17
     override val descriptionRes = R.string.rule_country_photo
     override fun availability(ctx: RuleContext) = ctx.countryPhoto.availability
-    override fun extra(ctx: RuleContext) = ctx.countryPhoto.valueOrNull()?.let { RuleExtra.Image(it.imageUrl) }
+    override fun extra(ctx: RuleContext) =
+        ctx.countryPhoto.valueOrNull()?.let { RuleExtra.Image(it.imageUrl, it.is360) }
     override fun isValid(text: String, ctx: RuleContext) =
         ctx.countryPhoto.valueOrNull()?.let { text.containsAnyNormalized(it.answers) } ?: false
 }
@@ -180,10 +191,33 @@ object RuleSeries : Rule {
         text.containsAnyNormalized(SERIES_IMDB_RATINGS.filterValues { it >= MIN_RATING }.keys)
 }
 
+object RuleMorse : Rule {
+    override val id = 27
+    override val descriptionRes = R.string.rule_morse
+    override fun descriptionArgs(ctx: RuleContext) = listOf(ctx.morseWord)
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.morseWord.isNotEmpty() && containsMorse(text, ctx.morseWord)
+}
+
+object RuleSong : Rule {
+    override val id = 28
+    override val descriptionRes = R.string.rule_song
+    override fun descriptionArgs(ctx: RuleContext) = listOf(MIN_SONG_WORDS)
+    override fun availability(ctx: RuleContext) = ctx.songLyric.availability
+    override fun extra(ctx: RuleContext) = ctx.songLyric.valueOrNull()?.let {
+        // El título es opcional: "— Canción (Bryant Myers)" o solo "— Bryant Myers"
+        val source = if (it.song.isBlank()) it.artist else "${it.song} (${it.artist})"
+        val text = "«${it.prompt}…»\n— $source"
+        RuleExtra.Text(es = text, en = text)
+    }
+    override fun isValid(text: String, ctx: RuleContext) =
+        ctx.songLyric.valueOrNull()?.let { text.containsAnyNormalized(listOf(it.answer)) } ?: false
+}
+
 // ===== Nivel 4: modo experto =====
 
 object RuleElements : Rule {
-    const val TARGET = 67
+    const val TARGET = 112
     override val id = 21
     override val descriptionRes = R.string.rule_elements
     override fun descriptionArgs(ctx: RuleContext) = listOf(TARGET)
@@ -220,6 +254,21 @@ object RulePrimeLength : Rule {
     override fun isValid(text: String, ctx: RuleContext) = isPrime(text.codePointCount(0, text.length))
 }
 
+object RuleChess : Rule {
+    override val id = 29
+    override val descriptionRes = R.string.rule_chess
+    override fun availability(ctx: RuleContext) = ctx.chessPuzzle.availability
+    override fun extra(ctx: RuleContext) =
+        ctx.chessPuzzle.valueOrNull()?.let { RuleExtra.Chess(it.fen, it.imageUrl, it.playerIsWhite) }
+    // Aquí SÍ importan las mayúsculas: "Bc4" (alfil) no es lo mismo que "bc4" (peón).
+    // Los +, # y ! dan igual: "Qxf7" vale aunque la respuesta sea "Qxf7#".
+    override fun isValid(text: String, ctx: RuleContext): Boolean {
+        val puzzle = ctx.chessPuzzle.valueOrNull() ?: return false
+        val clean = cleanChessMove(text)
+        return puzzle.answers.map(::cleanChessMove).any { it.isNotEmpty() && it in clean }
+    }
+}
+
 /** Orden en que se van desbloqueando las reglas (de más fácil a más difícil). */
 val ALL_RULES: List<Rule> = listOf(
     // Nivel 1
@@ -238,6 +287,7 @@ val ALL_RULES: List<Rule> = listOf(
     RulePokemon,
     RuleLeapYear,
     RuleCaptcha,
+    RuleGreekLetter,
     // Nivel 3
     RuleRiddle,
     RuleRaeWord,
@@ -246,9 +296,12 @@ val ALL_RULES: List<Rule> = listOf(
     RuleRomanDivisible,
     RuleSpotifySong,
     RuleSeries,
+    RuleMorse,
+    RuleSong,
     // Nivel 4
     RuleElements,
     RuleWordle,
     RuleVideo,
+    RuleChess,
     RulePrimeLength,
 )

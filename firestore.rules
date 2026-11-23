@@ -61,5 +61,11 @@ service cloud.firestore {
     match /riddles/{id} {
       allow read: if signedIn();
     }
+    match /chessPuzzles/{id} {
+      allow read: if signedIn();
+    }
+    match /songLyrics/{id} {
+      allow read: if signedIn();
+    }
   }
 }

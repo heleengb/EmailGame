@@ -183,7 +183,7 @@
     <string name="rule_domain_name">There must be at least one letter or number between the @ and the domain.</string>
     <string name="rule_weekday">It must include what day of the week it is today.</string>
     <string name="rule_moon">It must include the emoji of the current moon phase.</string>
-    <string name="rule_digit_sum">The digits in your email must add up to %1$d.</string>
+    <string name="rule_digit_sum">The sum of the digits in your email must be a multiple of %1$d.</string>
     <string name="rule_pokemon">It must include a Pokémon that is both Normal and Fairy type.</string>
     <string name="rule_leap_year">It must include a leap year.</string>
     <string name="rule_captcha">It must include this captcha:</string>
@@ -198,6 +198,14 @@
     <string name="rule_wordle">It must include the Wordle word of the day (wordle.global/es).</string>
     <string name="rule_video">It must include the link to a YouTube video that lasts exactly %1$s.</string>
     <string name="rule_prime_length">The length of your email must be a prime number.</string>
+    <string name="rule_greek_letter">It must include the 12th letter of the Greek alphabet (the symbol, not its name).</string>
+    <string name="rule_morse">It must include \"%1$s\" in Morse code (. short signal, - long signal). Separate letters with a space and words with /.</string>
+    <string name="rule_song">Continue this song (at least %1$d words):</string>
+    <string name="rule_chess">It must include the best move for your side, in official algebraic notation (e.g. Nf3, Qxf7#):</string>
+    <string name="chess_you_are_white">You play White</string>
+    <string name="chess_you_are_black">You play Black</string>
+    <string name="chess_board">Chess board</string>
+    <string name="email_game_photo_360">360° photo: drag to look around</string>
     <string name="email_game_loading_rule">Loading challenge…</string>
     <string name="email_game_new_captcha">New captcha</string>
     <string name="email_game_photo">Photo of a country</string>

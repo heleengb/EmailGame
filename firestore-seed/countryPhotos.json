@@ -1,0 +1,103 @@
+[
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg/1920px-80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg",
+    "answers": [
+      "peru",
+      "perú"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg/1920px-1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg",
+    "answers": [
+      "grecia",
+      "greece"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Al_Khazneh_Petra_edit_2.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Al_Khazneh_Petra_edit_2.jpg/1280px-Al_Khazneh_Petra_edit_2.jpg",
+    "answers": [
+      "jordania",
+      "jordan"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_at_sunrise_5.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Angkor_Wat_at_sunrise_5.jpg/1920px-Angkor_Wat_at_sunrise_5.jpg",
+    "answers": [
+      "camboya",
+      "cambodia",
+      "camboja"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg/1920px-Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg",
+    "answers": [
+      "japon",
+      "japan"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Chefchaouen_-_blue_city_in_Morocco.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Chefchaouen_-_blue_city_in_Morocco.jpg/1920px-Chefchaouen_-_blue_city_in_Morocco.jpg",
+    "answers": [
+      "marruecos",
+      "morocco"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Ahu_Tongariki.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Ahu_Tongariki.jpg/1920px-Ahu_Tongariki.jpg",
+    "answers": [
+      "chile"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Cappadocia_Aerial_View_Landscape.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Cappadocia_Aerial_View_Landscape.jpg/1920px-Cappadocia_Aerial_View_Landscape.jpg",
+    "answers": [
+      "turquia",
+      "turkey",
+      "turkiye"
+    ],
+    "is360": false
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Colosseum_%E2%80%93_Panorama_(Greg_Zaal_and_Rico_Cilliers_via_Poly_Haven).jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Colosseum_%E2%80%93_Panorama_%28Greg_Zaal_and_Rico_Cilliers_via_Poly_Haven%29.jpg/3840px-Colosseum_%E2%80%93_Panorama_%28Greg_Zaal_and_Rico_Cilliers_via_Poly_Haven%29.jpg",
+    "answers": [
+      "italia",
+      "italy"
+    ],
+    "is360": true
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:Louvre_panosphere_20200303.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Louvre_panosphere_20200303.jpg/3840px-Louvre_panosphere_20200303.jpg",
+    "answers": [
+      "francia",
+      "france"
+    ],
+    "is360": true
+  },
+  {
+    "_source": "https://commons.wikimedia.org/wiki/File:2024-03-19_192645_Berlin_Brandenburger_Tor.jpg",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/2024-03-19_192645_Berlin_Brandenburger_Tor.jpg/3840px-2024-03-19_192645_Berlin_Brandenburger_Tor.jpg",
+    "answers": [
+      "alemania",
+      "germany",
+      "deutschland"
+    ],
+    "is360": true
+  }
+]

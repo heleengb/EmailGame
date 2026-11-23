@@ -18,11 +18,36 @@ sealed interface Remote<out T> {
     fun valueOrNull(): T? = (this as? Ready)?.value
 }
 
-/** Foto de un país (colección "countryPhotos" de Firestore). */
-data class CountryPhoto(val imageUrl: String, val answers: List<String>)
+/**
+ * Foto de un país (colección "countryPhotos" de Firestore).
+ * @param is360 true si es una foto panorámica 360º (equirectangular, el doble de ancha que de alta).
+ */
+data class CountryPhoto(val imageUrl: String, val answers: List<String>, val is360: Boolean = false)
 
 /** Acertijo (colección "riddles" de Firestore). */
 data class Riddle(val questionEs: String, val questionEn: String, val answers: List<String>)
+
+/**
+ * Posición de ajedrez (colección "chessPuzzles" de Firestore).
+ * El tablero se dibuja a partir de [fen]; si no hay FEN, se enseña la foto de [imageUrl].
+ * @param answers jugadas válidas en notación algebraica ("Qxf7#", "Dxf7#"...).
+ */
+data class ChessPuzzle(
+    val fen: String?,
+    val imageUrl: String?,
+    val playerIsWhite: Boolean,
+    val answers: List<String>,
+)
+
+/**
+ * Trozo de canción para continuar (colección "songLyrics" de Firestore).
+ * @param prompt lo que se le enseña al jugador.
+ * @param answer cómo sigue la canción (al menos [MIN_SONG_WORDS] palabras).
+ */
+data class SongLyric(val artist: String, val song: String, val prompt: String, val answer: String)
+
+/** Palabras mínimas que tiene que escribir el jugador para continuar la canción. */
+const val MIN_SONG_WORDS = 6
 
 /**
  * Todo lo que las reglas necesitan saber además del texto.
@@ -37,6 +62,10 @@ data class RuleContext(
     val videoDurations: Map<String, Int?> = emptyMap(),
     val countryPhoto: Remote<CountryPhoto> = Remote.Loading,
     val riddle: Remote<Riddle> = Remote.Loading,
+    val chessPuzzle: Remote<ChessPuzzle> = Remote.Loading,
+    val songLyric: Remote<SongLyric> = Remote.Loading,
+    /** Palabra que hay que escribir en morse (sale al azar de [MORSE_WORDS]). */
+    val morseWord: String = "",
     val wordleWord: Remote<String> = Remote.Loading,
     val raeWord: Remote<String> = Remote.Loading,
     val spotifyTopArtist: Remote<String> = Remote.Loading,

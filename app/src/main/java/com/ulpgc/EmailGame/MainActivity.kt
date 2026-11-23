@@ -12,11 +12,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.ulpgc.EmailGame.model.repository.ScoreRepository
 import com.ulpgc.EmailGame.model.repository.UserRepository
 import com.ulpgc.EmailGame.view.navigation.AppNavHost
 import com.ulpgc.EmailGame.view.theme.EmailGameTheme
 import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
 
 /**
  * Punto de entrada de la app (la abre Android al pulsar el icono, ver AndroidManifest.xml).
@@ -41,6 +45,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Coil (la librería que carga las fotos) se identifica por defecto como "okhttp", y algunas
+     * webs, como Wikimedia/Wikipedia, de donde salen las fotos de los países, lo bloquean (error 403).
+     * Por eso las descargas de fotos dicen el nombre de la app.
+     */
+    private fun setUpImageLoading() {
+        SingletonImageLoader.setSafe { context ->
+            val client = OkHttpClient.Builder()
+                .addInterceptor { chain ->
+                    chain.proceed(chain.request().newBuilder().header("User-Agent", IMAGE_USER_AGENT).build())
+                }
+                .build()
+            ImageLoader.Builder(context)
+                .components { add(OkHttpNetworkFetcherFactory(callFactory = { client })) }
+                .build()
+        }
+    }
+
+    private companion object {
+        const val IMAGE_USER_AGENT = "EmailGame/1.0 (Android app; ULPGC student project)"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // Barras del sistema transparentes con iconos claros (la app es oscura)
         enableEdgeToEdge(
@@ -48,6 +74,7 @@ class MainActivity : AppCompatActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        setUpImageLoading()
         setContent {
             EmailGameTheme {
                 Surface(

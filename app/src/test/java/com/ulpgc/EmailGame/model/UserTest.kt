@@ -29,4 +29,25 @@ class UserTest {
     fun publicId_usaLos8PrimerosCaracteresEnMayusculas() {
         assertEquals("EG-ABCD1234", User("abcd1234xyz", "Luna", "luna@test.com").publicId)
     }
+
+    @Test
+    fun normalizePublicId_aceptaMinusculasEspaciosYSinPrefijo() {
+        assertEquals("EG-LLMN0BMZ", User.normalizePublicId("EG-LLMN0BMZ"))
+        assertEquals("EG-LLMN0BMZ", User.normalizePublicId("  eg-llmn0bmz "))
+        assertEquals("EG-LLMN0BMZ", User.normalizePublicId("llmn0bmz"))
+    }
+
+    @Test
+    fun normalizePublicId_rechazaFormatosIncorrectos() {
+        assertEquals(null, User.normalizePublicId(""))
+        assertEquals(null, User.normalizePublicId("EG-123"))        // demasiado corto
+        assertEquals(null, User.normalizePublicId("EG-123456789"))  // demasiado largo
+        assertEquals(null, User.normalizePublicId("EG-LLMN 0BM"))   // con espacios dentro
+        assertEquals(null, User.normalizePublicId("EG-LLMN-0BM"))   // con símbolos
+    }
+
+    @Test
+    fun friendRequestId_esDeQuienAQuien() {
+        assertEquals("ana_luis", FriendRequest.idOf("ana", "luis"))
+    }
 }

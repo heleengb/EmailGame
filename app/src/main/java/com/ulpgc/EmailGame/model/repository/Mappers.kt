@@ -11,6 +11,7 @@ import java.time.LocalDate
 // la versión release (R8) no rompa nada al renombrar clases.
 
 // Nombres de los campos del documento users/{uid}
+internal const val PUBLIC_ID = "publicId"
 internal const val STREAK_DAYS = "streakDays"
 internal const val STREAK_LAST_PLAYED = "streakLastPlayed"
 internal const val TOTAL_POINTS = "totalPoints"

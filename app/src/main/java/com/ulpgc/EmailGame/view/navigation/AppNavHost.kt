@@ -18,7 +18,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ulpgc.EmailGame.view.AuthScreen
-import com.ulpgc.EmailGame.view.FriendsScreen
+import com.ulpgc.EmailGame.view.friends.FriendsScreen
 import com.ulpgc.EmailGame.view.HomeScreen
 import com.ulpgc.EmailGame.view.settings.SettingsScreen
 import com.ulpgc.EmailGame.view.components.MainBottomBar

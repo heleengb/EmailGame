@@ -83,6 +83,7 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   ├── AuthViewModel.kt
 │   ├── HomeViewModel.kt
 │   ├── FriendsViewModel.kt
+│   ├── ManageFriendsViewModel.kt
 │   ├── SettingsViewModel.kt
 │   ├── EmailGameViewModel.kt
 │   └── TriviaViewModel.kt
@@ -94,7 +95,7 @@ app/src/main/java/com/ulpgc/EmailGame/
     │                              pie de pestañas, selector, panel inferior...)
     ├── AuthScreen.kt            → Inicio de sesión y registro
     ├── HomeScreen.kt            → Pestaña "Jugar"
-    ├── FriendsScreen.kt         → Pestaña "Amigos"
+    ├── friends/                 → Pestaña "Amigos" (ranking) y panel "Gestionar amigos"
     ├── settings/                → Pestaña "Ajustes" y sus ventanas (sonidos, idioma...)
     └── minigames/               → Contrato MiniGame, registro y un paquete por minijuego (emailgame/, trivia/)
 ```
@@ -142,14 +143,20 @@ Para **añadir un idioma** (por ejemplo, francés): crear `values-fr/strings.xml
 ### Base de datos (Cloud Firestore)
 
 ```
-users/{uid}                      → name, email, createdAt,
+users/{uid}                      → name, email, createdAt, publicId ("EG-XXXXXXXX"),
                                    streakDays, streakLastPlayed,                       (racha)
                                    totalPoints, dayKey, dayPoints, monthKey, monthPoints (ranking)
-users/{uid}/friends/{friendUid}  → since
+users/{uid}/friends/{friendUid}  → since                              (se escribe en los dos al aceptar)
+friendRequests/{fromUid}_{toUid} → from, fromName, fromPublicId,
+                                   to, toName, toPublicId, createdAt  (solicitudes de amistad pendientes)
 scores/{uid}_{gameId}            → uid, gameId, points, updatedAt   (mejor puntuación)
 countryPhotos/{id}               → imageUrl, answers: ["españa", "spain"]          (reto: adivina el país)
 riddles/{id}                     → questionEs, questionEn, answers: ["sombra", "shadow"] (reto: acertijo)
 ```
+
+Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Ese archivo es la copia oficial: al cambiarlo, hay que pegarlo también en *Firebase Console → Firestore Database → Reglas* y pulsar *Publicar*.
+
+**Amigos:** se añaden por ID de jugador y con solicitud. Enviar crea `friendRequests/{yo}_{él}`; al aceptar se escriben los dos `friends` a la vez y se borra la solicitud (`model/repository/FriendRepository.kt`). Las reglas impiden añadirse como amigo sin una solicitud previa.
 
 `countryPhotos` y `riddles` los usa el juego del email: cada partida coge un documento al azar. En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios). Las reglas de seguridad de Firestore deben permitir **leer** estas dos colecciones a cualquier usuario con sesión iniciada.
 
@@ -180,6 +187,5 @@ Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuaci�
 ### Pendiente
 
 - Pantalla de **selección de modo de juego** (botón "Modo Arcade").
-- **Añadir amigos** (el ranking ya funciona).
 - Contenido de **Ajustes** (perfil, notificaciones…).
 - **Reto del día** dinámico (ahora es fijo).

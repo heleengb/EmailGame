@@ -39,6 +39,8 @@ data class FriendsUiState(
     /** Frase de ánimo bajo la tabla (p. ej. "A 210 puntos del top 3"). */
     val motivation: UiText? = null,
     val error: UiText? = null,
+    /** true mientras está abierto el panel "Gestionar amigos". */
+    val isManageFriendsOpen: Boolean = false,
 )
 
 class FriendsViewModel(
@@ -57,6 +59,14 @@ class FriendsViewModel(
     fun onScopeChange(scope: RankingScope) {
         if (scope == _uiState.value.scope) return
         _uiState.update { it.copy(scope = scope) }
+        refresh()
+    }
+
+    fun onOpenManageFriends() = _uiState.update { it.copy(isManageFriendsOpen = true) }
+
+    /** Al cerrar el panel se recarga el ranking: puede haber amigos nuevos (o alguno menos). */
+    fun onCloseManageFriends() {
+        _uiState.update { it.copy(isManageFriendsOpen = false) }
         refresh()
     }
 

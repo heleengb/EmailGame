@@ -1,4 +1,4 @@
-package com.ulpgc.EmailGame.view
+package com.ulpgc.EmailGame.view.friends
 
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
@@ -23,7 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PersonAddAlt
+import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -93,9 +93,9 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
                     .height(48.dp),
             )
             GradientButton(
-                text = stringResource(R.string.friends_add),
-                icon = Icons.Outlined.PersonAddAlt,
-                onClick = { /* TODO: añadir amigos */ },
+                text = stringResource(R.string.friends_manage),
+                icon = Icons.Outlined.Group,
+                onClick = viewModel::onOpenManageFriends,
                 height = 48.dp,
                 textStyle = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 modifier = Modifier.weight(1f),
@@ -165,6 +165,10 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
             color = TextSecondary,
         )
         Spacer(Modifier.height(8.dp))
+    }
+
+    if (state.isManageFriendsOpen) {
+        ManageFriendsSheet(onDismiss = viewModel::onCloseManageFriends)
     }
 }
 

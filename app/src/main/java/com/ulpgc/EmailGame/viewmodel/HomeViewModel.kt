@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -23,6 +24,11 @@ data class HomeUiState(
 class HomeViewModel(
     userRepository: UserRepository = UserRepository(),
 ) : ViewModel() {
+
+    init {
+        // Cuentas antiguas: guardar su ID público para que se las pueda añadir como amigas
+        viewModelScope.launch { runCatching { userRepository.ensurePublicIdSaved() } }
+    }
 
     /** Se actualiza solo cuando cambia la racha en Firestore (p. ej. al terminar una partida). */
     val uiState: StateFlow<HomeUiState> = userRepository.observeStreak()

@@ -1,6 +1,21 @@
 package com.ulpgc.EmailGame.view.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.view.theme.SelectedTab
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,7 +43,10 @@ import com.ulpgc.EmailGame.view.theme.TextSecondary
  *
  * Solo pone el "marco": asa, título y subtítulo. Lo de dentro lo decide quien lo usa.
  *
- * @param onDismiss se llama al cerrar el panel (deslizando hacia abajo o tocando fuera).
+ * @param onDismiss se llama al cerrar el panel (deslizando hacia abajo, tocando fuera o con la ✕).
+ * @param showCloseButton muestra una ✕ arriba a la derecha para cerrar.
+ *
+ * Si el contenido no cabe en la pantalla, se puede hacer scroll.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,6 +54,7 @@ fun AppBottomSheet(
     title: String,
     onDismiss: () -> Unit,
     subtitle: String? = null,
+    showCloseButton: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ModalBottomSheet(
@@ -48,10 +67,35 @@ fun AppBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = TextPrimary,
+                    modifier = Modifier.weight(1f),
+                )
+                if (showCloseButton) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(SelectedTab)
+                            .clickable(onClick = onDismiss),
+                    ) {
+                        Icon(
+                            Icons.Outlined.Close,
+                            contentDescription = stringResource(R.string.close),
+                            tint = TextPrimary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+            }
             if (subtitle != null) {
                 Spacer(Modifier.height(4.dp))
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)

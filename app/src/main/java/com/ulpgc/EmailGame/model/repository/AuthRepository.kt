@@ -2,6 +2,7 @@ package com.ulpgc.EmailGame.model.repository
 
 import androidx.annotation.StringRes
 import com.ulpgc.EmailGame.R
+import com.ulpgc.EmailGame.model.User
 
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
@@ -48,6 +49,7 @@ class AuthRepository(
             mapOf(
                 "name" to name,
                 "email" to email,
+                PUBLIC_ID to User.publicIdOf(uid), // para que otros le encuentren por su ID
                 "createdAt" to FieldValue.serverTimestamp(),
             )
         ).await()

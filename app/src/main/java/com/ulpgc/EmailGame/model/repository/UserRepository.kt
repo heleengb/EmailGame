@@ -1,8 +1,6 @@
 package com.ulpgc.EmailGame.model.repository
 
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import com.ulpgc.EmailGame.model.Streak
@@ -34,26 +32,19 @@ class UserRepository(
             .await()
     }
 
-    /** Busca un usuario por su email (para añadirlo como amigo). */
-    suspend fun findByEmail(email: String): User? =
-        db.collection(USERS).whereEqualTo("email", email).limit(1)
-            .get().await().documents.firstOrNull()?.toUser()
-
     /**
-     * Añade un amigo a MI lista (users/{yo}/friends/{amigo}).
-     * Ojo: es en un solo sentido, como "seguir" en Instagram.
+     * Las cuentas creadas antes de existir el campo "publicId" no lo tienen guardado,
+     * así que nadie podría encontrarlas por su ID. Esto lo añade si falta.
      */
-    suspend fun addFriend(friendUid: String) {
-        db.collection(USERS).document(myUid()).collection(FRIENDS).document(friendUid)
-            .set(mapOf("since" to FieldValue.serverTimestamp())).await()
+    suspend fun ensurePublicIdSaved() {
+        val uid = auth.currentUser?.uid ?: return
+        val doc = db.collection(USERS).document(uid)
+        if (doc.get().await().getString(PUBLIC_ID) == null) {
+            doc.set(mapOf(PUBLIC_ID to User.publicIdOf(uid)), SetOptions.merge()).await()
+        }
     }
 
-    suspend fun removeFriend(friendUid: String) {
-        db.collection(USERS).document(myUid()).collection(FRIENDS).document(friendUid)
-            .delete().await()
-    }
-
-    /** uids de mis amigos. */
+    /** uids de mis amigos (para añadir o quitar amigos, ver FriendRepository). */
     suspend fun getFriendIds(): List<String> =
         db.collection(USERS).document(myUid()).collection(FRIENDS)
             .get().await().documents.map { it.id }

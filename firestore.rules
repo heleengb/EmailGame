@@ -1,0 +1,65 @@
+// Reglas de seguridad de Cloud Firestore de EmailG@me.
+// Este archivo es la copia oficial: si las cambiáis, cambiadlas aquí Y en
+// Firebase Console > Firestore Database > Reglas (copiar, pegar y "Publicar").
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // ¿Existe una solicitud de amistad de "fromUid" a "toUid"?
+    function requestExists(fromUid, toUid) {
+      return exists(/databases/$(db)/documents/friendRequests/$(fromUid + '_' + toUid));
+    }
+
+    // --- Usuarios ---
+    // Cualquiera con sesión puede ver perfiles (nombre, ID, puntos): lo necesitan el ranking
+    // y la búsqueda de amigos. Cada uno solo puede modificar el suyo.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if request.auth.uid == uid;
+
+      // Amigos de "uid". Solo él ve su lista.
+      // Se crean al ACEPTAR una solicitud de "friendUid" a "uid" (o al revés), y quien acepta
+      // escribe los dos lados a la vez. Sin solicitud, nadie puede añadirse como amigo.
+      match /friends/{friendUid} {
+        allow read: if request.auth.uid == uid;
+        allow create, update: if
+            (request.auth.uid == uid && requestExists(friendUid, uid)) ||
+            (request.auth.uid == friendUid && requestExists(uid, friendUid));
+        // Cualquiera de los dos puede romper la amistad
+        allow delete: if request.auth.uid == uid || request.auth.uid == friendUid;
+      }
+    }
+
+    // --- Solicitudes de amistad: friendRequests/{fromUid}_{toUid} ---
+    match /friendRequests/{requestId} {
+      // Solo las ven los dos implicados. (resource == null: comprobar si existe una que no existe)
+      allow read: if signedIn() && (resource == null ||
+          request.auth.uid == resource.data.from || request.auth.uid == resource.data.to);
+      // Solo puedes enviarlas en tu nombre, no a ti mismo, y con el ID del documento correcto
+      allow create: if signedIn()
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.to != request.auth.uid
+          && requestId == request.resource.data.from + '_' + request.resource.data.to;
+      // Quien la recibe la acepta o rechaza; quien la envía puede cancelarla
+      allow delete: if request.auth.uid == resource.data.from || request.auth.uid == resource.data.to;
+    }
+
+    // --- Puntuaciones: la mejor de cada usuario en cada juego ---
+    match /scores/{scoreId} {
+      allow read: if signedIn();
+      allow write: if request.auth.uid == request.resource.data.uid;
+    }
+
+    // --- Datos de los retos del juego del email (solo lectura desde la app) ---
+    match /countryPhotos/{id} {
+      allow read: if signedIn();
+    }
+    match /riddles/{id} {
+      allow read: if signedIn();
+    }
+  }
+}

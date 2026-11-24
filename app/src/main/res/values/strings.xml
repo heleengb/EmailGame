@@ -59,6 +59,23 @@
     <string name="home_play">Play</string>
     <string name="home_play_caption">Quick games · Endless fun</string>
     <string name="home_mode_arcade">ARCADE MODE</string>
+
+    <!-- Catálogo de Modo Arcade -->
+    <string name="arcade_catalog">ARCADE CATALOG</string>
+    <string name="arcade_title_start">Explore</string>
+    <string name="arcade_title_highlight">games</string>
+    <string name="arcade_subtitle">Pick your next rivalry.</string>
+    <string name="arcade_empty">More games are coming to this category soon.</string>
+    <string name="arcade_selected">Selected</string>
+    <string name="back">Back</string>
+    <string name="category_all">All</string>
+    <string name="category_classic">Classics</string>
+    <string name="category_brain">Brain</string>
+    <string name="category_quick">Quick games</string>
+    <string name="badge_daily">Daily</string>
+    <string name="badge_classic">Classic</string>
+    <string name="badge_brain">Brain</string>
+    <string name="badge_quick">Quick</string>
     <string name="home_daily_challenge">DAILY CHALLENGE</string>
     <string name="home_hours_left">%1$d h left</string>
     <string name="home_challenge_reward">Beat the challenge and earn %1$d points.</string>
@@ -166,7 +183,7 @@
     <!-- Minijuegos -->
     <string name="game_email_title" translatable="false">EmailG@me</string>
     <string name="game_email_description">Come up with an email that follows every rule.</string>
-    <string name="game_trivia_title">Email trivia</string>
+    <string name="game_trivia_title" translatable="false">Trivial</string>
     <string name="game_trivia_description">How much do you know about email?</string>
 
     <!-- Juego: crea tu email -->
@@ -245,5 +262,9 @@
     <plurals name="motivation_gap">
         <item quantity="one">%d point away from the top 3. You can do it!</item>
         <item quantity="other">%d points away from the top 3. You can do it!</item>
+    </plurals>
+    <plurals name="games_count">
+        <item quantity="one">%d game</item>
+        <item quantity="other">%d games</item>
     </plurals>
 </resources>

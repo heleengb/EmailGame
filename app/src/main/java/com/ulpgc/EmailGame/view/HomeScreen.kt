@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.view.components.GradientButton
+import com.ulpgc.EmailGame.view.components.StreakChip
 import com.ulpgc.EmailGame.view.theme.Lavender
 import com.ulpgc.EmailGame.view.theme.NightBorder
 import com.ulpgc.EmailGame.view.theme.NightSurface
@@ -182,25 +183,7 @@ private fun TopRow(streakDays: Int, onModeClick: () -> Unit) {
         Spacer(Modifier.weight(1f))
 
         // Racha de días seguidos jugando
-        Surface(
-            shape = RoundedCornerShape(50),
-            color = NightSurface,
-            border = BorderStroke(1.dp, NightBorder),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Icon(Icons.Outlined.Bolt, contentDescription = null, tint = Lavender, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    pluralStringResource(R.plurals.streak_days, streakDays, streakDays),
-                    color = TextPrimary,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-        }
+        StreakChip(streakDays)
     }
 }
 

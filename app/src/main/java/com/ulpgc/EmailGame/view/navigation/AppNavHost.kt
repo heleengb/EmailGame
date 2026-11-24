@@ -28,11 +28,13 @@ import com.ulpgc.EmailGame.view.components.MainBottomBar
 import com.ulpgc.EmailGame.view.components.MainTab
 import com.ulpgc.EmailGame.view.minigames.allMiniGames
 import com.ulpgc.EmailGame.view.theme.Night
+import com.ulpgc.EmailGame.view.arcade.ArcadeScreen
 import com.ulpgc.EmailGame.viewmodel.AuthViewModel
+import com.ulpgc.EmailGame.viewmodel.GameSelectionViewModel
 import com.ulpgc.EmailGame.viewmodel.MusicViewModel
 
 /** Pantallas que muestran el pie con las pestañas Ajustes / Jugar / Amigos. */
-private val ROUTES_WITH_BOTTOM_BAR = MainTab.entries.map { it.route }.toSet()
+private val ROUTES_WITH_BOTTOM_BAR = MainTab.entries.map { it.route }.toSet() + Routes.ARCADE
 
 /**
  * Mapa de navegación: qué pantalla se pinta en cada ruta de [Routes].
@@ -49,8 +51,13 @@ fun AppNavHost(
     navController: NavHostController = rememberNavController(),
     authViewModel: AuthViewModel = viewModel(),
     musicViewModel: MusicViewModel = viewModel(),
+    gameSelectionViewModel: GameSelectionViewModel = viewModel(),
 ) {
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
+
+    // Minijuego seleccionado en "Modo Arcade" (si nunca se ha elegido, el primero de la lista)
+    val selectedGameId by gameSelectionViewModel.selectedGameId.collectAsState()
+    val selectedGame = allMiniGames.firstOrNull { it.id == selectedGameId } ?: allMiniGames.first()
     val currentEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
 
@@ -88,7 +95,8 @@ fun AppNavHost(
         bottomBar = {
             if (currentRoute in ROUTES_WITH_BOTTOM_BAR) {
                 MainBottomBar(
-                    currentRoute = currentRoute,
+                    // El catálogo de Modo Arcade es parte de "Jugar": se resalta esa pestaña
+                    currentRoute = if (currentRoute == Routes.ARCADE) Routes.HOME else currentRoute,
                     onTabSelected = { tab -> navController.navigateToTab(tab.route) },
                 )
             }
@@ -107,13 +115,22 @@ fun AppNavHost(
             // --- Pestañas del pie ---
 
             composable(Routes.HOME) {
-                // Minijuego seleccionado. TODO: que lo elija el usuario con "Modo Arcade"
-                val selectedGame = allMiniGames.first()
                 HomeScreen(
                     selectedGameTitle = selectedGame.titleRes,
                     onPlay = { navController.navigate(Routes.miniGame(selectedGame.id)) },
-                    // TODO: abrir la pantalla de selección de modo de juego
-                    onModeClick = {},
+                    onModeClick = { navController.navigate(Routes.ARCADE) },
+                )
+            }
+
+            composable(Routes.ARCADE) {
+                ArcadeScreen(
+                    selectedGameId = selectedGame.id,
+                    onBack = { navController.popBackStack() },
+                    onGameSelected = { game ->
+                        gameSelectionViewModel.onSelectGame(game.id)
+                        navController.popBackStack() // vuelve a Jugar, con el juego elegido
+                    },
+                    selectionViewModel = gameSelectionViewModel,
                 )
             }
 

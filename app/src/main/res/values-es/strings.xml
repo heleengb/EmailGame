@@ -55,6 +55,23 @@
     <string name="home_play">Jugar</string>
     <string name="home_play_caption">Partidas rápidas · Diversión sin límites</string>
     <string name="home_mode_arcade">MODO ARCADE</string>
+
+    <!-- Catálogo de Modo Arcade -->
+    <string name="arcade_catalog">CATÁLOGO ARCADE</string>
+    <string name="arcade_title_start">Explorar</string>
+    <string name="arcade_title_highlight">juegos</string>
+    <string name="arcade_subtitle">Elige tu próximo pique.</string>
+    <string name="arcade_empty">Pronto habrá juegos en esta categoría.</string>
+    <string name="arcade_selected">Seleccionado</string>
+    <string name="back">Atrás</string>
+    <string name="category_all">Todos</string>
+    <string name="category_classic">Clásicos</string>
+    <string name="category_brain">Ingenio</string>
+    <string name="category_quick">Partida rápida</string>
+    <string name="badge_daily">Diario</string>
+    <string name="badge_classic">Clásico</string>
+    <string name="badge_brain">Ingenio</string>
+    <string name="badge_quick">Rápido</string>
     <string name="home_daily_challenge">RETO DEL DÍA</string>
     <string name="home_hours_left">%1$d h restantes</string>
     <string name="home_challenge_reward">Supera el reto y gana %1$d puntos.</string>
@@ -154,7 +171,6 @@
 
     <!-- Minijuegos -->
     <string name="game_email_description">Inventa un correo que cumpla todas las reglas.</string>
-    <string name="game_trivia_title">Trivia del email</string>
     <string name="game_trivia_description">¿Cuánto sabes sobre el correo electrónico?</string>
 
     <!-- Juego: crea tu email -->
@@ -231,5 +247,10 @@
         <item quantity="one">A %d punto del top 3. ¡Tú puedes!</item>
         <item quantity="many">A %d puntos del top 3. ¡Tú puedes!</item>
         <item quantity="other">A %d puntos del top 3. ¡Tú puedes!</item>
+    </plurals>
+    <plurals name="games_count">
+        <item quantity="one">%d juego</item>
+        <item quantity="many">%d juegos</item>
+        <item quantity="other">%d juegos</item>
     </plurals>
 </resources>

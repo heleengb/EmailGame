@@ -14,6 +14,7 @@ object Routes {
     const val AUTH = "auth"
     const val HOME = "home"          // pestaña "Jugar"
     const val FRIENDS = "friends"    // pestaña "Amigos"
+    const val ARCADE = "arcade"      // catálogo "Modo Arcade" (dentro de la pestaña "Jugar")
     const val SETTINGS = "settings"  // pestaña "Ajustes"
 
     /** Ruta con parámetro: el {gameId} se sustituye por el id del minijuego. */

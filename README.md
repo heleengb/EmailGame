@@ -16,12 +16,13 @@ El usuario juega a distintos minijuegos y obtiene una puntuación en cada partid
 ### Minijuegos
 
 - **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…).
-- **Trivia**: preguntas sobre el correo electrónico.
+- **Trivial**: preguntas sobre el correo electrónico.
 
 ### Pantallas
 
 - **Acceso**: inicio de sesión y registro.
 - **Jugar**: el minijuego seleccionado, la racha de días seguidos jugando y el reto del día.
+- **Modo Arcade**: catálogo de minijuegos con filtros por categoría; al tocar uno se selecciona (y se recuerda al cerrar la app).
 - **Amigos**: ranking con tus amigos o global, y el panel *Gestionar amigos* (añadir por ID, solicitudes).
 - **Ajustes**: nombre de usuario, idioma, sonidos, invitar amigos, feedback, términos y cerrar sesión.
 
@@ -93,6 +94,7 @@ app/src/main/java/com/ulpgc/EmailGame/
 ├── viewmodel/                 → VM: estado de cada pantalla y reacción a eventos
 │   ├── AuthViewModel.kt
 │   ├── HomeViewModel.kt
+│   ├── GameSelectionViewModel.kt
 │   ├── FriendsViewModel.kt
 │   ├── ManageFriendsViewModel.kt
 │   ├── SettingsViewModel.kt
@@ -107,6 +109,7 @@ app/src/main/java/com/ulpgc/EmailGame/
     │                              pie de pestañas, selector, panel inferior...)
     ├── AuthScreen.kt            → Inicio de sesión y registro
     ├── HomeScreen.kt            → Pestaña "Jugar"
+    ├── arcade/                  → Catálogo "Modo Arcade" (elegir minijuego)
     ├── friends/                 → Pestaña "Amigos" (ranking) y panel "Gestionar amigos"
     ├── settings/                → Pestaña "Ajustes" y sus ventanas (sonidos, idioma...)
     └── minigames/               → Contrato MiniGame, registro y un paquete por minijuego (emailgame/, trivia/)
@@ -204,14 +207,13 @@ Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cam
 
 1. **Model**: sus datos y reglas en `model/<juego>/`.
 2. **ViewModel**: `viewmodel/<Juego>ViewModel.kt`.
-3. **View**: su pantalla y un `object` que implemente `MiniGame` en `view/minigames/<juego>/` (opcional: `musicRes` para su música).
+3. **View**: su pantalla y un `object` que implemente `MiniGame` en `view/minigames/<juego>/`, con lo que necesita el catálogo de Modo Arcade: `categories` (Clásicos, Ingenio, Partida rápida), `badgeRes` (la etiqueta de su tarjeta) y `CardArt()` (su dibujo). Opcional: `musicRes` para su música.
 4. Añadirlo a la lista de `view/minigames/MiniGameRegistry.kt`.
 
 Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuación en Firebase.
 
 ### Pendiente
 
-- Pantalla de **selección de modo de juego** (botón "Modo Arcade"): elegirá el minijuego (`selectedGame` en `AppNavHost.kt`; ahora es siempre el primero).
 - **Reto del día** dinámico (ahora es fijo).
 - Decidir cuántos **puntos** da cada minijuego (ahora son muy pocos para el ranking).
 - Decidir si la app funciona **sin conexión** (ahora, guardar sin Internet se queda cargando).

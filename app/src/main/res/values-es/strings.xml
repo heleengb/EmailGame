@@ -66,6 +66,7 @@
     <string name="settings_username">Nombre de usuario</string>
     <string name="settings_user_id">ID de usuario · %1$s</string>
     <string name="settings_copy_id">Copiar ID</string>
+    <string name="id_copied">ID copiado</string>
     <string name="settings_edit">Editar</string>
     <string name="edit_name_title">Cambia tu nombre de usuario</string>
     <string name="edit_name_message">Así te verán tus amigos en las clasificaciones.</string>

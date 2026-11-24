@@ -70,6 +70,7 @@
     <string name="settings_username">Username</string>
     <string name="settings_user_id">User ID · %1$s</string>
     <string name="settings_copy_id">Copy ID</string>
+    <string name="id_copied">ID copied</string>
     <string name="settings_edit">Edit</string>
     <string name="edit_name_title">Change your username</string>
     <string name="edit_name_message">This is how your friends will see you on the leaderboards.</string>

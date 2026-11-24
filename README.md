@@ -212,7 +212,6 @@ Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuaci�
 ### Pendiente
 
 - Pantalla de **selección de modo de juego** (botón "Modo Arcade"): elegirá el minijuego (`selectedGame` en `AppNavHost.kt`; ahora es siempre el primero).
-- **Copiar el ID** en Ajustes.
 - **Reto del día** dinámico (ahora es fijo).
 - Decidir cuántos **puntos** da cada minijuego (ahora son muy pocos para el ranking).
 - Decidir si la app funciona **sin conexión** (ahora, guardar sin Internet se queda cargando).

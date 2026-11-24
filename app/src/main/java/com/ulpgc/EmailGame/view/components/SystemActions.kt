@@ -1,9 +1,13 @@
 package com.ulpgc.EmailGame.view.components
 
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.widget.Toast
 
 // Acciones que abren otras apps del móvil (compartir, correo, navegador...).
 // No necesitan pantalla propia: Android muestra la suya.
@@ -52,3 +56,16 @@ fun Context.openUrl(url: String): Boolean =
     } catch (e: ActivityNotFoundException) {
         false
     }
+
+/**
+ * Copia [text] al portapapeles y avisa con [confirmation] ("ID copiado").
+ * Desde Android 13 el propio sistema ya muestra un aviso al copiar,
+ * así que el nuestro solo sale en versiones anteriores (para no repetirlo).
+ */
+fun Context.copyToClipboard(label: String, text: String, confirmation: String) {
+    val clipboard = getSystemService(ClipboardManager::class.java) ?: return
+    clipboard.setPrimaryClip(ClipData.newPlainText(label, text))
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        Toast.makeText(this, confirmation, Toast.LENGTH_SHORT).show()
+    }
+}

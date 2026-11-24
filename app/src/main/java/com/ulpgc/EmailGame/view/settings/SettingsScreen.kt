@@ -59,6 +59,7 @@ import com.ulpgc.EmailGame.model.User
 import com.ulpgc.EmailGame.view.components.ConfirmDialog
 import com.ulpgc.EmailGame.view.components.TextInputDialog
 import com.ulpgc.EmailGame.view.components.asString
+import com.ulpgc.EmailGame.view.components.copyToClipboard
 import com.ulpgc.EmailGame.view.components.openUrl
 import com.ulpgc.EmailGame.view.components.sendEmail
 import com.ulpgc.EmailGame.view.components.shareText
@@ -148,7 +149,9 @@ fun SettingsScreen(
                     color = TextSecondary,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = { /* TODO: copiar ID al portapapeles */ }) {
+                val idCopied = stringResource(R.string.id_copied)
+                val idLabel = stringResource(R.string.settings_copy_id)
+                IconButton(onClick = { context.copyToClipboard(idLabel, state.userId, idCopied) }) {
                     Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.settings_copy_id), tint = TextSecondary, modifier = Modifier.size(16.dp))
                 }
             }

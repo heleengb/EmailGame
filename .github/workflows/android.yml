@@ -1,0 +1,56 @@
+# Integración continua (GitHub Actions)
+# Cada vez que se sube código a cualquier rama (o se abre una pull request), GitHub:
+#   1. ejecuta los tests unitarios,
+#   2. pasa lint (errores típicos de Android, traducciones que faltan...),
+#   3. compila la app en debug y en release.
+# Los resultados se ven en la pestaña "Actions" del repositorio.
+name: Android CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+# Si se suben dos commits seguidos a la misma rama, se cancela la comprobación del primero
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Tests, lint y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 25 (la versión que pide gradle-daemon-jvm.properties)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Preparar Gradle (con caché para que las siguientes veces vaya más rápido)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Tests unitarios
+        run: ./gradlew testDebugUnitTest
+
+      - name: Lint
+        run: ./gradlew lintDebug
+
+      - name: Compilar (debug y release)
+        run: ./gradlew assembleDebug assembleRelease
+
+      # Aunque algo falle, se guardan los informes para poder ver qué ha pasado
+      - name: Guardar informes de tests y lint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore

@@ -47,10 +47,10 @@ class AuthRepository(
         val uid = requireNotNull(result.user).uid
         db.collection(USERS).document(uid).set(
             mapOf(
-                "name" to name,
-                "email" to email,
+                NAME to name,
+                EMAIL to email,
                 PUBLIC_ID to User.publicIdOf(uid), // para que otros le encuentren por su ID
-                "createdAt" to FieldValue.serverTimestamp(),
+                CREATED_AT to FieldValue.serverTimestamp(),
             )
         ).await()
     }

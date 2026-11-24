@@ -27,7 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ulpgc.EmailGame.R
-import com.ulpgc.EmailGame.model.repository.AppLanguage
+import com.ulpgc.EmailGame.model.AppLanguage
 import com.ulpgc.EmailGame.view.components.AppBottomSheet
 import com.ulpgc.EmailGame.view.theme.Lavender
 import com.ulpgc.EmailGame.view.theme.Night

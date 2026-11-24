@@ -1,4 +1,4 @@
-package com.ulpgc.EmailGame.view
+package com.ulpgc.EmailGame.view.home
 
 import androidx.compose.ui.res.pluralStringResource
 import androidx.annotation.StringRes

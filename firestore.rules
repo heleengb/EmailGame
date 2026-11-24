@@ -48,10 +48,12 @@ service cloud.firestore {
       allow delete: if request.auth.uid == resource.data.from || request.auth.uid == resource.data.to;
     }
 
-    // --- Puntuaciones: la mejor de cada usuario en cada juego ---
-    match /scores/{scoreId} {
+    // --- Rankings por minijuego: leaderboards/{gameId}/players/{uid} ---
+    // Cualquiera con sesión puede verlos (ranking de amigos y global);
+    // cada uno solo puede escribir sus propias marcas.
+    match /leaderboards/{gameId}/players/{uid} {
       allow read: if signedIn();
-      allow write: if request.auth.uid == request.resource.data.uid;
+      allow write: if request.auth.uid == uid;
     }
 
     // --- Datos de los retos del juego del email (solo lectura desde la app) ---

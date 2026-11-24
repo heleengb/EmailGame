@@ -6,7 +6,7 @@ import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.model.RankingEntry
 import com.ulpgc.EmailGame.model.RankingPeriod
 import com.ulpgc.EmailGame.model.repository.AuthRepository
-import com.ulpgc.EmailGame.model.repository.RankingRepository
+import com.ulpgc.EmailGame.model.repository.LeaderboardRepository
 import com.ulpgc.EmailGame.model.repository.UserRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -31,6 +31,8 @@ data class RankingRow(
 
 /** Todo lo que la pantalla de amigos necesita pintar. */
 data class FriendsUiState(
+    /** Juego cuyo ranking se muestra (el seleccionado en Modo Arcade). */
+    val gameId: String? = null,
     val scope: RankingScope = RankingScope.FRIENDS,
     val period: RankingPeriod = RankingPeriod.DAY,
     val isLoading: Boolean = true,
@@ -46,7 +48,7 @@ data class FriendsUiState(
 class FriendsViewModel(
     private val authRepository: AuthRepository = AuthRepository(),
     private val userRepository: UserRepository = UserRepository(),
-    private val rankingRepository: RankingRepository = RankingRepository(),
+    private val leaderboardRepository: LeaderboardRepository = LeaderboardRepository(),
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(FriendsUiState())
@@ -55,6 +57,12 @@ class FriendsViewModel(
     private var loadJob: Job? = null
 
     // --- Eventos que llegan desde la View ---
+
+    /** La pantalla avisa de qué juego está seleccionado (al entrar o si cambia). Recarga el ranking. */
+    fun onGameChange(gameId: String) {
+        _uiState.update { it.copy(gameId = gameId) }
+        refresh()
+    }
 
     fun onScopeChange(scope: RankingScope) {
         if (scope == _uiState.value.scope) return
@@ -79,6 +87,7 @@ class FriendsViewModel(
     /** Vuelve a cargar el ranking. La pantalla lo llama cada vez que se muestra. */
     fun refresh() {
         val myUid = authRepository.currentUserId ?: return
+        val gameId = _uiState.value.gameId ?: return
         val (scope, period) = _uiState.value.let { it.scope to it.period }
 
         loadJob?.cancel() // si se cambia de pestaña rápido, solo cuenta la última petición
@@ -87,8 +96,8 @@ class FriendsViewModel(
             try {
                 val friendIds = userRepository.getFriendIds()
                 val entries = when (scope) {
-                    RankingScope.FRIENDS -> rankingRepository.getRanking(friendIds + myUid, period)
-                    RankingScope.GLOBAL -> rankingRepository.getGlobalRanking(period)
+                    RankingScope.FRIENDS -> leaderboardRepository.getRanking(gameId, friendIds + myUid, period)
+                    RankingScope.GLOBAL -> leaderboardRepository.getGlobalRanking(gameId, period)
                 }
                 _uiState.update {
                     it.copy(

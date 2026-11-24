@@ -1,4 +1,4 @@
-package com.ulpgc.EmailGame.view
+package com.ulpgc.EmailGame.view.auth
 
 import com.ulpgc.EmailGame.view.components.asString
 import androidx.compose.foundation.BorderStroke

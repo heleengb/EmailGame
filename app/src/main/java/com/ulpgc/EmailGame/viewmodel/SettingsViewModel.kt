@@ -7,7 +7,7 @@ import com.ulpgc.EmailGame.BuildConfig
 import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.model.User
 import com.ulpgc.EmailGame.model.AudioSettings
-import com.ulpgc.EmailGame.model.repository.AppLanguage
+import com.ulpgc.EmailGame.model.AppLanguage
 import com.ulpgc.EmailGame.model.repository.LanguageRepository
 import com.ulpgc.EmailGame.model.repository.PreferencesRepository
 import com.ulpgc.EmailGame.model.repository.UserRepository

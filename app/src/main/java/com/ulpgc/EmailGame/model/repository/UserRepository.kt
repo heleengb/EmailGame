@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
 
-/** Perfiles de usuario, racha, puntos y lista de amigos. */
+/** Perfiles de usuario, racha y lista de amigos. */
 class UserRepository(
     private val auth: FirebaseAuth = FirebaseAuth.getInstance(),
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
@@ -28,7 +28,7 @@ class UserRepository(
     /** Cambia el nombre del usuario con sesión iniciada. */
     suspend fun updateName(name: String) {
         db.collection(USERS).document(myUid())
-            .set(mapOf("name" to name), SetOptions.merge()) // solo cambia el nombre
+            .set(mapOf(NAME to name), SetOptions.merge()) // solo cambia el nombre
             .await()
     }
 
@@ -64,32 +64,24 @@ class UserRepository(
         awaitClose { registration.remove() }
     }
 
-    /**
-     * Apunta una partida terminada: suma un día a la racha y [points] a los puntos
-     * de hoy, del mes y totales. Se hace en una transacción para que dos partidas
-     * seguidas no se pisen.
-     */
-    suspend fun recordGamePlayed(points: Int, today: LocalDate = LocalDate.now()) {
+    /** Apunta que el usuario ha jugado hoy y actualiza su racha (es de la app, no de un juego). */
+    suspend fun recordPlayToday(today: LocalDate = LocalDate.now()) {
         val uid = auth.currentUser?.uid ?: return
         val doc = db.collection(USERS).document(uid)
 
         db.runTransaction { transaction ->
-            val snapshot = transaction.get(doc)
-            val streak = snapshot.toStreak().afterPlaying(today)
-            val stats = snapshot.toPlayerStats().afterPlaying(points, today)
-            transaction.set(
-                doc,
-                mapOf(
-                    STREAK_DAYS to streak.days,
-                    STREAK_LAST_PLAYED to streak.lastPlayed.toString(), // "2026-11-18"
-                    TOTAL_POINTS to stats.totalPoints,
-                    DAY_KEY to stats.dayKey,
-                    DAY_POINTS to stats.dayPoints,
-                    MONTH_KEY to stats.monthKey,
-                    MONTH_POINTS to stats.monthPoints,
-                ),
-                SetOptions.merge(), // solo cambia estos campos, no borra el resto del documento
-            )
+            val current = transaction.get(doc).toStreak()
+            val updated = current.afterPlaying(today)
+            if (updated != current) { // si ya había jugado hoy, no hay nada que cambiar
+                transaction.set(
+                    doc,
+                    mapOf(
+                        STREAK_DAYS to updated.days,
+                        STREAK_LAST_PLAYED to updated.lastPlayed.toString(), // "2026-11-24"
+                    ),
+                    SetOptions.merge(), // solo cambia estos campos, no borra el resto del documento
+                )
+            }
         }.await()
     }
 

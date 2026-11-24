@@ -80,10 +80,10 @@ app/src/main/java/com/ulpgc/EmailGame/
 ├── MainActivity.kt            → Punto de entrada: aplica el tema y carga la navegación
 │
 ├── model/                     → M: datos y lógica de negocio
-│   ├── User.kt, Score.kt
+│   ├── User.kt
 │   ├── Streak.kt                → Racha de días seguidos jugando
 │   ├── DailyChallenge.kt        → Reto del día
-│   ├── PlayerStats.kt           → Puntos de hoy, del mes y totales (para el ranking)
+│   ├── GameStats.kt             → Mejores partidas de un jugador en un juego (hoy, mes, siempre)
 │   ├── AudioSettings.kt         → Volumen de música y efectos (0–10)
 │   ├── repository/              → Acceso a datos: Firebase (Auth, usuarios, puntuaciones, ranking),
 │   │                              preferencias del móvil (DataStore) e idioma
@@ -99,7 +99,8 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   ├── ManageFriendsViewModel.kt
 │   ├── SettingsViewModel.kt
 │   ├── EmailGameViewModel.kt
-│   ├── MusicViewModel.kt
+│   ├── AudioViewModel.kt         (música de fondo y volumen de efectos)
+│   ├── GameResultViewModel.kt    (al terminar una partida: ranking del juego y racha)
 │   └── TriviaViewModel.kt
 │
 └── view/                      → V: pantallas (Composables). Solo pintan
@@ -107,8 +108,8 @@ app/src/main/java/com/ulpgc/EmailGame/
     ├── theme/                   → Colores, tipografía y tema
     ├── components/              → Piezas genéricas que usa cualquier pantalla (botón con degradado,
     │                              pie de pestañas, selector, panel inferior...)
-    ├── AuthScreen.kt            → Inicio de sesión y registro
-    ├── HomeScreen.kt            → Pestaña "Jugar"
+    ├── auth/                    → Inicio de sesión y registro
+    ├── home/                    → Pestaña "Jugar"
     ├── arcade/                  → Catálogo "Modo Arcade" (elegir minijuego)
     ├── friends/                 → Pestaña "Amigos" (ranking) y panel "Gestionar amigos"
     ├── settings/                → Pestaña "Ajustes" y sus ventanas (sonidos, idioma...)
@@ -159,12 +160,12 @@ Para **añadir un idioma** (por ejemplo, francés): crear `values-fr/strings.xml
 
 ```
 users/{uid}                      → name, email, createdAt, publicId ("EG-XXXXXXXX"),
-                                   streakDays, streakLastPlayed,                       (racha)
-                                   totalPoints, dayKey, dayPoints, monthKey, monthPoints (ranking)
+                                   streakDays, streakLastPlayed                      (racha)
 users/{uid}/friends/{friendUid}  → since                              (se escribe en los dos al aceptar)
 friendRequests/{fromUid}_{toUid} → from, fromName, fromPublicId,
                                    to, toName, toPublicId, createdAt  (solicitudes de amistad pendientes)
-scores/{uid}_{gameId}            → uid, gameId, points, updatedAt   (mejor puntuación)
+leaderboards/{gameId}/players/{uid} → bestScore, dayKey, dayBest,
+                                   monthKey, monthBest, updatedAt      (ranking de cada minijuego)
 countryPhotos/{id}               → imageUrl, answers: ["españa", "spain"], is360 (opcional) (reto: adivina el país)
 riddles/{id}                     → questionEs, questionEn, answers: ["sombra", "shadow"] (reto: acertijo)
 chessPuzzles/{id}                → fen (o imageUrl), side: "white"|"black", answers: ["Qxf7#", "Dxf7#"] (reto: ajedrez)
@@ -172,6 +173,8 @@ songLyrics/{id}                  → artist, song, prompt, answer (mín. 6 palab
 ```
 
 Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Ese archivo es la copia oficial: al cambiarlo, hay que pegarlo también en *Firebase Console → Firestore Database → Reglas* y pulsar *Publicar*.
+
+**Rankings:** cada minijuego tiene el suyo (`leaderboards/{gameId}/players/{uid}`). En cada periodo (día, mes, histórico) cuenta la **mejor partida** de cada jugador, no la suma. La pestaña Amigos muestra el ranking del juego seleccionado en Modo Arcade (`model/repository/LeaderboardRepository.kt`).
 
 **Amigos:** se añaden por ID de jugador y con solicitud. Enviar crea `friendRequests/{yo}_{él}`; al aceptar se escriben los dos `friends` a la vez y se borra la solicitud (`model/repository/FriendRepository.kt`). Las reglas impiden añadirse como amigo sin una solicitud previa.
 
@@ -198,7 +201,7 @@ Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cam
 
 ### Música y efectos de sonido
 
-- **Música de fondo** (`model/audio/MusicPlayer.kt` + `viewmodel/MusicViewModel.kt`): suena en bucle una canción en las pestañas (`res/raw/menu_music.m4a`) y otra en cada minijuego que la declare (`musicRes`, p. ej. `res/raw/email_game_music.m4a`). En el login no suena. Se pausa al salir de la app.
+- **Música de fondo** (`model/audio/MusicPlayer.kt` + `viewmodel/AudioViewModel.kt`): suena en bucle una canción en las pestañas (`res/raw/menu_music.m4a`) y otra en cada minijuego que la declare (`musicRes`, p. ej. `res/raw/email_game_music.m4a`). En el login no suena. Se pausa al salir de la app.
 - **Efectos** (`view/components/SoundEffects.kt`): `PlaySoundWhenTrue(condition, R.raw.sonido)` suena cuando algo pasa a cumplirse.
 - **Volumen**: las barras de *Ajustes → Sonidos* (0–10) se guardan con DataStore y se aplican al momento. `AudioSettings.toPlayerVolume()` convierte ese valor al del reproductor (igual para música y efectos).
 - Los nombres de los archivos de `res/raw/` deben ir en minúsculas y sin espacios.
@@ -215,6 +218,6 @@ Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuaci�
 ### Pendiente
 
 - **Reto del día** dinámico (ahora es fijo).
-- Decidir cuántos **puntos** da cada minijuego (ahora son muy pocos para el ranking).
+- Decidir cuántos **puntos** da cada minijuego (ahora son muy pocos para un ranking).
 - Decidir si la app funciona **sin conexión** (ahora, guardar sin Internet se queda cargando).
 - Antes de publicar: email y web reales de **feedback** y **términos** (ahora son de ejemplo) y no exponer los **emails** de los usuarios a los demás.

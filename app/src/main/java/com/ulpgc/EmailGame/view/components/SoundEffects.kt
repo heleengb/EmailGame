@@ -9,10 +9,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
-import com.ulpgc.EmailGame.model.AudioSettings
-import com.ulpgc.EmailGame.model.repository.PreferencesRepository
-import kotlinx.coroutines.flow.first
+
+/**
+ * Volumen de los efectos (0–1) para toda la app. Lo pone AppNavHost a partir de AudioViewModel,
+ * así cualquier pantalla puede usarlo sin pedírselo a nadie.
+ */
+val LocalEffectsVolume = staticCompositionLocalOf { 1f }
 
 /**
  * Reproduce [soundRes] (un archivo de res/raw) cada vez que [condition] pasa de false a true.
@@ -21,20 +25,18 @@ import kotlinx.coroutines.flow.first
 @Composable
 fun PlaySoundWhenTrue(condition: Boolean, @RawRes soundRes: Int) {
     val context = LocalContext.current
+    val volume = LocalEffectsVolume.current
     // rememberSaveable: al girar el móvil no vuelve a sonar
     var wasTrue by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(condition) {
-        if (condition && !wasTrue) playSound(context, soundRes)
+        if (condition && !wasTrue) playSound(context, soundRes, volume)
         wasTrue = condition
     }
 }
 
-private suspend fun playSound(context: Context, @RawRes soundRes: Int) {
-    val settings = PreferencesRepository(context).audioSettings.first()
-    val volume = AudioSettings.toPlayerVolume(settings.effectsVolume) // misma escala que la música
+private fun playSound(context: Context, @RawRes soundRes: Int, volume: Float) {
     if (volume <= 0f) return
-
     MediaPlayer.create(context, soundRes)?.apply {
         setVolume(volume, volume)
         setOnCompletionListener { it.release() } // libera el reproductor al acabar

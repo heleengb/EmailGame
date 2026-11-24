@@ -56,13 +56,13 @@ class FriendRepository(
         val myself = db.collection(USERS).document(me).get().await().toUser()
         mine.set(
             mapOf(
-                "from" to me,
-                "fromName" to myself?.name.orEmpty(),
-                "fromPublicId" to User.publicIdOf(me),
-                "to" to target.uid,
-                "toName" to target.name,
-                "toPublicId" to target.publicId,
-                "createdAt" to FieldValue.serverTimestamp(),
+                FROM to me,
+                FROM_NAME to myself?.name.orEmpty(),
+                FROM_PUBLIC_ID to User.publicIdOf(me),
+                TO to target.uid,
+                TO_NAME to target.name,
+                TO_PUBLIC_ID to target.publicId,
+                CREATED_AT to FieldValue.serverTimestamp(),
             )
         ).await()
         return SendRequestResult.SENT
@@ -89,10 +89,10 @@ class FriendRepository(
         }.sortedBy { it.name.lowercase() }
 
     /** Solicitudes que me han enviado y aún no he contestado. Se actualiza sola. */
-    fun observeIncomingRequests(): Flow<List<FriendRequest>> = observeRequests(field = "to")
+    fun observeIncomingRequests(): Flow<List<FriendRequest>> = observeRequests(field = TO)
 
     /** Solicitudes que he enviado yo y siguen pendientes. Se actualiza sola. */
-    fun observeOutgoingRequests(): Flow<List<FriendRequest>> = observeRequests(field = "from")
+    fun observeOutgoingRequests(): Flow<List<FriendRequest>> = observeRequests(field = FROM)
 
     private fun observeRequests(field: String): Flow<List<FriendRequest>> = callbackFlow {
         val registration = db.collection(FRIEND_REQUESTS)
@@ -106,7 +106,7 @@ class FriendRepository(
 
     /** Acepta una solicitud: los dos pasan a ser amigos y la solicitud desaparece. */
     suspend fun accept(request: FriendRequest) {
-        val since = mapOf("since" to FieldValue.serverTimestamp())
+        val since = mapOf(SINCE to FieldValue.serverTimestamp())
         db.batch().apply { // todo a la vez: o se hace todo o no se hace nada
             set(friendRef(request.toUid, request.fromUid), since)
             set(friendRef(request.fromUid, request.toUid), since)
@@ -133,11 +133,11 @@ class FriendRepository(
 private fun DocumentSnapshot.toFriendRequest(): FriendRequest? {
     if (!exists()) return null
     return FriendRequest(
-        fromUid = getString("from") ?: return null,
-        fromName = getString("fromName").orEmpty(),
-        fromPublicId = getString("fromPublicId").orEmpty(),
-        toUid = getString("to") ?: return null,
-        toName = getString("toName").orEmpty(),
-        toPublicId = getString("toPublicId").orEmpty(),
+        fromUid = getString(FROM) ?: return null,
+        fromName = getString(FROM_NAME).orEmpty(),
+        fromPublicId = getString(FROM_PUBLIC_ID).orEmpty(),
+        toUid = getString(TO) ?: return null,
+        toName = getString(TO_NAME).orEmpty(),
+        toPublicId = getString(TO_PUBLIC_ID).orEmpty(),
     )
 }

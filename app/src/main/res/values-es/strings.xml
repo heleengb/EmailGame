@@ -148,6 +148,7 @@
     <string name="remove_friend_message">Dejaréis de veros en vuestras clasificaciones. Podrás volver a añadirle más adelante.</string>
     <string name="close">Cerrar</string>
     <string name="friends_ranking">CLASIFICACIÓN</string>
+    <string name="friends_game_subtitle">Clasificación de %1$s</string>
     <string name="friends_only_you">Solo tú</string>
     <string name="friends_global_top">Top %1$d</string>
     <string name="friends_col_player">JUGADOR</string>
@@ -160,9 +161,9 @@
     <string name="period_day">Día</string>
     <string name="period_month">Mes</string>
     <string name="period_all_time">Histórico</string>
-    <string name="period_day_caption">Puntos sumados hoy</string>
-    <string name="period_month_caption">Puntos sumados este mes</string>
-    <string name="period_all_time_caption">Puntos sumados desde siempre</string>
+    <string name="period_day_caption">Mejor partida de hoy</string>
+    <string name="period_month_caption">Mejor partida del mes</string>
+    <string name="period_all_time_caption">Mejor partida de siempre</string>
     <string name="motivation_add_friends">Añade amigos para empezar el pique.</string>
     <string name="motivation_play_to_enter">Juega para entrar en la clasificación.</string>
     <string name="motivation_first">¡Vas primero! Defiende tu puesto.</string>

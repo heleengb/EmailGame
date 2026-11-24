@@ -159,6 +159,7 @@
     <string name="remove_friend_message">You\'ll stop seeing each other on your leaderboards. You can add them again later.</string>
     <string name="close">Close</string>
     <string name="friends_ranking">LEADERBOARD</string>
+    <string name="friends_game_subtitle">%1$s leaderboard</string>
     <string name="friends_only_you">Just you</string>
     <string name="friends_global_top">Top %1$d</string>
     <string name="friends_col_player">PLAYER</string>
@@ -171,9 +172,9 @@
     <string name="period_day">Day</string>
     <string name="period_month">Month</string>
     <string name="period_all_time">All time</string>
-    <string name="period_day_caption">Points earned today</string>
-    <string name="period_month_caption">Points earned this month</string>
-    <string name="period_all_time_caption">Points earned all time</string>
+    <string name="period_day_caption">Best game today</string>
+    <string name="period_month_caption">Best game this month</string>
+    <string name="period_all_time_caption">Best game ever</string>
     <string name="motivation_add_friends">Add friends to start the rivalry.</string>
     <string name="motivation_play_to_enter">Play to get on the leaderboard.</string>
     <string name="motivation_first">You\'re in first place! Defend your spot.</string>

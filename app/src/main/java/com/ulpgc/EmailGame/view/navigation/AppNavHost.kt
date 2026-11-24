@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -20,10 +21,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ulpgc.EmailGame.R
-import com.ulpgc.EmailGame.view.AuthScreen
+import com.ulpgc.EmailGame.view.auth.AuthScreen
 import com.ulpgc.EmailGame.view.friends.FriendsScreen
-import com.ulpgc.EmailGame.view.HomeScreen
+import com.ulpgc.EmailGame.view.home.HomeScreen
 import com.ulpgc.EmailGame.view.settings.SettingsScreen
+import com.ulpgc.EmailGame.view.components.LocalEffectsVolume
 import com.ulpgc.EmailGame.view.components.MainBottomBar
 import com.ulpgc.EmailGame.view.components.MainTab
 import com.ulpgc.EmailGame.view.minigames.allMiniGames
@@ -31,7 +33,8 @@ import com.ulpgc.EmailGame.view.theme.Night
 import com.ulpgc.EmailGame.view.arcade.ArcadeScreen
 import com.ulpgc.EmailGame.viewmodel.AuthViewModel
 import com.ulpgc.EmailGame.viewmodel.GameSelectionViewModel
-import com.ulpgc.EmailGame.viewmodel.MusicViewModel
+import com.ulpgc.EmailGame.viewmodel.AudioViewModel
+import com.ulpgc.EmailGame.viewmodel.GameResultViewModel
 
 /** Pantallas que muestran el pie con las pestañas Ajustes / Jugar / Amigos. */
 private val ROUTES_WITH_BOTTOM_BAR = MainTab.entries.map { it.route }.toSet() + Routes.ARCADE
@@ -43,14 +46,13 @@ private val ROUTES_WITH_BOTTOM_BAR = MainTab.entries.map { it.route }.toSet() + 
  * Si la sesión cambia (login o logout), se salta automáticamente a la pantalla
  * correspondiente (como un AuthGuard de Angular).
  *
- * @param onGameFinished se llama cuando un minijuego termina, con su puntuación.
  */
 @Composable
 fun AppNavHost(
-    onGameFinished: (gameId: String, score: Int) -> Unit,
     navController: NavHostController = rememberNavController(),
     authViewModel: AuthViewModel = viewModel(),
-    musicViewModel: MusicViewModel = viewModel(),
+    audioViewModel: AudioViewModel = viewModel(),
+    gameResultViewModel: GameResultViewModel = viewModel(),
     gameSelectionViewModel: GameSelectionViewModel = viewModel(),
 ) {
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
@@ -63,11 +65,11 @@ fun AppNavHost(
 
     // --- Música de fondo: la del menú en las pestañas, la de cada juego al jugar, nada en el login ---
     val musicTrack = musicFor(currentRoute, currentEntry?.arguments?.getString(Routes.ARG_GAME_ID))
-    LaunchedEffect(musicTrack) { musicViewModel.onTrackChange(musicTrack) }
+    LaunchedEffect(musicTrack) { audioViewModel.onTrackChange(musicTrack) }
     // Se pausa al salir de la app (o bloquear el móvil) y sigue al volver
     LifecycleStartEffect(Unit) {
-        musicViewModel.onAppVisible()
-        onStopOrDispose { musicViewModel.onAppHidden() }
+        audioViewModel.onAppVisible()
+        onStopOrDispose { audioViewModel.onAppHidden() }
     }
 
     // Pantalla inicial. Se calcula una sola vez, al abrir la app.
@@ -89,6 +91,10 @@ fun AppNavHost(
         }
     }
 
+    // Volumen de efectos para todas las pantallas (lo usa PlaySoundWhenTrue)
+    val effectsVolume by audioViewModel.effectsVolume.collectAsState()
+
+    CompositionLocalProvider(LocalEffectsVolume provides effectsVolume) {
     Scaffold(
         containerColor = Night,
         contentWindowInsets = WindowInsets(0), // los márgenes del sistema ya los pone MainActivity
@@ -135,7 +141,7 @@ fun AppNavHost(
             }
 
             composable(Routes.FRIENDS) {
-                FriendsScreen()
+                FriendsScreen(selectedGameId = selectedGame.id, selectedGameTitle = selectedGame.titleRes)
             }
 
             composable(Routes.SETTINGS) {
@@ -156,12 +162,13 @@ fun AppNavHost(
                     LaunchedEffect(Unit) { navController.popBackStack() }
                 } else {
                     game.Content(onFinish = { score ->
-                        onGameFinished(game.id, score)
+                        gameResultViewModel.onGameFinished(game.id, score)
                         navController.popBackStack()
                     })
                 }
             }
         }
+    }
     }
 }
 

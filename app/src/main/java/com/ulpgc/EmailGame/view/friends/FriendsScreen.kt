@@ -5,6 +5,7 @@ import androidx.compose.ui.res.pluralStringResource
 import com.ulpgc.EmailGame.view.components.asString
 import com.ulpgc.EmailGame.R
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -65,11 +66,16 @@ private val TableShape = RoundedCornerShape(20.dp)
  * Amigos: clasificación con tus amigos o global, por día, mes o histórico.
  */
 @Composable
-fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
+fun FriendsScreen(
+    selectedGameId: String,
+    @StringRes selectedGameTitle: Int,
+    viewModel: FriendsViewModel = viewModel(),
+) {
     val state by viewModel.uiState.collectAsState()
 
     // Recarga cada vez que se entra en la pestaña (p. ej. al volver de una partida)
-    LaunchedEffect(Unit) { viewModel.refresh() }
+    // Carga el ranking del juego seleccionado cada vez que se entra en la pestaña (o si cambia el juego)
+    LaunchedEffect(selectedGameId) { viewModel.onGameChange(selectedGameId) }
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -110,7 +116,11 @@ fun FriendsScreen(viewModel: FriendsViewModel = viewModel()) {
                 style = MaterialTheme.typography.displaySmall,
                 color = TextPrimary,
             )
-            Text(stringResource(R.string.slogan), style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            Text(
+                stringResource(R.string.friends_game_subtitle, stringResource(selectedGameTitle)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Lavender,
+            )
         }
 
         // --- Clasificación ---

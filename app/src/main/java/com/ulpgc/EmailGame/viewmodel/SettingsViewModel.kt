@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 /** Ventanas que se pueden abrir desde Ajustes (paneles inferiores y diálogos). */
 enum class SettingsSheet { LANGUAGE, SOUNDS, FEEDBACK, TERMS, EDIT_NAME }
 
-/** Todo lo que la pantalla de ajustes necesita pintar. */
+/** Lo que la pantalla de ajustes necesita pintar. */
 data class SettingsUiState(
     val userName: String = "",
     val userId: String = "",

@@ -28,7 +28,7 @@ class GameSelectionViewModel(application: Application) : AndroidViewModel(applic
 
     private val _category = MutableStateFlow<GameCategory?>(null)
 
-    /** Categoría filtrada en el catálogo (null = "Todos"). */
+    /** Categoría filtrada en el catálogo (null = sin filtro). */
     val category: StateFlow<GameCategory?> = _category.asStateFlow()
 
     fun onCategoryChange(category: GameCategory?) {

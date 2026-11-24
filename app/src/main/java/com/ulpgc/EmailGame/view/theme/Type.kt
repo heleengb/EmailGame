@@ -12,7 +12,7 @@ import com.ulpgc.EmailGame.R
 
 /**
  * Space Grotesk (res/font/space_grotesk.ttf) para títulos y botones.
- * Es una fuente "variable": un solo archivo con todos los grosores.
+ * Es una fuente "variable": un solo archivo con cada uno de los grosores.
  * Licencia: branding/fonts/SpaceGrotesk-OFL.txt
  */
 @OptIn(ExperimentalTextApi::class) // elegir el grosor de una fuente variable aún es "experimental"

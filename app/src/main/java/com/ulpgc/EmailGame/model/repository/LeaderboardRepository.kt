@@ -50,7 +50,7 @@ class LeaderboardRepository(
 
     /**
      * Ranking de [gameId] entre los usuarios indicados (p. ej. yo + mis amigos), de mejor a peor.
-     * Incluye a todos, aunque no hayan jugado (con 0 puntos).
+     * Incluye a cada uno de ellos, aunque no haya jugado (con 0 puntos).
      */
     suspend fun getRanking(
         gameId: String,

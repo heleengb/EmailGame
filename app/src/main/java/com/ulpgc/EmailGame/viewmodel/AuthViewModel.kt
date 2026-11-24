@@ -22,7 +22,7 @@ private val EMAIL_REGEX = Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
 /** La pantalla de acceso tiene dos modos: iniciar sesión o crear cuenta. */
 enum class AuthMode { LOGIN, REGISTER }
 
-/** Todo lo que la pantalla de acceso necesita pintar. */
+/** Lo que la pantalla de acceso necesita pintar. */
 data class AuthUiState(
     val mode: AuthMode = AuthMode.LOGIN,
     val name: String = "",

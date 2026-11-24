@@ -70,7 +70,7 @@ private enum class RowButtonStyle { PRIMARY, SECONDARY, DANGER }
 
 /**
  * Panel "Gestionar amigos": añadir por ID, lista de amigos, solicitudes recibidas y enviadas.
- * Todo se actualiza en tiempo real desde Firestore.
+ * Las listas se actualizan en tiempo real desde Firestore.
  */
 @Composable
 fun ManageFriendsSheet(

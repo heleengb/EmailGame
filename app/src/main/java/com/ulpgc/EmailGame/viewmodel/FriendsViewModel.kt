@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Con quién se compara: con mis amigos o con todos los jugadores. */
+/** Con quién se compara: con mis amigos o con cualquier jugador de la app. */
 enum class RankingScope { FRIENDS, GLOBAL }
 
 /** Una fila de la tabla, ya lista para pintar. */
@@ -29,7 +29,7 @@ data class RankingRow(
     val isMe: Boolean,
 )
 
-/** Todo lo que la pantalla de amigos necesita pintar. */
+/** Lo que la pantalla de amigos necesita pintar. */
 data class FriendsUiState(
     /** Juego cuyo ranking se muestra (el seleccionado en Modo Arcade). */
     val gameId: String? = null,

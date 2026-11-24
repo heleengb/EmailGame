@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/** Todo lo que la pantalla de trivia necesita pintar. */
+/** Lo que la pantalla de trivia necesita pintar. */
 data class TriviaUiState(
     val questionIndex: Int = 0,
     val score: Int = 0,

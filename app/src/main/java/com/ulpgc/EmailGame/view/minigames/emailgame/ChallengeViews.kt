@@ -123,7 +123,7 @@ fun ZoomablePhoto(url: String, is360: Boolean = false) {
 private fun ZoomableImage(url: String, description: String, onClose: () -> Unit) {
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
-    val state = rememberTransformableState { zoomChange, panChange, _ ->
+    val state = rememberTransformableState { _, zoomChange, panChange, _ ->
         scale = (scale * zoomChange).coerceIn(1f, 8f)
         offset = if (scale == 1f) Offset.Zero else offset + panChange * scale
     }

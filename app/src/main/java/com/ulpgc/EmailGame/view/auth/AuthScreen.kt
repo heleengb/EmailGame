@@ -1,5 +1,13 @@
 package com.ulpgc.EmailGame.view.auth
 
+import kotlinx.coroutines.flow.drop
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.OutlinedSecureTextField
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import com.ulpgc.EmailGame.view.components.asString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -45,8 +53,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -77,8 +83,6 @@ fun AuthScreen(viewModel: AuthViewModel) {
     val state by viewModel.uiState.collectAsState()
     val isRegister = state.mode == AuthMode.REGISTER
 
-    // Mostrar u ocultar la contraseña es algo puramente visual: se guarda aquí, no en el ViewModel
-    var showPassword by rememberSaveable { mutableStateOf(false) }
 
     BoxWithConstraints(
         modifier = Modifier
@@ -145,25 +149,12 @@ fun AuthScreen(viewModel: AuthViewModel) {
                     placeholder = stringResource(R.string.auth_email_placeholder),
                     keyboardType = KeyboardType.Email,
                 )
-                AuthField(
+                PasswordField(
                     label = stringResource(R.string.auth_password_label),
                     value = state.password,
                     onValueChange = viewModel::onPasswordChange,
                     placeholder = stringResource(if (isRegister) R.string.auth_password_placeholder_register else R.string.auth_password_placeholder_login),
-                    keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Done,
                     onDone = viewModel::onSubmit,
-                    visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailing = {
-                        TextButton(onClick = { showPassword = !showPassword }) {
-                            Text(
-                                stringResource(if (showPassword) R.string.auth_password_hide else R.string.auth_password_show),
-                                color = Lavender,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
-                    },
                 )
             }
 
@@ -232,7 +223,7 @@ fun AuthScreen(viewModel: AuthViewModel) {
                 }
             }
 
-            // --- Pie (abajo del todo) ---
+            // --- Pie (al final de la pantalla) ---
             Spacer(Modifier.weight(1f).heightIn(min = 24.dp))
             if (isRegister) {
                 Text(
@@ -285,8 +276,6 @@ private fun AuthField(
     keyboardType: KeyboardType = KeyboardType.Text,
     imeAction: ImeAction = ImeAction.Next,
     onDone: () -> Unit = {},
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    trailing: (@Composable () -> Unit)? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
@@ -301,23 +290,83 @@ private fun AuthField(
             placeholder = { Text(placeholder, color = TextHint) },
             singleLine = true,
             shape = FieldShape,
-            visualTransformation = visualTransformation,
-            trailingIcon = trailing,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
             keyboardActions = KeyboardActions(onDone = { onDone() }),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = NightSurface,
-                unfocusedContainerColor = NightSurface,
-                focusedBorderColor = Lavender,
-                unfocusedBorderColor = NightBorder,
-                cursorColor = Lavender,
-                focusedTextColor = TextPrimary,
-                unfocusedTextColor = TextPrimary,
-            ),
+            colors = authFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
     }
 }
+
+/**
+ * Campo de contraseña, con el botón "Ver" / "Ocultar".
+ * Usa OutlinedSecureTextField, el campo de Compose pensado para contraseñas
+ * (por ejemplo, no deja copiar lo escrito).
+ */
+@Composable
+private fun PasswordField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    onDone: () -> Unit,
+) {
+    // Mostrar u ocultar la contraseña es algo puramente visual: se guarda aquí, no en el ViewModel
+    var showPassword by rememberSaveable { mutableStateOf(false) }
+    val fieldState = rememberTextFieldState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+
+    // Lo que escribe el usuario se le pasa al ViewModel
+    LaunchedEffect(fieldState) {
+        snapshotFlow { fieldState.text.toString() }.drop(1).collect { currentOnValueChange(it) }
+    }
+    // Si el ViewModel cambia la contraseña (p. ej. la vacía al entrar), el campo también cambia
+    LaunchedEffect(value) {
+        if (fieldState.text.toString() != value) fieldState.setTextAndPlaceCursorAtEnd(value)
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Medium,
+            color = TextPrimary,
+        )
+        OutlinedSecureTextField(
+            state = fieldState,
+            placeholder = { Text(placeholder, color = TextHint) },
+            shape = FieldShape,
+            // Oculta (•••) salvo la última letra al escribirla; con "Ver" se ve entera
+            textObfuscationMode = if (showPassword) TextObfuscationMode.Visible else TextObfuscationMode.RevealLastTyped,
+            trailingIcon = {
+                TextButton(onClick = { showPassword = !showPassword }) {
+                    Text(
+                        stringResource(if (showPassword) R.string.auth_password_hide else R.string.auth_password_show),
+                        color = Lavender,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            onKeyboardAction = { onDone() },
+            colors = authFieldColors(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+/** Colores de los campos de texto del acceso (fondo oscuro, borde lila al escribir). */
+@Composable
+private fun authFieldColors() = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = NightSurface,
+    unfocusedContainerColor = NightSurface,
+    focusedBorderColor = Lavender,
+    unfocusedBorderColor = NightBorder,
+    cursorColor = Lavender,
+    focusedTextColor = TextPrimary,
+    unfocusedTextColor = TextPrimary,
+)
 
 @Composable
 private fun Message(text: String, color: Color) {

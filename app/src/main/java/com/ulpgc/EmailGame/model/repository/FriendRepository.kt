@@ -107,7 +107,7 @@ class FriendRepository(
     /** Acepta una solicitud: los dos pasan a ser amigos y la solicitud desaparece. */
     suspend fun accept(request: FriendRequest) {
         val since = mapOf(SINCE to FieldValue.serverTimestamp())
-        db.batch().apply { // todo a la vez: o se hace todo o no se hace nada
+        db.batch().apply { // a la vez: o se hacen los tres cambios o ninguno
             set(friendRef(request.toUid, request.fromUid), since)
             set(friendRef(request.fromUid, request.toUid), since)
             delete(requestRef(request.fromUid, request.toUid))

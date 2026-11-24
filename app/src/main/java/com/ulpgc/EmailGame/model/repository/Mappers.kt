@@ -53,7 +53,7 @@ internal const val MONTH_KEY = "monthKey"
 internal const val MONTH_BEST = "monthBest"
 internal const val UPDATED_AT = "updatedAt"
 
-/** Lee las mejores partidas de un jugador en un juego. Si no ha jugado, todo a 0. */
+/** Lee las mejores partidas de un jugador en un juego. Si no ha jugado, cada valor es 0. */
 internal fun DocumentSnapshot.toGameStats(): GameStats = GameStats(
     bestScore = (getLong(BEST_SCORE) ?: 0L).toInt(),
     dayKey = getString(DAY_KEY),

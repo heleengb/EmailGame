@@ -3,7 +3,8 @@
 #   1. ejecuta los tests unitarios,
 #   2. pasa lint (errores típicos de Android, traducciones que faltan...),
 #   3. compila la app en debug (y en release solo en las pull requests y en master,
-#      porque la release es la parte lenta: R8 optimiza toda la app).
+#      porque la release es la parte lenta: R8 optimiza toda la app),
+#   4. analiza la calidad del código en SonarQube Cloud (si existe el secreto SONAR_TOKEN).
 # Los resultados se ven en la pestaña "Actions" del repositorio.
 name: Android CI
 
@@ -22,10 +23,15 @@ jobs:
     name: Tests, lint y compilación
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Token de SonarQube Cloud, guardado en GitHub: Settings > Secrets and variables > Actions
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
     steps:
       - name: Descargar el código
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # historial completo: SonarQube lo usa para saber qué código es nuevo
 
       - name: Instalar Java 25 (la versión que pide gradle-daemon-jvm.properties)
         uses: actions/setup-java@v6
@@ -40,11 +46,15 @@ jobs:
           # vuestras ramas y cada ejecución no tiene que descargarlo todo otra vez
           cache-read-only: false
 
-      - name: Tests unitarios
-        run: ./gradlew testDebugUnitTest
+      - name: Tests unitarios (y cobertura con Kover)
+        run: ./gradlew testDebugUnitTest koverXmlReportDebug
 
       - name: Lint
         run: ./gradlew lintDebug
+
+      - name: Análisis de calidad en SonarQube Cloud
+        if: env.SONAR_TOKEN != '' # hasta que exista el secreto, este paso se salta
+        run: ./gradlew sonar
 
       - name: Compilar (debug)
         run: ./gradlew assembleDebug

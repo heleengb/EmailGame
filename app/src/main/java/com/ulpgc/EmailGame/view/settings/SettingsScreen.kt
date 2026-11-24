@@ -77,7 +77,7 @@ private val CardShape = RoundedCornerShape(20.dp)
 
 /**
  * Ajustes del usuario: perfil, preferencias, compartir y acerca de.
- * De momento los botones no hacen nada (están marcados con TODO), salvo "Cerrar sesión".
+ * Los paneles y diálogos de cada opción están en esta carpeta (settings/).
  *
  * @param onLogout se llama al pulsar "Cerrar sesión".
  */

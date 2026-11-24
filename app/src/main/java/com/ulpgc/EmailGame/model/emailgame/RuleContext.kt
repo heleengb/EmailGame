@@ -50,7 +50,7 @@ data class SongLyric(val artist: String, val song: String, val prompt: String, v
 const val MIN_SONG_WORDS = 6
 
 /**
- * Todo lo que las reglas necesitan saber además del texto.
+ * Lo que las reglas necesitan saber además del texto.
  * Lo prepara el EmailGameViewModel y se va rellenando según llegan los datos.
  */
 data class RuleContext(

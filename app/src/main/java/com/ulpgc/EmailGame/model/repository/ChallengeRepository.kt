@@ -7,6 +7,7 @@ import com.ulpgc.EmailGame.model.emailgame.CountryPhoto
 import com.ulpgc.EmailGame.model.emailgame.MIN_SONG_WORDS
 import com.ulpgc.EmailGame.model.emailgame.Riddle
 import com.ulpgc.EmailGame.model.emailgame.SongLyric
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -25,6 +26,8 @@ import java.util.concurrent.TimeUnit
  */
 class ChallengeRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
+    // Hilo donde se descargan las webs. Se pasa desde fuera para poder cambiarlo en los tests.
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     // ---------- Firestore ----------
 
@@ -174,11 +177,11 @@ class ChallengeRepository(
     // ---------- Ayudas ----------
 
     /**
-     * Descarga una página como texto. Se ejecuta en segundo plano (Dispatchers.IO).
+     * Descarga una página como texto. Se ejecuta en segundo plano ([ioDispatcher]).
      * Usamos OkHttp y no el HttpURLConnection de Android porque algunas webs (la RAE)
      * rechazan las conexiones de este último con un error 403.
      */
-    private suspend fun getText(url: String): String = withContext(Dispatchers.IO) {
+    private suspend fun getText(url: String): String = withContext(ioDispatcher) {
         val request = Request.Builder()
             .url(url)
             // Algunas webs no responden igual si no pareces un navegador

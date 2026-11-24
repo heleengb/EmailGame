@@ -69,9 +69,19 @@ Todas las versiones están centralizadas en `gradle/libs.versions.toml` (y la de
 | Coroutines Play Services | 1.11.0 |
 | Coil (imágenes de Internet) | 3.3.0 |
 | OkHttp (descargar páginas web) | 4.12.0 |
+| SonarQube Scanner (Gradle) / Kover (cobertura) | 7.5.0.8588 / 0.9.11 |
 | JUnit / AndroidX Test JUnit / Espresso | 4.13.2 / 1.3.0 / 3.7.0 |
 
 > Compose 1.13 requiere compilar contra el **Android SDK 37.1**: hay que tenerlo instalado (*Android Studio → SDK Manager → Android SDK Platform 37.1*).
+
+### Calidad del código (CI y SonarQube)
+
+En cada *push*, **GitHub Actions** (`.github/workflows/android.yml`, pestaña *Actions* del repositorio) ejecuta los tests unitarios, lint, la compilación *debug* (y *release* en las *pull requests* y en `master`) y el análisis de **SonarQube Cloud**.
+
+- **SonarQube Cloud** (sonarcloud.io) muestra bugs probables, *code smells*, problemas de seguridad, código duplicado y cobertura de tests, con notas de la A a la E. La configuración está en `build.gradle.kts` (bloque `sonar { }`).
+- **Cobertura:** la mide **Kover** (`./gradlew koverXmlReportDebug`, informe en `app/build/reports/kover/`).
+- El token de Sonar se guarda como secreto `SONAR_TOKEN` en GitHub (*Settings → Secrets and variables → Actions*). Sin él, el paso de Sonar se salta.
+- En Android Studio, el plugin **SonarQube for IDE** muestra los mismos problemas mientras se escribe (se puede conectar al proyecto de SonarQube Cloud para usar sus mismas reglas).
 
 ### Estructura
 

@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 /** Mensaje bajo el buscador (en lila si va bien, en rojo si no). */
 data class SearchMessage(val text: UiText, val isError: Boolean)
 
-/** Todo lo que el panel "Gestionar amigos" necesita pintar. */
+/** Lo que el panel "Gestionar amigos" necesita pintar. */
 data class ManageFriendsUiState(
     val searchInput: String = "",
     val isSearching: Boolean = false,

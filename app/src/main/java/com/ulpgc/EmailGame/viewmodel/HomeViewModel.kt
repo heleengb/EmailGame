@@ -14,7 +14,7 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-/** Todo lo que la pantalla principal necesita pintar. */
+/** Lo que la pantalla principal necesita pintar. */
 data class HomeUiState(
     val streakDays: Int = 0,
     val challenge: DailyChallenge = TODAY_CHALLENGE,

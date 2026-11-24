@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 
 /**
  * Tema de la app. Siempre oscuro y con los colores de la marca
- * (no usa los colores del fondo de pantalla del móvil, para que la app se vea igual en todos).
+ * (no usa los colores del fondo de pantalla del móvil, para que la app se vea igual en cualquier móvil).
  */
 private val EmailGameColors = darkColorScheme(
     primary = Lavender,

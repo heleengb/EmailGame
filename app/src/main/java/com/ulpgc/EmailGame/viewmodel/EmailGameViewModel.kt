@@ -71,7 +71,7 @@ class EmailGameViewModel(
         updateContext { it.copy(captcha = newCaptcha()) }
     }
 
-    /** Descarga a la vez todo lo que necesitan los retos. Cada dato llega cuando llega. */
+    /** Descarga a la vez los datos que necesitan los retos. Cada dato llega cuando llega. */
     private fun loadChallengeData() {
         load({ repository.randomCountryPhoto() }) { ctx, value -> ctx.copy(countryPhoto = value) }
         load({ repository.randomRiddle() }) { ctx, value -> ctx.copy(riddle = value) }

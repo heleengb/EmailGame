@@ -11,7 +11,7 @@ import java.time.LocalDate
 // Se ejecutan con el botón verde ▶ que aparece junto a cada @Test.
 class EmailRulesTest {
 
-    /** Un contexto inventado, como si ya hubieran llegado todos los datos de Internet. */
+    /** Un contexto inventado, como si ya hubieran llegado los datos de Internet. */
     private val ctx = RuleContext(
         today = LocalDate.of(2026, 11, 22), // domingo
         captcha = "abcdef",

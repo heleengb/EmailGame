@@ -12,6 +12,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -82,11 +83,15 @@ private fun VolumeSlider(
             color = if (volume == 0) TextSecondary else Lavender,
         )
     }
-    Slider(
+    val sliderState = rememberSliderState(
         value = volume.toFloat(),
-        onValueChange = { onVolumeChange(it.roundToInt()) },
-        valueRange = 0f..AudioSettings.MAX_VOLUME.toFloat(),
         steps = AudioSettings.MAX_VOLUME - 1, // 9 paradas intermedias: 0, 1, 2 ... 10
+        trackRange = 0f..AudioSettings.MAX_VOLUME.toFloat(),
+    )
+    sliderState.value = volume.toFloat() // la barra siempre muestra el volumen guardado
+    Slider(
+        state = sliderState,
+        onValueChange = { onVolumeChange(it.roundToInt()) },
         colors = SliderDefaults.colors(
             thumbColor = Lavender,
             activeTrackColor = Violet,

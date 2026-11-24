@@ -186,7 +186,7 @@ val SERIES_IMDB_RATINGS: Map<String, Double> = mapOf(
 
 // --- Captcha ---
 
-/** Sin letras que se confunden (l, 1, o, 0, i). Todo en minúscula. */
+/** Sin letras que se confunden (l, 1, o, 0, i). Solo minúsculas. */
 private const val CAPTCHA_CHARS = "abcdefghjkmnpqrstuvwxyz23456789"
 
 fun newCaptcha(length: Int = 6, random: Random = Random.Default): String =

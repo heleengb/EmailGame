@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import com.ulpgc.EmailGame.model.GameCategory
 
 /**
- * El "contrato" que TODOS los minijuegos deben cumplir.
+ * El "contrato" que cada minijuego debe cumplir.
  *
  * Una interfaz es como una plantilla: dice QUÉ debe tener un minijuego,
  * pero no CÓMO lo hace. Cada minijuego lo hace a su manera.

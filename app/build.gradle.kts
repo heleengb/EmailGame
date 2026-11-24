@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.services) // lee app/google-services.json
+    alias(libs.plugins.kover) // mide qué parte del código cubren los tests (para SonarQube)
 }
 
 android {

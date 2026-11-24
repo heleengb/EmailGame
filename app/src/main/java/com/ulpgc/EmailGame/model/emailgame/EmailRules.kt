@@ -6,7 +6,7 @@ import com.ulpgc.EmailGame.R
 // TODAS LAS REGLAS DEL JUEGO
 // Cada "object" es una regla. Su texto está en res/values*/strings.xml.
 // Para añadir una nueva, copia una de estas, cambia el id, la descripción
-// y la condición, y añádela a ALL_RULES (abajo del todo).
+// y la condición, y añádela a ALL_RULES (al final del archivo).
 //
 // Las que comparan palabras (país, Pokémon, canción...) usan containsAnyNormalized:
 // da igual mayúsculas, tildes o espacios ("Bad Bunny" = "badbunny").
@@ -221,7 +221,7 @@ object RuleElements : Rule {
     override val id = 21
     override val descriptionRes = R.string.rule_elements
     override fun descriptionArgs(ctx: RuleContext) = listOf(TARGET)
-    // Cuenta TODO el texto, también los símbolos que haya en el enlace del vídeo
+    // Cuenta el texto entero, también los símbolos que haya en el enlace del vídeo
     override fun isValid(text: String, ctx: RuleContext) =
         findElements(text).sumOf { ATOMIC_NUMBERS.getValue(it) } == TARGET
 }

@@ -3,7 +3,8 @@
     <!-- Textos de la app en INGLÉS: es el idioma por defecto (se usa si el móvil está
          en un idioma que no tenemos). Las traducciones están en values-es/ (español).
          Los textos marcados translatable="false" son iguales en todos los idiomas. -->
-    <string name="app_name" translatable="false">EmailG@me</string>
+    <!-- Nombre de la app (bajo el icono, login, Ajustes). EmailG@me es uno de sus minijuegos -->
+    <string name="app_name" translatable="false">Nexo</string>
 
     <!-- Acceso (inicio de sesión y registro) -->
     <string name="auth_title_login">Log in</string>
@@ -86,13 +87,13 @@
     <string name="settings_social">BETTER TOGETHER</string>
     <string name="settings_invite">Invite friends</string>
     <string name="invite_chooser_title">Invite a friend</string>
-    <string name="invite_message">I challenge you on EmailG@me! 🎮 Small games, big rivalries. Add me with my player ID: %1$s</string>
+    <string name="invite_message">I challenge you on Nexo! 🎮 Small games, big rivalries. Add me with my player ID: %1$s</string>
     <string name="settings_feedback">Send feedback</string>
     <!-- Email al que llega el feedback. CAMBIADLO por el vuestro -->
     <string name="feedback_email" translatable="false">feedback@example.com</string>
-    <string name="feedback_dialog_message">Your email app will open so you can tell us what you think of EmailG@me: ideas, bugs or anything else. We read every message!</string>
+    <string name="feedback_dialog_message">Your email app will open so you can tell us what you think of Nexo: ideas, bugs or anything else. We read every message!</string>
     <string name="feedback_dialog_confirm">Write email</string>
-    <string name="feedback_email_subject">EmailG@me feedback</string>
+    <string name="feedback_email_subject">Nexo feedback</string>
     <string name="feedback_email_footer">App version: %1$s\nUser ID: %2$s</string>
     <string name="no_email_app">There is no email app on this device.</string>
     <string name="settings_about">ABOUT %1$s</string>
@@ -162,7 +163,7 @@
     <string name="motivation_tied_third">Tied with 3rd place! One more game and you\'re in the top 3.</string>
 
     <!-- Minijuegos -->
-    <string name="game_email_title">Create your email</string>
+    <string name="game_email_title" translatable="false">EmailG@me</string>
     <string name="game_email_description">Come up with an email that follows every rule.</string>
     <string name="game_trivia_title">Email trivia</string>
     <string name="game_trivia_description">How much do you know about email?</string>

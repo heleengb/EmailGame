@@ -1,5 +1,6 @@
 package com.ulpgc.EmailGame.view.minigames
 
+import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 
@@ -24,6 +25,14 @@ interface MiniGame {
     /** Frase corta que explica de qué va (clave de strings.xml). */
     @get:StringRes
     val descriptionRes: Int
+
+    /**
+     * Música de fondo del minijuego (un archivo de res/raw/), o null para usar la del menú.
+     * Suena en bucle mientras se juega.
+     */
+    @get:RawRes
+    val musicRes: Int?
+        get() = null
 
     /**
      * La pantalla del minijuego.

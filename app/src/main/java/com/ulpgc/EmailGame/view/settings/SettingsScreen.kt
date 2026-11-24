@@ -86,7 +86,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsState()
-    val appName = stringResource(R.string.app_name)
+    val appName = stringResource(R.string.app_name) // "Nexo"
     val context = LocalContext.current
     // Mensaje para invitar a un amigo (se comparte con WhatsApp, Telegram...)
     val inviteMessage = stringResource(R.string.invite_message, state.userId)

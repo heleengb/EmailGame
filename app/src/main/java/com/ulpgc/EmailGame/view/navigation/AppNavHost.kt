@@ -7,9 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.annotation.RawRes
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -17,6 +19,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.view.AuthScreen
 import com.ulpgc.EmailGame.view.friends.FriendsScreen
 import com.ulpgc.EmailGame.view.HomeScreen
@@ -26,6 +29,7 @@ import com.ulpgc.EmailGame.view.components.MainTab
 import com.ulpgc.EmailGame.view.minigames.allMiniGames
 import com.ulpgc.EmailGame.view.theme.Night
 import com.ulpgc.EmailGame.viewmodel.AuthViewModel
+import com.ulpgc.EmailGame.viewmodel.MusicViewModel
 
 /** Pantallas que muestran el pie con las pestañas Ajustes / Jugar / Amigos. */
 private val ROUTES_WITH_BOTTOM_BAR = MainTab.entries.map { it.route }.toSet()
@@ -44,9 +48,20 @@ fun AppNavHost(
     onGameFinished: (gameId: String, score: Int) -> Unit,
     navController: NavHostController = rememberNavController(),
     authViewModel: AuthViewModel = viewModel(),
+    musicViewModel: MusicViewModel = viewModel(),
 ) {
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
-    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    val currentEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = currentEntry?.destination?.route
+
+    // --- Música de fondo: la del menú en las pestañas, la de cada juego al jugar, nada en el login ---
+    val musicTrack = musicFor(currentRoute, currentEntry?.arguments?.getString(Routes.ARG_GAME_ID))
+    LaunchedEffect(musicTrack) { musicViewModel.onTrackChange(musicTrack) }
+    // Se pausa al salir de la app (o bloquear el móvil) y sigue al volver
+    LifecycleStartEffect(Unit) {
+        musicViewModel.onAppVisible()
+        onStopOrDispose { musicViewModel.onAppHidden() }
+    }
 
     // Pantalla inicial. Se calcula una sola vez, al abrir la app.
     val startDestination = remember { if (isLoggedIn) Routes.HOME else Routes.AUTH }
@@ -92,9 +107,11 @@ fun AppNavHost(
             // --- Pestañas del pie ---
 
             composable(Routes.HOME) {
+                // Minijuego seleccionado. TODO: que lo elija el usuario con "Modo Arcade"
+                val selectedGame = allMiniGames.first()
                 HomeScreen(
-                    // Modo Arcade: un minijuego al azar
-                    onPlay = { navController.navigate(Routes.miniGame(allMiniGames.get(0).id)) },
+                    selectedGameTitle = selectedGame.titleRes,
+                    onPlay = { navController.navigate(Routes.miniGame(selectedGame.id)) },
                     // TODO: abrir la pantalla de selección de modo de juego
                     onModeClick = {},
                 )
@@ -141,4 +158,17 @@ private fun NavHostController.navigateToTab(route: String) {
         launchSingleTop = true
         restoreState = true
     }
+}
+
+/**
+ * Qué música suena en cada pantalla:
+ *  - Login: ninguna.
+ *  - Jugar, Amigos y Ajustes: la del menú.
+ *  - Un minijuego: la suya (o la del menú si no tiene).
+ */
+@RawRes
+private fun musicFor(route: String?, gameId: String?): Int? = when (route) {
+    null, Routes.AUTH -> null
+    Routes.MINIGAME -> allMiniGames.firstOrNull { it.id == gameId }?.musicRes ?: R.raw.menu_music
+    else -> R.raw.menu_music
 }

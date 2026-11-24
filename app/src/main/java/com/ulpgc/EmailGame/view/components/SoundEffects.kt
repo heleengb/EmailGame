@@ -32,7 +32,7 @@ fun PlaySoundWhenTrue(condition: Boolean, @RawRes soundRes: Int) {
 
 private suspend fun playSound(context: Context, @RawRes soundRes: Int) {
     val settings = PreferencesRepository(context).audioSettings.first()
-    val volume = settings.effectsVolume.toFloat() / AudioSettings.MAX_VOLUME
+    val volume = AudioSettings.toPlayerVolume(settings.effectsVolume) // misma escala que la música
     if (volume <= 0f) return
 
     MediaPlayer.create(context, soundRes)?.apply {

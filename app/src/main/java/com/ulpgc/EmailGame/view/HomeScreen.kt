@@ -1,6 +1,7 @@
 package com.ulpgc.EmailGame.view
 
 import androidx.compose.ui.res.pluralStringResource
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -70,11 +71,13 @@ import com.ulpgc.EmailGame.viewmodel.HomeViewModel
  * Pantalla principal ("Jugar"): modo de juego, racha, logo, botón de jugar y reto del día.
  * El pie con las pestañas lo pone AppNavHost, porque lo comparten varias pantallas.
  *
+ * @param selectedGameTitle nombre del minijuego seleccionado, que se muestra en grande.
  * @param onPlay se llama al pulsar "Jugar".
  * @param onModeClick se llama al pulsar "Modo Arcade".
  */
 @Composable
 fun HomeScreen(
+    @StringRes selectedGameTitle: Int,
     onPlay: () -> Unit,
     onModeClick: () -> Unit,
     viewModel: HomeViewModel = viewModel(),
@@ -113,7 +116,7 @@ fun HomeScreen(
                 color = TextSecondary,
             )
             Text(
-                stringResource(R.string.app_name),
+                stringResource(selectedGameTitle), // el minijuego seleccionado (p. ej. "EmailG@me")
                 fontFamily = SpaceGrotesk,
                 fontWeight = FontWeight.Bold,
                 fontSize = 56.sp,

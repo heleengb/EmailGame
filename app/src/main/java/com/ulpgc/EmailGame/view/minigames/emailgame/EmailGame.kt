@@ -15,6 +15,7 @@ object EmailGame : MiniGame {
     override val id = "email"
     override val titleRes = R.string.game_email_title
     override val descriptionRes = R.string.game_email_description
+    override val musicRes = R.raw.email_game_music // "La pantera", en bucle
 
     @Composable
     override fun Content(onFinish: (score: Int) -> Unit) {

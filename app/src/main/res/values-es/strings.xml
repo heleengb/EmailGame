@@ -83,11 +83,11 @@
     <string name="settings_social">MEJOR EN COMPAÑÍA</string>
     <string name="settings_invite">Invitar amigos</string>
     <string name="invite_chooser_title">Invitar a un amigo</string>
-    <string name="invite_message">¡Te reto en EmailG@me! 🎮 Pequeños juegos, grandes piques. Agrégame con mi ID de jugador: %1$s</string>
+    <string name="invite_message">¡Te reto en Nexo! 🎮 Pequeños juegos, grandes piques. Agrégame con mi ID de jugador: %1$s</string>
     <string name="settings_feedback">Enviar feedback</string>
-    <string name="feedback_dialog_message">Se abrirá tu app de correo para que nos cuentes qué te parece EmailG@me: ideas, errores o lo que quieras. ¡Leemos todos los mensajes!</string>
+    <string name="feedback_dialog_message">Se abrirá tu app de correo para que nos cuentes qué te parece Nexo: ideas, errores o lo que quieras. ¡Leemos todos los mensajes!</string>
     <string name="feedback_dialog_confirm">Escribir correo</string>
-    <string name="feedback_email_subject">Feedback de EmailG@me</string>
+    <string name="feedback_email_subject">Feedback de Nexo</string>
     <string name="feedback_email_footer">Versión de la app: %1$s\nID de usuario: %2$s</string>
     <string name="no_email_app">No hay ninguna app de correo en este móvil.</string>
     <string name="settings_about">ACERCA DE %1$s</string>
@@ -152,7 +152,6 @@
     <string name="motivation_tied_third">¡Empatado con el 3.º! Una partida más y entras en el top 3.</string>
 
     <!-- Minijuegos -->
-    <string name="game_email_title">Crea tu email</string>
     <string name="game_email_description">Inventa un correo que cumpla todas las reglas.</string>
     <string name="game_trivia_title">Trivia del email</string>
     <string name="game_trivia_description">¿Cuánto sabes sobre el correo electrónico?</string>

@@ -1,6 +1,6 @@
-<p align="center"><img src="branding/logo.svg" width="128" alt="Logo de EmailGame"></p>
+<p align="center"><img src="branding/logo.svg" width="128" alt="Logo de Nexo"></p>
 
-# EmailGame
+# Nexo
 
 ## Autores
 
@@ -9,15 +9,23 @@
 
 ## Introducción
 
-**EmailGame** es una aplicación móvil para Android, desarrollada en Kotlin, que combina una red social con minijuegos.
+**Nexo** es una aplicación móvil para Android, desarrollada en Kotlin, que combina una red social con minijuegos. *Pequeños juegos. Grandes piques.*
 
-El usuario juega a distintos minijuegos y obtiene una puntuación en cada partida. Después puede comparar sus resultados con los de sus amigos en una vista de puntuaciones.
+El usuario juega a distintos minijuegos y obtiene una puntuación en cada partida. Después compara sus resultados con los de sus amigos en un ranking por día, mes o de siempre.
 
-La app se organiza en estas vistas:
+### Minijuegos
 
-- **Ajustes del usuario**: configuración de la cuenta y preferencias.
-- **Minijuegos**: una vista para cada minijuego, donde el usuario juega y consigue su puntuación.
-- **Puntuaciones**: muestra las puntuaciones del usuario y las de sus amigos para poder compararlas.
+- **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…).
+- **Trivia**: preguntas sobre el correo electrónico.
+
+### Pantallas
+
+- **Acceso**: inicio de sesión y registro.
+- **Jugar**: el minijuego seleccionado, la racha de días seguidos jugando y el reto del día.
+- **Amigos**: ranking con tus amigos o global, y el panel *Gestionar amigos* (añadir por ID, solicitudes).
+- **Ajustes**: nombre de usuario, idioma, sonidos, invitar amigos, feedback, términos y cerrar sesión.
+
+> El proyecto, la carpeta y el paquete de Android se siguen llamando `EmailGame` / `com.ulpgc.EmailGame` porque así se creó (cambiar el paquete obligaría a registrar la app de nuevo en Firebase). El nombre que ve el usuario es **Nexo** (`app_name` en `res/values/strings.xml`).
 
 ## Arquitectura
 
@@ -58,6 +66,8 @@ Todas las versiones están centralizadas en `gradle/libs.versions.toml` (y la de
 | Firebase (BoM) | 35.2.0 |
 | Google Services (plugin) | 4.6.0 |
 | Coroutines Play Services | 1.11.0 |
+| Coil (imágenes de Internet) | 3.3.0 |
+| OkHttp (descargar páginas web) | 4.12.0 |
 | JUnit / AndroidX Test JUnit / Espresso | 4.13.2 / 1.3.0 / 3.7.0 |
 
 > Compose 1.13 requiere compilar contra el **Android SDK 37.1**: hay que tenerlo instalado (*Android Studio → SDK Manager → Android SDK Platform 37.1*).
@@ -76,7 +86,8 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   ├── AudioSettings.kt         → Volumen de música y efectos (0–10)
 │   ├── repository/              → Acceso a datos: Firebase (Auth, usuarios, puntuaciones, ranking),
 │   │                              preferencias del móvil (DataStore) e idioma
-│   ├── emailgame/               → Reglas del juego del email
+│   ├── audio/                   → Reproductor de la música de fondo
+│   ├── emailgame/               → Reglas de EmailG@me
 │   └── trivia/                  → Preguntas de la trivia
 │
 ├── viewmodel/                 → VM: estado de cada pantalla y reacción a eventos
@@ -86,6 +97,7 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   ├── ManageFriendsViewModel.kt
 │   ├── SettingsViewModel.kt
 │   ├── EmailGameViewModel.kt
+│   ├── MusicViewModel.kt
 │   └── TriviaViewModel.kt
 │
 └── view/                      → V: pantallas (Composables). Solo pintan
@@ -160,13 +172,13 @@ Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Es
 
 **Amigos:** se añaden por ID de jugador y con solicitud. Enviar crea `friendRequests/{yo}_{él}`; al aceptar se escriben los dos `friends` a la vez y se borra la solicitud (`model/repository/FriendRepository.kt`). Las reglas impiden añadirse como amigo sin una solicitud previa.
 
-`countryPhotos`, `riddles`, `chessPuzzles` y `songLyrics` los usa el juego del email: cada partida coge un documento al azar. En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios; **en el ajedrez sí importan las mayúsculas**, porque `Bc4` es un alfil y `bc4` un peón). Las reglas de seguridad de Firestore deben permitir **leer** estas colecciones a cualquier usuario con sesión iniciada.
+`countryPhotos`, `riddles`, `chessPuzzles` y `songLyrics` los usa EmailG@me: cada partida coge un documento al azar. En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios; **en el ajedrez sí importan las mayúsculas**, porque `Bc4` es un alfil y `bc4` un peón). Las reglas de seguridad de Firestore deben permitir **leer** estas colecciones a cualquier usuario con sesión iniciada.
 
 - **Fotos 360º:** pon `is360: true` (tipo *boolean*) en el documento. La foto tiene que ser equirectangular (el doble de ancha que de alta), que es el formato que dan las cámaras 360 y Google Street View.
 - **Ajedrez:** la posición se escribe en [FEN](https://es.wikipedia.org/wiki/Notaci%C3%B3n_de_Forsyth-Edwards) y la app dibuja el tablero (no hace falta subir fotos). Si prefieres una foto, deja `fen` vacío y pon `imageUrl`. Pon las respuestas en inglés (`Q`, `R`, `B`, `N`, `K`) y en español (`D`, `T`, `A`, `C`, `R`).
 - En `firestore-seed/` hay documentos de ejemplo para copiar en la consola (cada objeto del JSON es un documento; los campos `_comentario` no hace falta copiarlos).
 
-### Retos del juego del email
+### Retos de EmailG@me
 
 Están en `model/emailgame/EmailRules.kt`, ordenados de más fácil a más difícil (`ALL_RULES`). Los que necesitan datos de fuera los descarga `model/repository/ChallengeRepository.kt`:
 
@@ -181,17 +193,27 @@ Están en `model/emailgame/EmailRules.kt`, ordenados de más fácil a más difí
 
 Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cambiado), ese reto se salta y la partida sigue. Los enlaces de YouTube no cuentan para los retos de dígitos y números romanos, pero sí para el de los elementos químicos.
 
+### Música y efectos de sonido
+
+- **Música de fondo** (`model/audio/MusicPlayer.kt` + `viewmodel/MusicViewModel.kt`): suena en bucle una canción en las pestañas (`res/raw/menu_music.m4a`) y otra en cada minijuego que la declare (`musicRes`, p. ej. `res/raw/email_game_music.m4a`). En el login no suena. Se pausa al salir de la app.
+- **Efectos** (`view/components/SoundEffects.kt`): `PlaySoundWhenTrue(condition, R.raw.sonido)` suena cuando algo pasa a cumplirse.
+- **Volumen**: las barras de *Ajustes → Sonidos* (0–10) se guardan con DataStore y se aplican al momento. `AudioSettings.toPlayerVolume()` convierte ese valor al del reproductor (igual para música y efectos).
+- Los nombres de los archivos de `res/raw/` deben ir en minúsculas y sin espacios.
+
 ### Añadir un minijuego
 
 1. **Model**: sus datos y reglas en `model/<juego>/`.
 2. **ViewModel**: `viewmodel/<Juego>ViewModel.kt`.
-3. **View**: su pantalla y un `object` que implemente `MiniGame` en `view/minigames/<juego>/`.
+3. **View**: su pantalla y un `object` que implemente `MiniGame` en `view/minigames/<juego>/` (opcional: `musicRes` para su música).
 4. Añadirlo a la lista de `view/minigames/MiniGameRegistry.kt`.
 
 Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuación en Firebase.
 
 ### Pendiente
 
-- Pantalla de **selección de modo de juego** (botón "Modo Arcade").
-- Contenido de **Ajustes** (perfil, notificaciones…).
+- Pantalla de **selección de modo de juego** (botón "Modo Arcade"): elegirá el minijuego (`selectedGame` en `AppNavHost.kt`; ahora es siempre el primero).
+- **Copiar el ID** en Ajustes.
 - **Reto del día** dinámico (ahora es fijo).
+- Decidir cuántos **puntos** da cada minijuego (ahora son muy pocos para el ranking).
+- Decidir si la app funciona **sin conexión** (ahora, guardar sin Internet se queda cargando).
+- Antes de publicar: email y web reales de **feedback** y **términos** (ahora son de ejemplo) y no exponer los **emails** de los usuarios a los demás.

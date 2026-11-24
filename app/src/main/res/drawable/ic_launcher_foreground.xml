@@ -7,7 +7,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Todo el logo, reducido para caber en la zona segura del icono adaptativo -->
+    <!-- El logo completo, reducido para caber en la zona segura del icono adaptativo -->
     <group
         android:pivotX="54" android:pivotY="54"
         android:scaleX="0.86" android:scaleY="0.86"

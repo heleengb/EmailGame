@@ -54,7 +54,7 @@ import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import com.ulpgc.EmailGame.R
-import kotlin.random.Random
+import java.security.SecureRandom
 
 // Piezas de las tarjetas de los retos: la foto que se amplía y el captcha.
 
@@ -237,6 +237,14 @@ fun CaptchaBox(code: String, onRefresh: () -> Unit) {
         color = Color(0xFF1F2937),
     )
 
+    // Números aleatorios del dibujo (posición de rayas y letras, giros...). Se generan UNA vez
+    // por código y se recuerdan: así el captcha no cambia cada vez que se redibuja la pantalla.
+    // SecureRandom: generador seguro (no hace falta aquí, pero así no hay números predecibles).
+    val noise = remember(code) {
+        val secureRandom = SecureRandom()
+        FloatArray(NOISE_LINES * 5 + code.length * 3 + 2) { secureRandom.nextFloat() }
+    }
+
     Row(verticalAlignment = Alignment.CenterVertically) {
         Canvas(
             modifier = Modifier
@@ -245,16 +253,16 @@ fun CaptchaBox(code: String, onRefresh: () -> Unit) {
                 .clip(RoundedCornerShape(8.dp))
                 .background(Color(0xFFE5E7EB)),
         ) {
-            // Misma "aleatoriedad" para el mismo código: así no cambia al redibujar
-            val random = Random(code.hashCode())
+            var next = 0
+            fun nextNoise(): Float = noise[next++] // el siguiente número de la lista
 
             // Rayas de fondo para despistar
-            repeat(6) {
+            repeat(NOISE_LINES) {
                 drawLine(
                     color = Color(0xFF6B7280).copy(alpha = 0.6f),
-                    start = Offset(random.nextFloat() * size.width, random.nextFloat() * size.height),
-                    end = Offset(random.nextFloat() * size.width, random.nextFloat() * size.height),
-                    strokeWidth = 2f + random.nextFloat() * 2f,
+                    start = Offset(nextNoise() * size.width, nextNoise() * size.height),
+                    end = Offset(nextNoise() * size.width, nextNoise() * size.height),
+                    strokeWidth = 2f + nextNoise() * 2f,
                 )
             }
 
@@ -262,10 +270,10 @@ fun CaptchaBox(code: String, onRefresh: () -> Unit) {
             val slot = size.width / (code.length + 1)
             code.forEachIndexed { index, char ->
                 val layout = textMeasurer.measure(char.toString(), style)
-                val x = slot * (index + 0.5f) + random.nextFloat() * slot * 0.3f
-                val y = (size.height - layout.size.height) / 2 + (random.nextFloat() - 0.5f) * 16f
+                val x = slot * (index + 0.5f) + nextNoise() * slot * 0.3f
+                val y = (size.height - layout.size.height) / 2 + (nextNoise() - 0.5f) * 16f
                 val center = Offset(x + layout.size.width / 2f, y + layout.size.height / 2f)
-                rotate(degrees = random.nextFloat() * 50f - 25f, pivot = center) {
+                rotate(degrees = nextNoise() * 50f - 25f, pivot = center) {
                     drawText(layout, topLeft = Offset(x, y))
                 }
             }
@@ -273,8 +281,8 @@ fun CaptchaBox(code: String, onRefresh: () -> Unit) {
             // Una raya por encima de las letras
             drawLine(
                 color = Color(0xFF374151),
-                start = Offset(0f, size.height * random.nextFloat()),
-                end = Offset(size.width, size.height * random.nextFloat()),
+                start = Offset(0f, size.height * nextNoise()),
+                end = Offset(size.width, size.height * nextNoise()),
                 strokeWidth = 2.5f,
             )
         }
@@ -283,3 +291,6 @@ fun CaptchaBox(code: String, onRefresh: () -> Unit) {
         }
     }
 }
+
+/** Rayas de fondo del captcha. */
+private const val NOISE_LINES = 6

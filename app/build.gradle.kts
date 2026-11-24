@@ -26,10 +26,12 @@ android {
 
     buildTypes {
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
+            // R8: en la versión que se reparte, optimiza, quita el código que no se usa
+            // y ofusca (renombra) clases y funciones para que no se pueda leer el código de la app.
+            // Si algo falla SOLO en release, falta una regla en src/main/keepRules/rules.keep.
+            isMinifyEnabled = true
+            isShrinkResources = true // quita también imágenes y textos que no se usan
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     compileOptions {

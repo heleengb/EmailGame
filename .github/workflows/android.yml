@@ -2,7 +2,8 @@
 # Cada vez que se sube código a cualquier rama (o se abre una pull request), GitHub:
 #   1. ejecuta los tests unitarios,
 #   2. pasa lint (errores típicos de Android, traducciones que faltan...),
-#   3. compila la app en debug y en release.
+#   3. compila la app en debug (y en release solo en las pull requests y en master,
+#      porque la release es la parte lenta: R8 optimiza toda la app).
 # Los resultados se ven en la pestaña "Actions" del repositorio.
 name: Android CI
 
@@ -34,6 +35,10 @@ jobs:
 
       - name: Preparar Gradle (con caché para que las siguientes veces vaya más rápido)
         uses: gradle/actions/setup-gradle@v6
+        with:
+          # Por defecto la caché solo se guarda desde master; así también se guarda desde
+          # vuestras ramas y cada ejecución no tiene que descargarlo todo otra vez
+          cache-read-only: false
 
       - name: Tests unitarios
         run: ./gradlew testDebugUnitTest
@@ -41,8 +46,12 @@ jobs:
       - name: Lint
         run: ./gradlew lintDebug
 
-      - name: Compilar (debug y release)
-        run: ./gradlew assembleDebug assembleRelease
+      - name: Compilar (debug)
+        run: ./gradlew assembleDebug
+
+      - name: Compilar (release) — solo en pull requests y en master
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
+        run: ./gradlew assembleRelease
 
       # Aunque algo falle, se guardan los informes para poder ver qué ha pasado
       - name: Guardar informes de tests y lint

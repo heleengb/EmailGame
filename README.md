@@ -211,7 +211,7 @@ Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cam
 
 ### Música y efectos de sonido
 
-- **Música de fondo** (`model/audio/MusicPlayer.kt` + `viewmodel/AudioViewModel.kt`): suena en bucle una canción en las pestañas (`res/raw/menu_music.m4a`) y otra en cada minijuego que la declare (`musicRes`, p. ej. `res/raw/email_game_music.m4a`). En el login no suena. Se pausa al salir de la app.
+- **Música de fondo** (`model/audio/MusicPlayer.kt` + `viewmodel/AudioViewModel.kt`): suena en bucle una canción en las pestañas (`res/raw/menu_music.m4a`) y otra en cada minijuego que la declare (`musicRes`: `res/raw/email_game_music.m4a` para EmailG@me y `res/raw/trivia_music.mp3` para Trivial). En el login no suena. Se pausa al salir de la app.
 - **Efectos** (`view/components/SoundEffects.kt`): `PlaySoundWhenTrue(condition, R.raw.sonido)` suena cuando algo pasa a cumplirse.
 - **Volumen**: las barras de *Ajustes → Sonidos* (0–10) se guardan con DataStore y se aplican al momento. `AudioSettings.toPlayerVolume()` convierte ese valor al del reproductor (igual para música y efectos).
 - Los nombres de los archivos de `res/raw/` deben ir en minúsculas y sin espacios.

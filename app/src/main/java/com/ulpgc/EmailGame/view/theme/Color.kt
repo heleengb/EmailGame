@@ -23,6 +23,7 @@ val TextSecondary = Color(0xFF9C98A8)
 val TextHint = Color(0xFF6E6A7A)
 
 val ErrorRed = Color(0xFFFF6B81)
+val SuccessGreen = Color(0xFF4ADE80) // respuesta correcta
 
 /** Degradado del botón principal (de lavanda a violeta). */
 val PrimaryGradient = Brush.horizontalGradient(listOf(LavenderLight, Violet))

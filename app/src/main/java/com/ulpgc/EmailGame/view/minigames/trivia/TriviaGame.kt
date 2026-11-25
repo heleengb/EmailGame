@@ -26,6 +26,7 @@ object TriviaGame : MiniGame {
     override val descriptionRes = R.string.game_trivia_description
     override val categories = setOf(GameCategory.BRAIN, GameCategory.QUICK)
     override val badgeRes = R.string.badge_quick
+    override val musicRes = R.raw.trivia_music // en bucle mientras se juega
 
     /** Un bocadillo de pregunta. */
     @Composable

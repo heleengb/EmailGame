@@ -239,6 +239,13 @@
     <string name="trivia_finished">Finished!</string>
     <string name="trivia_result">You got %1$d out of %2$d right</string>
     <string name="trivia_back_to_menu">Back to menu</string>
+    <string name="trivia_seconds">%1$d s</string>
+    <string name="trivia_next">Next</string>
+    <string name="trivia_see_results">See results</string>
+    <string name="trivia_time_up">Time\'s up!</string>
+    <string name="trivia_correct">Correct! +%1$d points</string>
+    <string name="trivia_wrong">Wrong answer</string>
+    <string name="trivia_points_label">points</string>
     <string name="trivia_q1">Which symbol separates the username from the domain in an email address?</string>
     <string name="trivia_q1_a" translatable="false">#</string>
     <string name="trivia_q1_b" translatable="false">\@</string>

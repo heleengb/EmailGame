@@ -225,6 +225,13 @@
     <string name="trivia_finished">¡Terminado!</string>
     <string name="trivia_result">Has acertado %1$d de %2$d</string>
     <string name="trivia_back_to_menu">Volver al menú</string>
+    <string name="trivia_seconds">%1$d s</string>
+    <string name="trivia_next">Siguiente</string>
+    <string name="trivia_see_results">Ver resultados</string>
+    <string name="trivia_time_up">¡Se acabó el tiempo!</string>
+    <string name="trivia_correct">¡Correcto! +%1$d puntos</string>
+    <string name="trivia_wrong">Respuesta incorrecta</string>
+    <string name="trivia_points_label">puntos</string>
     <string name="trivia_q1">¿Qué símbolo separa el usuario del dominio en un email?</string>
     <string name="trivia_q2">¿Cuál de estos es un dominio válido?</string>
     <string name="trivia_q2_b">mi correo.com</string>

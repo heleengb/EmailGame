@@ -255,4 +255,29 @@ val TRIVIA_QUESTIONS: List<Question> = listOf(
         option(es = "Juana de Arco", en = "Joan of Arc"),
         option("Frida Kahlo"),
     ),
+    question(
+        es = "Completa la siguiente frase de la célebre política Isabel Natividad Díaz Ayuso: \"La próxima ley que intentarán ustedes saltarse es la de...\"",
+        en = "Complete the following sentence by the famous politician Isabel Natividad Díaz Ayuso: \"La próxima ley que intentarán ustedes saltarse es la de...\"",
+        // Las respuestas completan la frase en español, así que se quedan en español
+        option("los daños y perjuicios de la gente"),
+        correct("la gravedad"),
+        option("los sindicatos que oprimen el género femenino"),
+        option(es = "Ninguna de las anteriores", en = "None of the above"),
+    ),
+    question(
+        es = "¿Qué ilustre político español destinó fondos públicos a financiar y probar burdeles por el país?",
+        en = "Which illustrious Spanish politician used public funds to finance and try out brothels around the country?",
+        option("Irene Montero"),
+        option("Ada Colau"),
+        correct("José Luis Ábalos Meco"),
+        option("Justin Bieber"),
+    ),
+    question(
+        es = "¿Qué ilustre cantante/poeta escribió el verso: \"No me digas si te vas a venir, quiero que sea sorpresa\"?",
+        en = "Which illustrious singer/poet wrote the verse: \"No me digas si te vas a venir, quiero que sea sorpresa\"?",
+        option("Irene Montero"),
+        option("Juan Gabriel Rufián Romero"),
+        option("Mecano"),
+        correct("De la Rose"),
+    ),
 )

@@ -15,7 +15,7 @@ El usuario juega a distintos minijuegos y obtiene una puntuación en cada partid
 
 ### Minijuegos
 
-- **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…).
+- **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…). Cada reto tiene 100 s desde que aparece y, al conseguirlo, da 1 punto por cada segundo que sobraba. Si se acaba el tiempo hay que cumplirlo igual, pero ese reto da 0 puntos (`model/emailgame/Scoring.kt`).
 - **Trivial**: preguntas sobre el correo electrónico.
 - **Buscaminas**: tablero de 8×10 con 12 minas. El primer toque nunca es mina. Mantener pulsado (o el modo Bandera) marca una mina. Puntos: 5 por casilla descubierta y, si ganas, 500 más 2 por cada segundo por debajo de 300.
 - **Snake**: se controla deslizando el dedo por el tablero o con las flechas. Cada comida da 10 puntos y la serpiente va cada vez más rápido.
@@ -185,7 +185,7 @@ leaderboards/{gameId}/players/{uid} → bestScore, dayKey, dayBest,
 countryPhotos/{id}               → imageUrl, answers: ["españa", "spain"], is360 (opcional) (reto: adivina el país)
 riddles/{id}                     → questionEs, questionEn, answers: ["sombra", "shadow"] (reto: acertijo)
 chessPuzzles/{id}                → fen (o imageUrl), side: "white"|"black", answers: ["Qxf7#", "Dxf7#"] (reto: ajedrez)
-songLyrics/{id}                  → artist, song, prompt, answer (mín. 5 palabras)  (reto: continúa la canción)
+songLyrics/{id}                  → artist, song, prompt, answer (mín. 5 palabras), language: "es" | "en" (reto: continúa la canción)
 series/{id}                      → names: ["The Simpsons", "Los Simpson"], rating: 8.7 (reto: serie con nota ≥ 9 en IMDb)
 ```
 
@@ -209,11 +209,13 @@ Están en `model/emailgame/EmailRules.kt`, ordenados de más fácil a más difí
 | Reto | De dónde sale el dato |
 |---|---|
 | Foto de un país (normal o 360º), acertijo, ajedrez, continúa la canción, series de IMDb | Firestore (`countryPhotos`, `riddles`, `chessPuzzles`, `songLyrics`, `series`) |
-| Palabra del día de Wordle | `wordle.global/es` (campo `todays_word` de la página) |
-| Palabra del día de la RAE | Portada de `dle.rae.es` |
+| Palabra del día de Wordle | `wordle.global/es` o `wordle.global/en`, según el idioma (campo `todays_word` de la página) |
+| Palabra del día del diccionario | En español, la RAE (portada de `dle.rae.es`); en inglés, Merriam-Webster (su RSS `merriam-webster.com/wotd/feed/rss2`) |
 | Artista con más oyentes / canción más escuchada de Spotify | `kworb.net` (Spotify no tiene API pública sin clave) |
 | Duración del vídeo | Página del vídeo en YouTube (`lengthSeconds`) |
 | Fase de la luna, números romanos, tabla periódica, captcha, morse, letra griega... | Se calculan en el móvil (`ChallengeData.kt`) |
+
+**Idioma:** los retos se adaptan al idioma de la app al empezar la partida: la palabra del día, el Wordle, las palabras del morse (`MORSE_WORDS` / `MORSE_WORDS_EN`) y la canción (campo `language` de `songLyrics`; si no hay ninguna en ese idioma, sale una de cualquiera). El perro vale con "guau" o "woof", y en el resto de retos (países, acertijos, series, día de la semana, ajedrez) valen las respuestas en los dos idiomas.
 
 Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cambiado), ese reto se salta y la partida sigue. Los enlaces de YouTube no cuentan para los retos de dígitos y números romanos, pero sí para el de los elementos químicos.
 

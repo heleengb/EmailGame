@@ -16,7 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.model.emailgame.RuleExtra
@@ -24,12 +26,17 @@ import com.ulpgc.EmailGame.model.emailgame.RuleGreekLetter
 import com.ulpgc.EmailGame.model.emailgame.StringArg
 import com.ulpgc.EmailGame.view.components.PlaySoundWhenTrue
 import com.ulpgc.EmailGame.view.components.GradientButton
+import com.ulpgc.EmailGame.view.theme.ErrorRed
+import com.ulpgc.EmailGame.view.theme.Lavender
+import com.ulpgc.EmailGame.view.theme.SpaceGrotesk
+import com.ulpgc.EmailGame.view.theme.SuccessGreen
+import com.ulpgc.EmailGame.view.theme.TextSecondary
 import com.ulpgc.EmailGame.viewmodel.EmailGameViewModel
 import com.ulpgc.EmailGame.viewmodel.RuleItem
 
 /**
  * Pantalla del juego "crea tu email".
- * @param onFinish se llama al pulsar "Terminar", con la puntuación (nº de reglas superadas).
+ * @param onFinish se llama al pulsar "Terminar", con la puntuación (los segundos que sobraron en cada reto).
  */
 @Composable
 fun EmailGameScreen(
@@ -50,10 +57,20 @@ fun EmailGameScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            text = stringResource(R.string.email_game_title),
-            style = MaterialTheme.typography.headlineMedium
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.email_game_title),
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = stringResource(R.string.email_game_points, uiState.score),
+                fontFamily = SpaceGrotesk,
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                color = Lavender,
+            )
+        }
 
         // Varias líneas: al final el email es largo y hay que poder verlo entero
         OutlinedTextField(
@@ -73,7 +90,7 @@ fun EmailGameScreen(
             )
             GradientButton(
                 text = stringResource(R.string.email_game_finish),
-                onClick = { onFinish(uiState.activeRules.size) },
+                onClick = { onFinish(uiState.score) },
             )
         }
 
@@ -143,8 +160,10 @@ fun RuleCard(
                 Text(
                     text = stringResource(ruleItem.rule.descriptionRes, *args.toTypedArray()),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = contentColor
+                    color = contentColor,
+                    modifier = Modifier.weight(1f),
                 )
+                if (!ruleItem.isLoading) RuleClock(ruleItem)
             }
 
             if (ruleItem.isLoading) {
@@ -169,4 +188,21 @@ fun RuleCard(
             }
         }
     }
+}
+
+/**
+ * El reloj del reto (a la derecha del texto):
+ *  - sin conseguir: los segundos que quedan (en rojo los últimos 10; con 0 s ya no da puntos)
+ *  - conseguido: los puntos que dio ("+87").
+ */
+@Composable
+private fun RuleClock(ruleItem: RuleItem) {
+    val points = ruleItem.points
+    val (text, color) = when {
+        points != null -> stringResource(R.string.email_game_rule_points, points) to
+            if (points > 0) SuccessGreen else TextSecondary
+        else -> stringResource(R.string.trivia_seconds, ruleItem.secondsLeft) to
+            if (ruleItem.secondsLeft <= 10) ErrorRed else TextSecondary
+    }
+    Text(text, fontFamily = SpaceGrotesk, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = color)
 }

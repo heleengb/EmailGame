@@ -264,11 +264,18 @@ fun isLeapYear(year: Long): Boolean = year > 0 && (year % 4 == 0L && (year % 100
 
 // --- Código morse ---
 
-/** Palabras que pueden salir en el reto del morse. */
+/** Palabras que pueden salir en el reto del morse (app en español). */
 val MORSE_WORDS = listOf(
     "pelete", "magua", "fisco", "fleje", "guagua", "papas arrugadas",
     "baifo", "tolete", "enyescarse", "trancazo", "pan comido", "jilorio", "chacho",
     "naife", "pella de gofio", "que emboste", "estoy enralado", "cotufas", "chicharrero", "conejero"
+)
+
+/** Palabras que pueden salir en el reto del morse (app en inglés). */
+val MORSE_WORDS_EN = listOf(
+    "hello world", "pizza", "banana", "rubber duck", "sandwich", "pancake", "potato",
+    "jellyfish", "cheeseburger", "penguin", "spaghetti", "dinosaur", "marshmallow",
+    "couch potato", "piece of cake", "hot dog", "cool beans", "no way", "bubble tea", "flip flops",
 )
 
 private val MORSE_CODE: Map<Char, String> = mapOf(

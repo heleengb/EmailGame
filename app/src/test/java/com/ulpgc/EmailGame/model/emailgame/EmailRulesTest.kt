@@ -31,7 +31,7 @@ class EmailRulesTest {
         seriesRatings = Remote.Ready(mapOf("Breaking Bad" to 9.5, "Arcane" to 9.0, "Friends" to 8.9)),
         morseWord = "sigma",
         wordleWord = Remote.Ready("moral"),
-        raeWord = Remote.Ready("cúneo"),
+        wordOfTheDay = Remote.Ready("cúneo"),
         spotifyTopArtist = Remote.Ready("Bruno Mars"),
         spotifyTopSong = Remote.Ready("Blinding Lights"),
     )
@@ -98,7 +98,7 @@ class EmailRulesTest {
         assertTrue(containsMorse("- .-. .- / - .-. .-", "tra tra"))
         assertTrue(containsMorse("- .-. .- - .-. .-", "tra tra"))
         // todas las palabras de la lista se pueden escribir
-        MORSE_WORDS.forEach { assertTrue(it, containsMorse(toMorse(it), it)) }
+        (MORSE_WORDS + MORSE_WORDS_EN).forEach { assertTrue(it, containsMorse(toMorse(it), it)) }
     }
 
     @Test

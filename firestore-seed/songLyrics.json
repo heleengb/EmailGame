@@ -1,108 +1,31 @@
 [
-  {
-    "artist": "Enrique Iglesias",
-    "song": "Bailando",
-    "prompt": "Yo quiero estar contigo, vivir contigo, bailar contigo...",
-    "answer": "tener contigo una noche loca"
-  },
-  {
-    "artist": "La Oreja de Van Gogh",
-    "song": "Rosas",
-    "prompt": "Por eso esperaba con la carita empapada...",
-    "answer": "que llegaras con rosas con"
-  },
-  {
-    "artist": "Julieta Venegas",
-    "song": "Limón y sal",
-    "prompt": "Yo te quiero con limón y sal...",
-    "answer": "yo te quiero tal y"
-  },
-  {
-    "artist": "Nicky Jam y Enrique Iglesias",
-    "song": "El Perdón",
-    "prompt": "Dime si es verdad, me dijeron que te estás casando...",
-    "answer": "tú no sabes cómo estoy"
-  },
-  {
-    "artist": "Pulcino Pio",
-    "song": "El Pollito Pío",
-    "prompt": "En la radio hay un pollito, en la radio hay un pollito...",
-    "answer": "el pollito pío, el pollito"
-  },
-  {
-  "artist": "Don Omar ft. Lucenzo",
-  "song": "Danza Kuduro",
-  "prompt": "La mano arriba, cintura sola...",
-  "answer": "da media vuelta, danza kuduro"
-  },
-  {
-    "artist": "Juan Luis Guerra",
-    "song": "Burbujas de amor",
-    "prompt": "Quisiera ser un pez...",
-    "answer": "para tocar mi nariz en"
-  },
-  {
-    "artist": "Karol G y Nicki Minaj",
-    "song": "Tusa",
-    "prompt": "Pero si le ponen la canción...",
-    "answer": "le da una depresión tonta"},
-  {
-    "artist": "Jarabe de Palo",
-    "song": "La Flaca",
-    "prompt": "Por un beso de la flaca...",
-    "answer": "daría lo que fuera por"},
-  {
-    "artist": "Shakira",
-    "song": "Waka Waka",
-    "prompt": "Llegó el momento, caen las murallas...",
-    "answer": "va a comenzar la única"
-  },
-  {
-    "artist": "Melendi",
-    "song": "Caminando por la vida",
-    "prompt": "Voy, caminando por la vida...",
-    "answer": "sin pausa pero sin prisa"
-  },
-  {
-    "artist": "Fito & Fitipaldis",
-    "song": "Soldadito marinero",
-    "prompt": "Soldadito marinero conociste a una sirena...",
-    "answer": "de esas que dicen te"
-  },
-  {
-    "artist": "Romeo Santos",
-    "song": "Propuesta indecente",
-    "prompt": "Si te falto el respeto y luego culpo al alcohol...",
-    "answer": "si levanto tu falda me"
-  },
-  {
-    "artist": "Ontraxz3",
-    "song": "Nostálgico",
-    "prompt": "Ya no puedo ni pensar, me cuesta hasta respirar...",
-    "answer": "estoy nostálgico y nada apático"
-  },
-  {
-    "artist": "Manuel Negrín",
-    "song": "Vivo en un archipiélago",
-    "prompt": "Vivo en un archipielago, donde tocan el tambor...",
-    "answer": "y la gente se mueve"
-  },
-  {
-  "artist": "Pepe Benavente",
-  "song": "El Polvorete",
-  "prompt": "Quien pudiera tener la dicha que tiene el gallo...",
-  "answer": "el gallo sube echa su"
-  },
-  {
-    "artist": "Quevedo y  los gofiones",
-    "song": "Hijo de volcán",
-    "prompt": "Hasta que el Sol nos deje de alumbrar...",
-    "answer": "y el viento de rugir aquí"
-  },
-  {
-    "artist": "Pancho Guerra",
-    "song": "Somos costeros",
-    "prompt": "Somos costeros...",
-    "answer": "arriando velas largando al viento"
-  }
+  {"artist": "Enrique Iglesias", "song": "Bailando", "prompt": "Yo quiero estar contigo, vivir contigo, bailar contigo...", "answer": "tener contigo una noche loca", "language": "es"},
+  {"artist": "La Oreja de Van Gogh", "song": "Rosas", "prompt": "Por eso esperaba con la carita empapada...", "answer": "que llegaras con rosas con", "language": "es"},
+  {"artist": "Julieta Venegas", "song": "Limón y sal", "prompt": "Yo te quiero con limón y sal...", "answer": "yo te quiero tal y", "language": "es"},
+  {"artist": "Nicky Jam y Enrique Iglesias", "song": "El Perdón", "prompt": "Dime si es verdad, me dijeron que te estás casando...", "answer": "tú no sabes cómo estoy", "language": "es"},
+  {"artist": "Pulcino Pio", "song": "El Pollito Pío", "prompt": "En la radio hay un pollito, en la radio hay un pollito...", "answer": "el pollito pío, el pollito", "language": "es"},
+  {"artist": "Don Omar ft. Lucenzo", "song": "Danza Kuduro", "prompt": "La mano arriba, cintura sola...", "answer": "da media vuelta, danza kuduro", "language": "es"},
+  {"artist": "Juan Luis Guerra", "song": "Burbujas de amor", "prompt": "Quisiera ser un pez...", "answer": "para tocar mi nariz en", "language": "es"},
+  {"artist": "Karol G y Nicki Minaj", "song": "Tusa", "prompt": "Pero si le ponen la canción...", "answer": "le da una depresión tonta", "language": "es"},
+  {"artist": "Jarabe de Palo", "song": "La Flaca", "prompt": "Por un beso de la flaca...", "answer": "daría lo que fuera por", "language": "es"},
+  {"artist": "Shakira", "song": "Waka Waka", "prompt": "Llegó el momento, caen las murallas...", "answer": "va a comenzar la única", "language": "es"},
+  {"artist": "Melendi", "song": "Caminando por la vida", "prompt": "Voy, caminando por la vida...", "answer": "sin pausa pero sin prisa", "language": "es"},
+  {"artist": "Fito & Fitipaldis", "song": "Soldadito marinero", "prompt": "Soldadito marinero conociste a una sirena...", "answer": "de esas que dicen te", "language": "es"},
+  {"artist": "Romeo Santos", "song": "Propuesta indecente", "prompt": "Si te falto el respeto y luego culpo al alcohol...", "answer": "si levanto tu falda me", "language": "es"},
+  {"artist": "Ontraxz3", "song": "Nostálgico", "prompt": "Ya no puedo ni pensar, me cuesta hasta respirar...", "answer": "estoy nostálgico y nada apático", "language": "es"},
+  {"artist": "Manuel Negrín", "song": "Vivo en un archipiélago", "prompt": "Vivo en un archipielago, donde tocan el tambor...", "answer": "y la gente se mueve", "language": "es"},
+  {"artist": "Pepe Benavente", "song": "El Polvorete", "prompt": "Quien pudiera tener la dicha que tiene el gallo...", "answer": "el gallo sube echa su", "language": "es"},
+  {"artist": "Quevedo y  los gofiones", "song": "Hijo de volcán", "prompt": "Hasta que el Sol nos deje de alumbrar...", "answer": "y el viento de rugir aquí", "language": "es"},
+  {"artist": "Pancho Guerra", "song": "Somos costeros", "prompt": "Somos costeros...", "answer": "arriando velas largando al viento", "language": "es"},
+  {"artist": "Traditional", "song": "Twinkle, Twinkle, Little Star", "prompt": "Twinkle, twinkle, little star...", "answer": "how I wonder what you are", "language": "en"},
+  {"artist": "Traditional", "song": "Row, Row, Row Your Boat", "prompt": "Merrily, merrily, merrily, merrily...", "answer": "life is but a dream", "language": "en"},
+  {"artist": "James Lord Pierpont", "song": "Jingle Bells", "prompt": "Dashing through the snow...", "answer": "in a one horse open sleigh", "language": "en"},
+  {"artist": "Traditional", "song": "Mary Had a Little Lamb", "prompt": "Mary had a little lamb...", "answer": "its fleece was white as snow", "language": "en"},
+  {"artist": "Traditional", "song": "The Wheels on the Bus", "prompt": "The wheels on the bus go round and round...", "answer": "round and round round and round", "language": "en"},
+  {"artist": "Traditional", "song": "London Bridge Is Falling Down", "prompt": "London Bridge is falling down, falling down, falling down...", "answer": "london bridge is falling down", "language": "en"},
+  {"artist": "Traditional", "song": "Old MacDonald Had a Farm", "prompt": "Old MacDonald had a farm, E-I-E-I-O...", "answer": "and on that farm he had", "language": "en"},
+  {"artist": "Robert Burns", "song": "Auld Lang Syne", "prompt": "Should auld acquaintance be forgot...", "answer": "and never brought to mind", "language": "en"},
+  {"artist": "Traditional", "song": "Head, Shoulders, Knees and Toes", "prompt": "Head, shoulders, knees and toes, knees and toes...", "answer": "eyes and ears and mouth and nose", "language": "en"},
+  {"artist": "Jack Norworth", "song": "Take Me Out to the Ball Game", "prompt": "Take me out to the ball game...", "answer": "take me out with the crowd", "language": "en"},
+  {"artist": "Traditional", "song": "Yankee Doodle", "prompt": "Yankee Doodle went to town...", "answer": "a riding on a pony", "language": "en"}
 ]

@@ -38,10 +38,14 @@ object RuleHasAt : Rule {
     override fun isValid(text: String, ctx: RuleContext) = text.count { it == '@' } == 1
 }
 
+/** Ladridos que valen para el reto del perro. */
+val BARKS = listOf("guau", "woof")
+
 object RuleBark : Rule {
     override val id = 6
     override val descriptionRes = R.string.rule_bark
-    override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(listOf("guau"))
+    // En español se pide "guau" y en inglés "woof"; valen los dos
+    override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(BARKS)
 }
 
 /** Dominio de Tuvalu. */
@@ -135,12 +139,13 @@ object RuleRiddle : Rule {
         ctx.riddle.valueOrNull()?.let { text.containsAnyNormalized(it.answers) } ?: false
 }
 
-object RuleRaeWord : Rule {
+/** Palabra del día del diccionario: de la RAE en español y de Merriam-Webster en inglés. */
+object RuleWordOfTheDay : Rule {
     override val id = 15
-    override val descriptionRes = R.string.rule_rae_word
-    override fun availability(ctx: RuleContext) = ctx.raeWord.availability
+    override val descriptionRes = R.string.rule_word_of_the_day
+    override fun availability(ctx: RuleContext) = ctx.wordOfTheDay.availability
     override fun isValid(text: String, ctx: RuleContext) =
-        ctx.raeWord.valueOrNull()?.let { text.containsAnyNormalized(listOf(it)) } ?: false
+        ctx.wordOfTheDay.valueOrNull()?.let { text.containsAnyNormalized(listOf(it)) } ?: false
 }
 
 object RuleSpotifyArtist : Rule {
@@ -289,7 +294,7 @@ val ALL_RULES: List<Rule> = listOf(
     RuleGreekLetter,
     // Nivel 3
     RuleRiddle,
-    RuleRaeWord,
+    RuleWordOfTheDay,
     RuleSpotifyArtist,
     RuleCountryPhoto,
     RuleRomanDivisible,

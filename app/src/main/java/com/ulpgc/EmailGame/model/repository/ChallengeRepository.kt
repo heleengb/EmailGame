@@ -2,6 +2,7 @@ package com.ulpgc.EmailGame.model.repository
 
 import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
+import com.ulpgc.EmailGame.model.AppLanguage
 import com.ulpgc.EmailGame.model.emailgame.ChessPuzzle
 import com.ulpgc.EmailGame.model.emailgame.CountryPhoto
 import com.ulpgc.EmailGame.model.emailgame.MIN_SONG_WORDS
@@ -82,25 +83,28 @@ class ChallengeRepository(
     }.orNullLogging("la posición de ajedrez")
 
     /**
-     * Un trozo de canción al azar.
-     * Documento: { artist: "Bryant Myers", song: "...", prompt: "lo que se enseña", answer: "cómo sigue" }
+     * Un trozo de canción al azar, en el idioma de la app.
+     * Documento: { artist: "Bryant Myers", song: "...", prompt: "lo que se enseña", answer: "cómo sigue",
+     *              language: "es" | "en" (opcional; si no está, es "es") }
      * Se ignoran las que tengan menos de MIN_SONG_WORDS palabras en "answer".
+     * Si no hay ninguna en ese idioma, sale una de cualquier idioma.
      */
-    suspend fun randomSongLyric(): SongLyric? = runCatching {
-        db.collection(SONG_LYRICS).get().await().documents
+    suspend fun randomSongLyric(language: AppLanguage): SongLyric? = runCatching {
+        val all = db.collection(SONG_LYRICS).get().await().documents
             .mapNotNull { doc ->
+                val songLanguage = doc.getString("language")?.lowercase() ?: AppLanguage.SPANISH.tag
                 val prompt = doc.getString("prompt").orEmpty().trim()
                 val answer = doc.getString("answer").orEmpty().trim()
                 val words = answer.split(Regex("\\s+")).count { it.isNotBlank() }
                 if (prompt.isBlank() || words < MIN_SONG_WORDS) null
-                else SongLyric(
+                else songLanguage to SongLyric(
                     artist = doc.getString("artist").orEmpty().ifBlank { "Bryant Myers" },
                     song = doc.getString("song").orEmpty(),
                     prompt = prompt,
                     answer = answer,
                 )
             }
-            .randomOrNull()
+        (all.filter { it.first == language.tag }.ifEmpty { all }).randomOrNull()?.second
     }.orNullLogging("la canción")
 
     /**
@@ -125,12 +129,12 @@ class ChallengeRepository(
     // ---------- Páginas web ----------
 
     /**
-     * Palabra del día del Wordle en español de wordle.global.
+     * Palabra del día del Wordle de wordle.global, en el idioma de la app (wordle.global/es o /en).
      * La página trae sus datos en un JSON (<script id="__NUXT_DATA__">) en el que cada
      * valor es un índice a otra posición de la lista; buscamos "todays_word".
      */
-    suspend fun wordleWordOfTheDay(): String? = runCatching {
-        val html = getText("https://wordle.global/es")
+    suspend fun wordleWordOfTheDay(language: AppLanguage): String? = runCatching {
+        val html = getText("https://wordle.global/${language.tag}")
         val json = Regex("""<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>""", RegexOption.DOT_MATCHES_ALL)
             .find(html)?.groupValues?.get(1) ?: return@runCatching null
         val data = JSONArray(json)
@@ -143,11 +147,27 @@ class ChallengeRepository(
         null
     }.orNullLogging("la palabra del Wordle")
 
+    /** Palabra del día del diccionario: la de la RAE en español y la de Merriam-Webster en inglés. */
+    suspend fun wordOfTheDay(language: AppLanguage): String? = when (language) {
+        AppLanguage.SPANISH -> raeWordOfTheDay()
+        AppLanguage.ENGLISH -> merriamWebsterWordOfTheDay()
+    }
+
+    /**
+     * Palabra del día de Merriam-Webster. La sacamos de su RSS (merriam-webster.com/wotd/feed/rss2):
+     * el título del primer <item> es la palabra de hoy.
+     */
+    private suspend fun merriamWebsterWordOfTheDay(): String? = runCatching {
+        val xml = getText("https://www.merriam-webster.com/wotd/feed/rss2")
+        Regex("""<item>.*?<title>(?:<!\[CDATA\[)?(.*?)(?:]]>)?</title>""", RegexOption.DOT_MATCHES_ALL)
+            .find(xml)?.groupValues?.get(1)?.let(::decodeHtml)?.trim()?.takeIf { it.isNotBlank() }
+    }.orNullLogging("la palabra de Merriam-Webster")
+
     /**
      * Palabra del día de la RAE. Primero la buscamos en la portada de dle.rae.es; si la RAE
      * rechaza la conexión (a veces bloquea a las apps), usamos rae-api.com, que publica la misma.
      */
-    suspend fun raeWordOfTheDay(): String? =
+    private suspend fun raeWordOfTheDay(): String? =
         runCatching {
             val html = getText("https://dle.rae.es/")
             Regex("""class="c-word-day__word">([^<]+)<""").find(html)?.groupValues?.get(1)?.let(::decodeHtml)

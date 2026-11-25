@@ -66,12 +66,14 @@ data class RuleContext(
     val songLyric: Remote<SongLyric> = Remote.Loading,
     /** Nombre de cada serie → su nota en IMDb (colección "series" de Firestore). */
     val seriesRatings: Remote<Map<String, Double>> = Remote.Loading,
-    /** Palabra que hay que escribir en morse (sale al azar de [MORSE_WORDS]). */
+    /** Palabra que hay que escribir en morse (sale al azar de [MORSE_WORDS] o [MORSE_WORDS_EN]). */
     val morseWord: String = "",
     /** Tipos que tiene que tener el Pokémon (salen al azar de [POKEMON_TYPE_PAIRS]). */
     val pokemonTypes: PokemonTypePair = POKEMON_TYPE_PAIRS.first(),
+    /** Palabra de hoy del Wordle (en el idioma de la app). */
     val wordleWord: Remote<String> = Remote.Loading,
-    val raeWord: Remote<String> = Remote.Loading,
+    /** Palabra del día del diccionario: RAE (español) o Merriam-Webster (inglés). */
+    val wordOfTheDay: Remote<String> = Remote.Loading,
     val spotifyTopArtist: Remote<String> = Remote.Loading,
     val spotifyTopSong: Remote<String> = Remote.Loading,
 )

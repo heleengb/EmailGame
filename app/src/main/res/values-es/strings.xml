@@ -183,6 +183,8 @@
     <string name="email_game_completed">¡Lo has conseguido! Has superado todos los desafíos.</string>
     <string name="email_game_finish">Terminar</string>
     <string name="email_game_active_rules">Desafíos activos (%1$d/%2$d):</string>
+    <string name="email_game_points">%1$d pts</string>
+    <string name="email_game_rule_points">+%1$d</string>
     <string name="rule_min_length">Tu correo debe tener al menos 8 caracteres.</string>
     <string name="rule_number">Debe incluir al menos un número.</string>
     <string name="rule_uppercase">Debe incluir al menos una letra mayúscula.</string>
@@ -214,7 +216,7 @@
     <string name="rule_leap_year">Debe incluir un año bisiesto.</string>
     <string name="rule_captcha">Debe incluir este captcha:</string>
     <string name="rule_riddle">Debe incluir la respuesta a este acertijo:</string>
-    <string name="rule_rae_word">Debe incluir la palabra del día de la RAE (dle.rae.es).</string>
+    <string name="rule_word_of_the_day">Debe incluir la palabra del día de la RAE (dle.rae.es).</string>
     <string name="rule_spotify_artist">Debe incluir el artista con más oyentes mensuales en Spotify ahora mismo.</string>
     <string name="rule_country_photo">Debe incluir el país donde se hizo esta foto (tócala para ampliarla):</string>
     <string name="rule_roman_divisible">Debe incluir un número romano divisible entre %1$d.</string>

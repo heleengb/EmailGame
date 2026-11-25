@@ -61,6 +61,7 @@ object RuleDomain : Rule {
 object RuleDomainName : Rule {
     override val id = 25
     override val descriptionRes = R.string.rule_domain_name
+    override val requires get() = listOf(RuleHasAt, RuleDomain)
     override fun isValid(text: String, ctx: RuleContext): Boolean {
         if ('@' !in text || !text.endsWith(TUVALU_DOMAIN, ignoreCase = true)) return false
         val between = text.substringAfterLast('@').dropLast(TUVALU_DOMAIN.length)

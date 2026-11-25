@@ -15,7 +15,7 @@ El usuario juega a distintos minijuegos y obtiene una puntuación en cada partid
 
 ### Minijuegos
 
-- **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…). Cada reto tiene 100 s desde que aparece y, al conseguirlo, da 1 punto por cada segundo que sobraba. Si se acaba el tiempo hay que cumplirlo igual, pero ese reto da 0 puntos (`model/emailgame/Scoring.kt`).
+- **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…). Cada día salen 10 retos al azar, distintos para cada jugador (para que no se copien), repartidos como una baraja para que se repitan lo menos posible (`model/emailgame/DailyChallenges.kt`). Cada reto tiene 100 s desde que aparece y, al conseguirlo, da 1 punto por cada segundo que sobraba. Si se acaba el tiempo hay que cumplirlo igual, pero ese reto da 0 puntos (`model/emailgame/Scoring.kt`).
 - **Trivial**: preguntas sobre el correo electrónico.
 - **Buscaminas**: tablero de 8×10 con 12 minas. El primer toque nunca es mina. Mantener pulsado (o el modo Bandera) marca una mina. Puntos: 5 por casilla descubierta y, si ganas, 500 más 2 por cada segundo por debajo de 300.
 - **Snake**: se controla deslizando el dedo por el tablero o con las flechas. Cada comida da 10 puntos y la serpiente va cada vez más rápido.

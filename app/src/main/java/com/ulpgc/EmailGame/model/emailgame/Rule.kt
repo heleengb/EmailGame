@@ -36,6 +36,12 @@ interface Rule {
      */
     fun availability(ctx: RuleContext): Availability = Availability.READY
 
+    /**
+     * Reglas sin las que esta no tiene sentido (p. ej. "letra entre la @ y el dominio" necesita
+     * la @ y el dominio). Si sale en los retos del día, salen también estas.
+     */
+    val requires: List<Rule> get() = emptyList()
+
     /** Algo extra que pintar en la tarjeta: una foto, un captcha, un acertijo... */
     fun extra(ctx: RuleContext): RuleExtra? = null
 }

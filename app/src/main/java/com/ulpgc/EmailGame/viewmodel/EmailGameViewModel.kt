@@ -2,7 +2,7 @@ package com.ulpgc.EmailGame.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ulpgc.EmailGame.model.emailgame.ALL_RULES
+import com.ulpgc.EmailGame.model.emailgame.DailyChallenges
 import com.ulpgc.EmailGame.model.emailgame.DEFAULT_SERIES_IMDB_RATINGS
 import com.ulpgc.EmailGame.model.AppLanguage
 import com.ulpgc.EmailGame.model.emailgame.EmailGameScoring
@@ -18,6 +18,7 @@ import com.ulpgc.EmailGame.model.emailgame.RuleExtra
 import com.ulpgc.EmailGame.model.emailgame.newCaptcha
 import com.ulpgc.EmailGame.model.emailgame.randomVideoSeconds
 import com.ulpgc.EmailGame.model.emailgame.youtubeIds
+import com.ulpgc.EmailGame.model.repository.AuthRepository
 import com.ulpgc.EmailGame.model.repository.ChallengeRepository
 import com.ulpgc.EmailGame.model.repository.LanguageRepository
 import kotlinx.coroutines.delay
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 // Modelo de datos para representar cada regla en la UI
 data class RuleItem(
@@ -55,7 +57,14 @@ class EmailGameViewModel(
     private val repository: ChallengeRepository = ChallengeRepository(),
     /** Idioma de la app al empezar la partida: decide la palabra del día, el Wordle, el morse y la canción. */
     private val language: AppLanguage = LanguageRepository().current(),
+    /** Día de la partida: decide qué retos salen (los mismos para todos ese día). */
+    today: LocalDate = LocalDate.now(),
+    /** Quién juega: cada jugador tiene sus propios retos del día (así no se copian). */
+    player: String = AuthRepository().currentUserId.orEmpty(),
 ) : ViewModel() {
+
+    /** Los retos de hoy de este jugador (de fácil a difícil) y, detrás, los de reserva. */
+    private val dailyRules = DailyChallenges.forDay(today, player)
 
     private val _uiState = MutableStateFlow(EmailGameUiState())
     val uiState: StateFlow<EmailGameUiState> = _uiState.asStateFlow()
@@ -63,6 +72,7 @@ class EmailGameViewModel(
     /** Datos que usan las reglas. Se va rellenando según llegan de Internet / Firestore. */
     private var context = RuleContext(
         captcha = newCaptcha(),
+        today = today,
         videoTargetSeconds = randomVideoSeconds(),
         morseWord = (if (language == AppLanguage.ENGLISH) MORSE_WORDS_EN else MORSE_WORDS).random(),
         pokemonTypes = POKEMON_TYPE_PAIRS.random(),
@@ -146,8 +156,10 @@ class EmailGameViewModel(
     }
 
     private fun validateText(text: String) {
-        // Las reglas cuyos datos no se han podido conseguir se saltan
-        val rules = ALL_RULES.filter { it.availability(context) != Availability.UNAVAILABLE }
+        // Los retos del día. Si alguno no se puede cargar se salta y entra uno de reserva al final
+        val rules = dailyRules
+            .filter { it.availability(context) != Availability.UNAVAILABLE }
+            .take(DailyChallenges.PER_DAY)
 
         // Desbloqueamos reglas mientras se cumplan todas las que ya están activas
         unlockedRulesCount = unlockedRulesCount.coerceIn(1, rules.size)

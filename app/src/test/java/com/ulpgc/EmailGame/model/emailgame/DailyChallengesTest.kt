@@ -16,7 +16,7 @@ class DailyChallengesTest {
     private val year = (0L until 365L).map { start.plusDays(it) }
 
     @Test
-    fun cadaDiaSalen10RetosDistintos() {
+    fun cadaDiaSalen15RetosDistintos() {
         for (day in year) {
             val daily = DailyChallenges.forDay(day, ANA)
             assertEquals(DailyChallenges.PER_DAY, daily.take(DailyChallenges.PER_DAY).toSet().size)
@@ -38,15 +38,23 @@ class DailyChallengesTest {
     }
 
     @Test
-    fun vanDeFacilADificil() {
-        val picks = DailyChallenges.forDay(start, ANA).take(DailyChallenges.PER_DAY)
+    fun losFijosSalenSiempreLosPrimeros() {
+        for (day in year) {
+            val daily = DailyChallenges.forDay(day, ANA)
+            assertEquals(DailyChallenges.FIXED, daily.take(DailyChallenges.FIXED.size))
+        }
+    }
+
+    @Test
+    fun losDelAzarVanDeFacilADificil() {
+        val picks = DailyChallenges.forDay(start, ANA).take(DailyChallenges.PER_DAY).drop(DailyChallenges.FIXED.size)
         assertEquals(picks.sortedBy { ALL_RULES.indexOf(it) }, picks)
     }
 
     @Test
     fun noSeRepitenDosDiasSeguidos() {
-        // Solo pueden repetirse la @ y el dominio cuando los arrastra la regla que los necesita
-        val allowed = setOf<Rule>(RuleHasAt, RuleDomain)
+        // Solo se repiten los fijos, que salen todos los días
+        val allowed = DailyChallenges.FIXED.toSet()
         year.zipWithNext().forEach { (a, b) ->
             val repeated = DailyChallenges.picksForDay(a, ANA) intersect DailyChallenges.picksForDay(b, ANA)
             assertTrue("$a → $b: $repeated", (repeated - allowed).isEmpty())

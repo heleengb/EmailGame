@@ -24,7 +24,7 @@ class TriviaRulesTest {
 
     @Test
     fun pickQuestions_eligeComoMucho10SinRepetir() {
-        val bank = (1..25).map { Question(text = it, options = listOf(1, 2), correctIndex = 0) }
+        val bank = (1..25).map { Question(text = LocalizedText("$it", "$it"), options = emptyList(), correctIndex = 0) }
         val picked = TriviaRules.pickQuestions(bank)
         assertEquals(10, picked.size)
         assertEquals(10, picked.toSet().size)
@@ -32,7 +32,7 @@ class TriviaRulesTest {
 
     @Test
     fun pickQuestions_conMenosDe10_lasUsaTodas() {
-        val bank = (1..3).map { Question(text = it, options = listOf(1, 2), correctIndex = 0) }
+        val bank = (1..3).map { Question(text = LocalizedText("$it", "$it"), options = emptyList(), correctIndex = 0) }
         assertEquals(3, TriviaRules.pickQuestions(bank).size)
     }
 }

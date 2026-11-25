@@ -185,9 +185,9 @@
     <string name="game_email_title" translatable="false">EmailG@me</string>
     <string name="game_email_description">Come up with an email that follows every rule.</string>
     <string name="game_trivia_title" translatable="false">Trivial</string>
+    <string name="game_trivia_description">General knowledge questions… and the odd in-joke.</string>
     <string name="game_minesweeper_title">Minesweeper</string>
     <string name="game_snake_title" translatable="false">Snake</string>
-    <string name="game_trivia_description">How much do you know about email?</string>
     <string name="game_minesweeper_description">Clear the board without stepping on a mine.</string>
     <string name="game_snake_description">Eat, grow and avoid crashing into yourself.</string>
 
@@ -279,17 +279,6 @@
     <string name="snake_down">Down</string>
     <string name="snake_left">Left</string>
     <string name="snake_right">Right</string>
-    <string name="trivia_q1">Which symbol separates the username from the domain in an email address?</string>
-    <string name="trivia_q1_a" translatable="false">#</string>
-    <string name="trivia_q1_b" translatable="false">\@</string>
-    <string name="trivia_q1_c" translatable="false">&amp;</string>
-    <string name="trivia_q2">Which of these is a valid domain?</string>
-    <string name="trivia_q2_a" translatable="false">gmail..com</string>
-    <string name="trivia_q2_b">my mail.com</string>
-    <string name="trivia_q2_c">example.com</string>
-    <string name="trivia_q3">Can an email address contain numbers?</string>
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
 
     <!-- Textos que cambian según la cantidad (1 day / 2 days) -->
     <plurals name="streak_days">

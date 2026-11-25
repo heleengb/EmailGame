@@ -172,7 +172,7 @@
 
     <!-- Minijuegos -->
     <string name="game_email_description">Inventa un correo que cumpla todas las reglas.</string>
-    <string name="game_trivia_description">¿Cuánto sabes sobre el correo electrónico?</string>
+    <string name="game_trivia_description">Preguntas de cultura general… y alguna que otra broma.</string>
     <string name="game_minesweeper_title">Buscaminas</string>
     <string name="game_minesweeper_description">Despeja el tablero sin pisar ninguna mina.</string>
     <string name="game_snake_description">Come, crece y no te choques contigo mismo.</string>
@@ -264,13 +264,6 @@
     <string name="snake_down">Abajo</string>
     <string name="snake_left">Izquierda</string>
     <string name="snake_right">Derecha</string>
-    <string name="trivia_q1">¿Qué símbolo separa el usuario del dominio en un email?</string>
-    <string name="trivia_q2">¿Cuál de estos es un dominio válido?</string>
-    <string name="trivia_q2_b">mi correo.com</string>
-    <string name="trivia_q2_c">ejemplo.com</string>
-    <string name="trivia_q3">¿Puede un email contener números?</string>
-    <string name="yes">Sí</string>
-    <string name="no">No</string>
 
     <!-- Textos que cambian según la cantidad (1 día / 2 días) -->
     <plurals name="streak_days">

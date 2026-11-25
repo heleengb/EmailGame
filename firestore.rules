@@ -1,6 +1,5 @@
 // Reglas de seguridad de Cloud Firestore de EmailG@me.
-// Este archivo es la copia oficial: si las cambiáis, cambiadlas aquí Y en
-// Firebase Console > Firestore Database > Reglas (copiar, pegar y "Publicar").
+// Modificar en Firebase Console > Firestore Database > Reglas (copiar, pegar y "Publicar").
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {

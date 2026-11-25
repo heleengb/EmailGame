@@ -161,10 +161,14 @@ fun AppNavHost(
                     // Id desconocido: volvemos atrás
                     LaunchedEffect(Unit) { navController.popBackStack() }
                 } else {
-                    game.Content(onFinish = { score ->
-                        gameResultViewModel.onGameFinished(game.id, score)
-                        navController.popBackStack()
-                    })
+                    game.Content(
+                        onFinish = { score ->
+                            gameResultViewModel.onGameFinished(game.id, score)
+                            navController.popBackStack()
+                        },
+                        // "Jugar otra vez": se guarda la partida, pero nos quedamos en el juego
+                        onPlayAgain = { score -> gameResultViewModel.onGameFinished(game.id, score) },
+                    )
                 }
             }
         }

@@ -173,6 +173,9 @@
     <!-- Minijuegos -->
     <string name="game_email_description">Inventa un correo que cumpla todas las reglas.</string>
     <string name="game_trivia_description">Preguntas de cultura general… y alguna que otra broma.</string>
+    <string name="game_minesweeper_title">Buscaminas</string>
+    <string name="game_minesweeper_description">Despeja el tablero sin pisar ninguna mina.</string>
+    <string name="game_snake_description">Come, crece y no te choques contigo mismo.</string>
 
     <!-- Juego: crea tu email -->
     <string name="email_game_title">Configura tu correo</string>
@@ -241,6 +244,7 @@
     <string name="trivia_finished">¡Terminado!</string>
     <string name="trivia_result">Has acertado %1$d de %2$d</string>
     <string name="trivia_back_to_menu">Volver al menú</string>
+    <string name="game_play_again">Jugar otra vez</string>
     <string name="trivia_seconds">%1$d s</string>
     <string name="trivia_next">Siguiente</string>
     <string name="trivia_see_results">Ver resultados</string>
@@ -248,6 +252,16 @@
     <string name="trivia_correct">¡Correcto! +%1$d puntos</string>
     <string name="trivia_wrong">Respuesta incorrecta</string>
     <string name="trivia_points_label">puntos</string>
+    <string name="minesweeper_flag_mode">Bandera</string>
+    <string name="minesweeper_hint">Toca para descubrir una casilla. Mantén pulsado (o usa el modo Bandera) para marcar una mina.</string>
+    <string name="minesweeper_won">¡Has despejado el campo!</string>
+    <string name="minesweeper_lost">¡Boom! Has pisado una mina</string>
+    <string name="snake_hint">Desliza el dedo por el tablero o usa las flechas para empezar.</string>
+    <string name="snake_game_over">¡Te has chocado!</string>
+    <string name="snake_up">Arriba</string>
+    <string name="snake_down">Abajo</string>
+    <string name="snake_left">Izquierda</string>
+    <string name="snake_right">Derecha</string>
 
     <!-- Textos que cambian según la cantidad (1 día / 2 días) -->
     <plurals name="streak_days">

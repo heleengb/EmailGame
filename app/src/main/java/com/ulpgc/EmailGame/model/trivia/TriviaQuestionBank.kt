@@ -19,6 +19,9 @@ package com.ulpgc.EmailGame.model.trivia
  *
  * Si una pregunta no tiene exactamente una respuesta correcta, los tests (TriviaQuestionBankTest) fallan.
  */
+private const val ALL_CORRECT_ES = "Todas las anteriores son correctas"
+private const val ALL_CORRECT_EN = "All of the above are correct"
+
 val TRIVIA_QUESTIONS: List<Question> = listOf(
     question(
         es = "¿Cuál es la mejor asignatura de GII en la ULPGC?",
@@ -178,7 +181,7 @@ val TRIVIA_QUESTIONS: List<Question> = listOf(
         option(es = "Es el saludo tradicional en Gambia", en = "It's the traditional greeting in Gambia"),
         correct("Alberto Núñez Feijóo"),
         option(es = "León XIV (Robert Francis Prevost)", en = "Leo XIV (Robert Francis Prevost)"),
-        option(es = "Todas las anteriores son correctas", en = "All of the above are correct"),
+        option(es = ALL_CORRECT_ES, en = ALL_CORRECT_EN),
     ),
     question(
         es = "¿Qué célebre personaje político dijo \"Yo no conozco de casi nada a Koldo García\", pero tenía más de 10 tuits felicitándolo?",
@@ -194,7 +197,7 @@ val TRIVIA_QUESTIONS: List<Question> = listOf(
         option("\"Vamos a repartir gratuitamente 35 millones de libros y libras para los escolares\""),
         option("\"Sería un autosuicidio colectivo de la economía del país\""),
         option("\"Meternos allí, multiplicarnos, así como Cristo multiplicó los penes…\""),
-        correct(es = "Todas las anteriores son correctas", en = "All of the above are correct"),
+        correct(es = ALL_CORRECT_ES, en = ALL_CORRECT_EN),
     ),
     question(
         es = "¿Qué personaje político sugirió \"una inyección de desinfectante\" para tratar la covid?",
@@ -202,7 +205,7 @@ val TRIVIA_QUESTIONS: List<Question> = listOf(
         correct("Donald John Trump"),
         option("Alexander Fleming"),
         option("Louis Pasteur"),
-        option(es = "Todas las anteriores son correctas", en = "All of the above are correct"),
+        option(es = ALL_CORRECT_ES, en = ALL_CORRECT_EN),
     ),
     question(
         es = "¿Cuál es tu videojuego favorito?",
@@ -226,7 +229,7 @@ val TRIVIA_QUESTIONS: List<Question> = listOf(
         option(es = "El ano de un castor", en = "A beaver's anus"),
         option(es = "Un brownie con mucha vainilla", en = "A brownie with lots of vanilla"),
         option(es = "Las semillas de la vainilla", en = "Vanilla seeds"),
-        correct(es = "Todas las anteriores son correctas", en = "All of the above are correct"),
+        correct(es = ALL_CORRECT_ES, en = ALL_CORRECT_EN),
     ),
     question(
         es = "¿Cómo se le llama al olor de la tierra mojada en la mañana?",
@@ -234,7 +237,7 @@ val TRIVIA_QUESTIONS: List<Question> = listOf(
         option(es = "Barro", en = "Mud"),
         correct(es = "Petricor", en = "Petrichor"),
         option(es = "Rocío", en = "Dew"),
-        option(es = "Todas las anteriores son correctas", en = "All of the above are correct"),
+        option(es = ALL_CORRECT_ES, en = ALL_CORRECT_EN),
     ),
     question(
         es = "¿Cuál de las siguientes acciones ha realizado el presidente Pedro Sánchez en España?",

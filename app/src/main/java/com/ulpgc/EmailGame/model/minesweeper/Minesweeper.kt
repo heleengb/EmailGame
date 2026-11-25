@@ -43,7 +43,14 @@ data class MinesweeperBoard(
             return board.copy(cells = shown, status = MinesweeperStatus.LOST)
         }
 
-        val cells = board.cells.toMutableList()
+        val cells = board.floodReveal(row, col)
+        val won = cells.none { !it.isMine && !it.isRevealed }
+        return board.copy(cells = cells, status = if (won) MinesweeperStatus.WON else MinesweeperStatus.PLAYING)
+    }
+
+    /** Descubre la casilla y, si es un 0, sigue en cadena por las de alrededor. */
+    private fun floodReveal(row: Int, col: Int): List<Cell> {
+        val cells = cells.toMutableList()
         val pending = ArrayDeque(listOf(row to col))
         while (pending.isNotEmpty()) {
             val (r, c) = pending.removeFirst()
@@ -53,8 +60,7 @@ data class MinesweeperBoard(
             cells[index] = current.copy(isRevealed = true)
             if (current.adjacentMines == 0) pending.addAll(neighbours(r, c))
         }
-        val won = cells.none { !it.isMine && !it.isRevealed }
-        return board.copy(cells = cells, status = if (won) MinesweeperStatus.WON else MinesweeperStatus.PLAYING)
+        return cells
     }
 
     /** Pone o quita una bandera en una casilla tapada. */

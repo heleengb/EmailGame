@@ -41,6 +41,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.model.trivia.TriviaRules
 import com.ulpgc.EmailGame.view.components.GradientButton
+import com.ulpgc.EmailGame.view.components.localized
 import com.ulpgc.EmailGame.view.theme.ErrorRed
 import com.ulpgc.EmailGame.view.theme.Lavender
 import com.ulpgc.EmailGame.view.theme.NightBorder
@@ -112,7 +113,7 @@ private fun QuestionView(state: TriviaUiState, onAnswer: (Int) -> Unit, onNext: 
 
     // --- La pregunta ---
     Spacer(Modifier.height(28.dp))
-    Text(stringResource(question.text), style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
+    Text(question.text.localized(), style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
     Spacer(Modifier.height(24.dp))
 
     // --- Las opciones ---
@@ -125,7 +126,7 @@ private fun QuestionView(state: TriviaUiState, onAnswer: (Int) -> Unit, onNext: 
                 else -> OptionResult.OTHER
             }
             OptionButton(
-                text = stringResource(option),
+                text = option.localized(),
                 result = result,
                 onClick = { onAnswer(index) },
             )

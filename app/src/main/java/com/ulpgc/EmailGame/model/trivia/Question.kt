@@ -1,33 +1,36 @@
 package com.ulpgc.EmailGame.model.trivia
 
-import androidx.annotation.StringRes
-import com.ulpgc.EmailGame.R
+/** Un texto en los dos idiomas de la app. */
+data class LocalizedText(val es: String, val en: String) {
+    /** El texto en [languageCode] ("es" o "en"). Cualquier otro idioma usa el inglés (el de por defecto). */
+    fun inLanguage(languageCode: String): String = if (languageCode == "es") es else en
+}
 
-/**
- * Una pregunta de la trivia. [correctIndex] es la posición de la respuesta buena en [options].
- * Los textos son claves de strings.xml, para que se traduzcan.
- */
+/** Una pregunta del Trivial. [correctIndex] es la posición de la respuesta buena en [options]. */
 data class Question(
-    @StringRes val text: Int,
-    val options: List<Int>,
+    val text: LocalizedText,
+    val options: List<LocalizedText>,
     val correctIndex: Int,
 )
 
-/** Banco de preguntas del minijuego de trivia. */
-val TRIVIA_QUESTIONS = listOf(
-    Question(
-        text = R.string.trivia_q1,
-        options = listOf(R.string.trivia_q1_a, R.string.trivia_q1_b, R.string.trivia_q1_c),
-        correctIndex = 1,
-    ),
-    Question(
-        text = R.string.trivia_q2,
-        options = listOf(R.string.trivia_q2_a, R.string.trivia_q2_b, R.string.trivia_q2_c),
-        correctIndex = 2,
-    ),
-    Question(
-        text = R.string.trivia_q3,
-        options = listOf(R.string.yes, R.string.no),
-        correctIndex = 0,
-    ),
-)
+// --- Funciones para escribir el banco de preguntas (TriviaQuestionBank.kt) de forma cómoda ---
+
+/** Una respuesta posible. Si en inglés es igual (un nombre, un número...), basta con [es]. */
+class Option internal constructor(val text: LocalizedText, val isCorrect: Boolean)
+
+/** Una respuesta incorrecta. */
+fun option(es: String, en: String = es) = Option(LocalizedText(es, en), isCorrect = false)
+
+/** LA respuesta correcta (como el * del .txt). Cada pregunta debe tener exactamente una. */
+fun correct(es: String, en: String = es) = Option(LocalizedText(es, en), isCorrect = true)
+
+/** Una pregunta con su texto en los dos idiomas y sus respuestas, en el orden en que se muestran. */
+fun question(es: String, en: String, vararg options: Option): Question {
+    val correctCount = options.count { it.isCorrect }
+    require(correctCount == 1) { "La pregunta \"$es\" tiene $correctCount respuestas correctas (debe tener 1)" }
+    return Question(
+        text = LocalizedText(es, en),
+        options = options.map { it.text },
+        correctIndex = options.indexOfFirst { it.isCorrect },
+    )
+}

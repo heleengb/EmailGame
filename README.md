@@ -17,6 +17,8 @@ El usuario juega a distintos minijuegos y obtiene una puntuación en cada partid
 
 - **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…).
 - **Trivial**: preguntas sobre el correo electrónico.
+- **Buscaminas**: tablero de 8×10 con 12 minas. El primer toque nunca es mina. Mantener pulsado (o el modo Bandera) marca una mina. Puntos: 5 por casilla descubierta y, si ganas, 500 más 2 por cada segundo por debajo de 300.
+- **Snake**: se controla deslizando el dedo por el tablero o con las flechas. Cada comida da 10 puntos y la serpiente va cada vez más rápido.
 
 ### Pantallas
 
@@ -99,6 +101,8 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   │                              preferencias del móvil (DataStore) e idioma
 │   ├── audio/                   → Reproductor de la música de fondo
 │   ├── emailgame/               → Reglas de EmailG@me
+│   ├── minesweeper/             → Tablero y puntos del Buscaminas
+│   ├── snake/                   → Serpiente y puntos del Snake
 │   └── trivia/                  → Preguntas de la trivia
 │
 ├── viewmodel/                 → VM: estado de cada pantalla y reacción a eventos
@@ -111,7 +115,9 @@ app/src/main/java/com/ulpgc/EmailGame/
 │   ├── EmailGameViewModel.kt
 │   ├── AudioViewModel.kt         (música de fondo y volumen de efectos)
 │   ├── GameResultViewModel.kt    (al terminar una partida: ranking del juego y racha)
-│   └── TriviaViewModel.kt
+│   ├── TriviaViewModel.kt
+│   ├── MinesweeperViewModel.kt  (tablero y reloj del Buscaminas)
+│   └── SnakeViewModel.kt        (mueve la serpiente cada vez más rápido)
 │
 └── view/                      → V: pantallas (Composables). Solo pintan
     ├── navigation/              → Rutas (Routes.kt) y mapa de navegación (AppNavHost.kt)
@@ -123,7 +129,7 @@ app/src/main/java/com/ulpgc/EmailGame/
     ├── arcade/                  → Catálogo "Modo Arcade" (elegir minijuego)
     ├── friends/                 → Pestaña "Amigos" (ranking) y panel "Gestionar amigos"
     ├── settings/                → Pestaña "Ajustes" y sus ventanas (sonidos, idioma...)
-    └── minigames/               → Contrato MiniGame, registro y un paquete por minijuego (emailgame/, trivia/)
+    └── minigames/               → Contrato MiniGame, registro y un paquete por minijuego (emailgame/, trivia/, minesweeper/, snake/)
 ```
 
 ### Responsabilidad de cada capa

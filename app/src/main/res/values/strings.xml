@@ -185,7 +185,11 @@
     <string name="game_email_title" translatable="false">EmailG@me</string>
     <string name="game_email_description">Come up with an email that follows every rule.</string>
     <string name="game_trivia_title" translatable="false">Trivial</string>
+    <string name="game_minesweeper_title">Minesweeper</string>
+    <string name="game_snake_title" translatable="false">Snake</string>
     <string name="game_trivia_description">How much do you know about email?</string>
+    <string name="game_minesweeper_description">Clear the board without stepping on a mine.</string>
+    <string name="game_snake_description">Eat, grow and avoid crashing into yourself.</string>
 
     <!-- Juego: crea tu email -->
     <string name="email_game_title">Set up your email</string>
@@ -255,6 +259,7 @@
     <string name="trivia_finished">Finished!</string>
     <string name="trivia_result">You got %1$d out of %2$d right</string>
     <string name="trivia_back_to_menu">Back to menu</string>
+    <string name="game_play_again">Play again</string>
     <string name="trivia_seconds">%1$d s</string>
     <string name="trivia_next">Next</string>
     <string name="trivia_see_results">See results</string>
@@ -262,6 +267,16 @@
     <string name="trivia_correct">Correct! +%1$d points</string>
     <string name="trivia_wrong">Wrong answer</string>
     <string name="trivia_points_label">points</string>
+    <string name="minesweeper_flag_mode">Flag</string>
+    <string name="minesweeper_hint">Tap to uncover a square. Long-press (or use Flag mode) to mark a mine.</string>
+    <string name="minesweeper_won">You cleared the field!</string>
+    <string name="minesweeper_lost">Boom! You hit a mine</string>
+    <string name="snake_hint">Swipe on the board or use the arrows to start.</string>
+    <string name="snake_game_over">Game over!</string>
+    <string name="snake_up">Up</string>
+    <string name="snake_down">Down</string>
+    <string name="snake_left">Left</string>
+    <string name="snake_right">Right</string>
     <string name="trivia_q1">Which symbol separates the username from the domain in an email address?</string>
     <string name="trivia_q1_a" translatable="false">#</string>
     <string name="trivia_q1_b" translatable="false">\@</string>

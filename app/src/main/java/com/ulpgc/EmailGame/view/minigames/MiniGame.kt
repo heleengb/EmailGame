@@ -51,7 +51,10 @@ interface MiniGame {
      *
      * @param onFinish llámalo cuando el jugador termine, pasando su puntuación.
      *                 La app se encarga de lo demás (volver al menú, guardar puntos...).
+     * @param onPlayAgain para el botón "Jugar otra vez": guarda la puntuación de la partida que
+     *                 acaba de terminar SIN salir del juego (el minijuego empieza otra partida él solo).
+     *                 Si el minijuego no tiene ese botón, no hace falta usarlo.
      */
     @Composable
-    fun Content(onFinish: (score: Int) -> Unit)
+    fun Content(onFinish: (score: Int) -> Unit, onPlayAgain: (score: Int) -> Unit)
 }

@@ -48,7 +48,7 @@ object EmailGame : MiniGame {
     }
 
     @Composable
-    override fun Content(onFinish: (score: Int) -> Unit) {
+    override fun Content(onFinish: (score: Int) -> Unit, onPlayAgain: (score: Int) -> Unit) {
         EmailGameScreen(onFinish = onFinish)
     }
 }

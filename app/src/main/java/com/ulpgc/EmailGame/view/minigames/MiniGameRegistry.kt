@@ -1,6 +1,8 @@
 package com.ulpgc.EmailGame.view.minigames
 
 import com.ulpgc.EmailGame.view.minigames.emailgame.EmailGame
+import com.ulpgc.EmailGame.view.minigames.minesweeper.MinesweeperGame
+import com.ulpgc.EmailGame.view.minigames.snake.SnakeMiniGame
 import com.ulpgc.EmailGame.view.minigames.trivia.TriviaGame
 
 /**
@@ -13,4 +15,6 @@ import com.ulpgc.EmailGame.view.minigames.trivia.TriviaGame
 val allMiniGames: List<MiniGame> = listOf(
     EmailGame,
     TriviaGame,
+    MinesweeperGame,
+    SnakeMiniGame,
 )

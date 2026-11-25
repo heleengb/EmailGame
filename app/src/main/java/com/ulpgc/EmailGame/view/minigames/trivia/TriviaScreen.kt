@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -69,7 +70,11 @@ fun TriviaScreen(
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
     ) {
-        if (state.isFinished) {
+        if (state.isLoading) {
+            // Descargando las preguntas (como mucho unos segundos)
+            Spacer(Modifier.height(120.dp))
+            CircularProgressIndicator(color = Lavender, modifier = Modifier.align(Alignment.CenterHorizontally))
+        } else if (state.isFinished) {
             Results(state, onBackToMenu = { onFinish(state.score) })
         } else {
             QuestionView(state, onAnswer = viewModel::onAnswer, onNext = viewModel::onNext)

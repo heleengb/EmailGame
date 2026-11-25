@@ -202,6 +202,23 @@ Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Es
 - En `firestore-seed/` hay documentos de ejemplo para copiar en la consola (cada objeto del JSON es un documento; los campos `_comentario` no hace falta copiarlos).
 - Para subirlos de golpe (sustituyendo lo que haya): guarda la clave de la cuenta de servicio como `firestore-seed/serviceAccount.json` y ejecuta `npm install` y `node upload.mjs riddles songLyrics` dentro de `firestore-seed/` (sin argumentos sube todas: `riddles`, `songLyrics`, `countryPhotos`, `chessPuzzles` y `series`).
 
+### Preguntas del Trivial
+
+Las preguntas están en **Firestore**, en la colección `triviaQuestions`, para poder cambiarlas desde *Firebase Console* sin sacar una versión nueva de la app. Cada documento es una pregunta:
+
+```
+triviaQuestions/{id} → questionEs, questionEn,
+                       optionsEs: ["...", "...", "...", "..."],
+                       optionsEn: ["...", "...", "...", "..."],   (opcional: si falta, se usan las de español)
+                       correct: 2,                                  (la respuesta correcta, empezando en 1)
+                       active: true                                 (opcional: false = oculta sin borrarla)
+```
+
+- Al empezar una partida, la app descarga las preguntas y elige 10 al azar. Las que estén mal escritas (sin respuesta correcta, con respuestas vacías...) se saltan.
+- Si no hay Internet (o tarda más de 5 segundos), se usan las de `model/trivia/TriviaQuestionBank.kt`, que van dentro de la app como **copia de respaldo**.
+- Las respuestas se muestran en el orden en que están (no se barajan), así que "Todas las anteriores" puede ir la última.
+- **Para subirlas de golpe:** `firestore-seed/triviaQuestions.json` tiene las del banco local. Desde `firestore-seed/`: `npm install` y `node upload.mjs triviaQuestions` (necesita `serviceAccount.json`, ver `upload.mjs`). **Ojo:** sustituye todas las preguntas que haya en la colección.
+
 ### Retos de EmailG@me
 
 Están en `model/emailgame/EmailRules.kt`, ordenados de más fácil a más difícil (`ALL_RULES`). Los que necesitan datos de fuera los descarga `model/repository/ChallengeRepository.kt`:

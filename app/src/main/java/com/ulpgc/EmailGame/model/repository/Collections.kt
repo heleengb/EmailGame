@@ -11,3 +11,4 @@ internal const val RIDDLES = "riddles"
 internal const val CHESS_PUZZLES = "chessPuzzles"
 internal const val SONG_LYRICS = "songLyrics"
 internal const val SERIES = "series"
+internal const val TRIVIA_QUESTIONS = "triviaQuestions" // preguntas del Trivial (editables desde la consola)

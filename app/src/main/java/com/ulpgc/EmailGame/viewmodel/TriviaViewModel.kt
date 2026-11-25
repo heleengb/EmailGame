@@ -1,10 +1,13 @@
 package com.ulpgc.EmailGame.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ulpgc.EmailGame.model.trivia.Question
 import com.ulpgc.EmailGame.model.trivia.TRIVIA_QUESTIONS
+import com.ulpgc.EmailGame.model.repository.TriviaQuestionRepository
 import com.ulpgc.EmailGame.model.trivia.TriviaRules
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,9 +15,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Lo que la pantalla de trivia necesita pintar. */
 data class TriviaUiState(
+    /** true mientras se descargan las preguntas al empezar. */
+    val isLoading: Boolean = true,
     /** Las preguntas de esta partida (elegidas al azar). */
     val questions: List<Question> = emptyList(),
     val questionIndex: Int = 0,
@@ -39,17 +45,45 @@ data class TriviaUiState(
     val isLastQuestion: Boolean get() = questionIndex == questions.lastIndex
 }
 
-class TriviaViewModel : ViewModel() {
+class TriviaViewModel(
+    private val questionRepository: TriviaQuestionRepository = TriviaQuestionRepository(),
+) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(
-        TriviaUiState(questions = TriviaRules.pickQuestions(TRIVIA_QUESTIONS))
-    )
+    private val _uiState = MutableStateFlow(TriviaUiState())
     val uiState: StateFlow<TriviaUiState> = _uiState.asStateFlow()
 
     private var timerJob: Job? = null
 
     init {
-        startTimer()
+        viewModelScope.launch {
+            val bank = loadQuestions()
+            _uiState.update { it.copy(isLoading = false, questions = TriviaRules.pickQuestions(bank)) }
+            startTimer() // el tiempo empieza cuando ya se ve la primera pregunta
+        }
+    }
+
+    /**
+     * Las preguntas de Firestore (se pueden cambiar desde la consola sin actualizar la app).
+     * Si no hay Internet, tarda demasiado o la colección está vacía, se usan las de
+     * TriviaQuestionBank.kt, que van dentro de la app como copia de respaldo.
+     */
+    private suspend fun loadQuestions(): List<Question> {
+        val fromCloud = withTimeoutOrNull(LOAD_TIMEOUT_MS) {
+            try {
+                questionRepository.getQuestions()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("EmailGame", "No se pudieron descargar las preguntas del Trivial", e)
+                null
+            }
+        }
+        if (!fromCloud.isNullOrEmpty()) {
+            Log.d("EmailGame", "Trivial: ${fromCloud.size} preguntas descargadas de Firestore")
+            return fromCloud
+        }
+        Log.d("EmailGame", "Trivial: usando las ${TRIVIA_QUESTIONS.size} preguntas de respaldo")
+        return TRIVIA_QUESTIONS
     }
 
     /** El jugador ha pulsado la opción [optionIndex]. Solo cuenta la primera respuesta. */
@@ -98,3 +132,6 @@ class TriviaViewModel : ViewModel() {
         }
     }
 }
+
+/** Máximo de espera para descargar las preguntas antes de usar las de respaldo. */
+private const val LOAD_TIMEOUT_MS = 5_000L

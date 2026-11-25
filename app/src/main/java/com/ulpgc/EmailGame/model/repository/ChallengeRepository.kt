@@ -123,8 +123,6 @@ class ChallengeRepository(
             .takeIf { it.isNotEmpty() }
     }.orNullLogging("las series")
 
-    private fun com.google.firebase.firestore.DocumentSnapshot.stringList(field: String): List<String> =
-        (get(field) as? List<*>)?.filterIsInstance<String>().orEmpty()
 
     // ---------- Páginas web ----------
 

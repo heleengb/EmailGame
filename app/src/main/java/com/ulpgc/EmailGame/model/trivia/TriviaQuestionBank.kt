@@ -1,7 +1,14 @@
 package com.ulpgc.EmailGame.model.trivia
 
 /*
- * BANCO DE PREGUNTAS DEL TRIVIAL
+ * BANCO DE PREGUNTAS DEL TRIVIAL — COPIA DE RESPALDO
+ *
+ * Las preguntas de verdad están en Firestore (colección "triviaQuestions") y se editan desde
+ * Firebase Console, sin sacar versión nueva de la app. Estas de aquí solo se usan si no se pueden
+ * descargar (sin Internet, la colección está vacía...). No hace falta que estén sincronizadas,
+ * pero conviene actualizarlas de vez en cuando.
+ *
+ * Para subir ESTAS preguntas a Firestore: firestore-seed/triviaQuestions.json (ver README).
  *
  * En cada partida se eligen 10 al azar (TriviaRules.QUESTIONS_PER_GAME).
  * Las respuestas se muestran en el orden en que están escritas aquí (no se barajan),

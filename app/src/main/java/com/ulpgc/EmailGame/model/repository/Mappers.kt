@@ -61,3 +61,7 @@ internal fun DocumentSnapshot.toGameStats(): GameStats = GameStats(
     monthKey = getString(MONTH_KEY),
     monthBest = (getLong(MONTH_BEST) ?: 0L).toInt(),
 )
+
+/** Lee un campo que es una lista de textos (vacía si no existe o no es una lista). */
+internal fun DocumentSnapshot.stringList(field: String): List<String> =
+    (get(field) as? List<*>)?.filterIsInstance<String>().orEmpty()

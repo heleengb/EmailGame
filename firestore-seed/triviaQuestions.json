@@ -1,0 +1,578 @@
+[
+  {
+    "questionEs": "¿Cuál es la mejor asignatura de GII en la ULPGC?",
+    "questionEn": "What is the best subject in the Computer Engineering degree (GII) at ULPGC?",
+    "optionsEs": [
+      "FC",
+      "PAMN",
+      "IS1",
+      "PP"
+    ],
+    "optionsEn": [
+      "FC",
+      "PAMN",
+      "IS1",
+      "PP"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Quién escribió el siguiente verso poético: \"Si está en sus día' del mes, el bigote me lo deja como el pelo de Ed Sheeran\"?",
+    "questionEn": "Who wrote the following poetic verse: \"Si está en sus día' del mes, el bigote me lo deja como el pelo de Ed Sheeran\"?",
+    "optionsEs": [
+      "Wolfgang Amadeus Mozart",
+      "Miguel de Cervantes Saavedra",
+      "Aristóteles de Estagira",
+      "Bryant Myers"
+    ],
+    "optionsEn": [
+      "Wolfgang Amadeus Mozart",
+      "Miguel de Cervantes Saavedra",
+      "Aristotle of Stagira",
+      "Bryant Myers"
+    ],
+    "correct": 4,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de estos juegos fue nominado a los GOTY?",
+    "questionEn": "Which of these games was nominated for GOTY?",
+    "optionsEs": [
+      "GTA6",
+      "Doki Doki Literature Club",
+      "Love with Furry",
+      "Monopoly"
+    ],
+    "optionsEn": [
+      "GTA6",
+      "Doki Doki Literature Club",
+      "Love with Furry",
+      "Monopoly"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿A qué hora, en Canarias, abre la Bolsa de Londres?",
+    "questionEn": "At what time, Canary Islands time, does the London Stock Exchange open?",
+    "optionsEs": [
+      "8:30",
+      "8:00",
+      "17:34",
+      "12:69"
+    ],
+    "optionsEn": [
+      "8:30",
+      "8:00",
+      "17:34",
+      "12:69"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué virgen es venerada el día de la caminata a Teror, en Canarias?",
+    "questionEn": "Which Virgin is venerated on the day of the pilgrimage walk to Teror, in the Canary Islands?",
+    "optionsEs": [
+      "Virgen de la Candelaria",
+      "Virgen del Rosario",
+      "La Santa Muerte",
+      "Virgen del Pino"
+    ],
+    "optionsEn": [
+      "Our Lady of Candelaria",
+      "Our Lady of the Rosary",
+      "Santa Muerte",
+      "Our Lady of the Pine"
+    ],
+    "correct": 4,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué bebida suele contener entre un 45 % y un 89,9 % de alcohol y hierbas alucinógenas?",
+    "questionEn": "Which drink usually contains between 45% and 89.9% alcohol and hallucinogenic herbs?",
+    "optionsEs": [
+      "Absenta",
+      "Ron cola",
+      "Cerveza",
+      "H2O"
+    ],
+    "optionsEn": [
+      "Absinthe",
+      "Rum and Coke",
+      "Beer",
+      "H2O"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuándo se celebraron los primeros Juegos Olímpicos de la era moderna?",
+    "questionEn": "When were the first Olympic Games of the modern era held?",
+    "optionsEs": [
+      "1916",
+      "1896",
+      "1897",
+      "1492"
+    ],
+    "optionsEn": [
+      "1916",
+      "1896",
+      "1897",
+      "1492"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿En qué lenguaje ha sido programada esta app?",
+    "questionEn": "Which language was this app programmed in?",
+    "optionsEs": [
+      "En Kotlin",
+      "En Swift",
+      "En C++",
+      "En pitón 🐍"
+    ],
+    "optionsEn": [
+      "In Kotlin",
+      "In Swift",
+      "In C++",
+      "In python 🐍"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de las siguientes marcas es sueca?",
+    "questionEn": "Which of the following brands is Swedish?",
+    "optionsEs": [
+      "Clipper de fresa",
+      "Ron Arucas",
+      "IKEA",
+      "Samsung"
+    ],
+    "optionsEn": [
+      "Strawberry Clipper",
+      "Arucas Rum",
+      "IKEA",
+      "Samsung"
+    ],
+    "correct": 3,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de las siguientes comidas es tradicional de Suecia?",
+    "questionEn": "Which of the following foods is traditional in Sweden?",
+    "optionsEs": [
+      "Surströmming",
+      "Papas arrugadas con mojo picón",
+      "Fries and chips",
+      "Zakuski con vodka"
+    ],
+    "optionsEn": [
+      "Surströmming",
+      "Papas arrugadas (wrinkly potatoes) with mojo picón",
+      "Fries and chips",
+      "Zakuski with vodka"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál es el país más poblado del mundo?",
+    "questionEn": "What is the most populous country in the world?",
+    "optionsEs": [
+      "China",
+      "India",
+      "España",
+      "EE. UU."
+    ],
+    "optionsEn": [
+      "China",
+      "India",
+      "Spain",
+      "USA"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál es el país más pequeño del mundo?",
+    "questionEn": "What is the smallest country in the world?",
+    "optionsEs": [
+      "Gibraltar",
+      "Vaticano",
+      "San Marino",
+      "Islas Seychelles"
+    ],
+    "optionsEn": [
+      "Gibraltar",
+      "Vatican City",
+      "San Marino",
+      "Seychelles"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de los siguientes nombres representa a un esqueleto en Clash Royale (un juego peor que este)?",
+    "questionEn": "Which of the following names belongs to a skeleton in Clash Royale (a worse game than this one)?",
+    "optionsEs": [
+      "Dora la Exploradora",
+      "Larry",
+      "Pedro Sánchez",
+      "Jesús de Nazaret"
+    ],
+    "optionsEn": [
+      "Dora the Explorer",
+      "Larry",
+      "Pedro Sánchez",
+      "Jesus of Nazareth"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de los siguientes países tiene el dominio \".tv\"?",
+    "questionEn": "Which of the following countries has the \".tv\" domain?",
+    "optionsEs": [
+      "Trinidad y Tovago",
+      "Trivago",
+      "Trevisonda",
+      "Tuvalu"
+    ],
+    "optionsEn": [
+      "Trinidad and Tovago",
+      "Trivago",
+      "Trevisonda",
+      "Tuvalu"
+    ],
+    "correct": 4,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de los siguientes juegos tiene un 10/10 en las encuestas realizadas a sus usuarios?",
+    "questionEn": "Which of the following games has a 10/10 rating in its user surveys?",
+    "optionsEs": [
+      "Nexo",
+      "GTA6",
+      "Love with Furry",
+      "Rock Simulator"
+    ],
+    "optionsEn": [
+      "Nexo",
+      "GTA6",
+      "Love with Furry",
+      "Rock Simulator"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál es un término despectivo para referirse a un venezolano?",
+    "questionEn": "What is a derogatory term for a Venezuelan?",
+    "optionsEs": [
+      "Veneco",
+      "Guachín",
+      "Mi arma",
+      "Wey"
+    ],
+    "optionsEn": [
+      "Veneco",
+      "Guachín",
+      "Mi arma",
+      "Wey"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿A cuál de las siguientes entrevistas decidió Abascal no ir 48 h antes?",
+    "questionEn": "Which of the following interviews did Abascal decide not to attend, 48 hours beforehand?",
+    "optionsEs": [
+      "The Wild Project",
+      "De Will Fran (el de los animales)",
+      "La Resistencia",
+      "El Hormiguero (no le invitaron)"
+    ],
+    "optionsEn": [
+      "The Wild Project",
+      "De Will Fran (the animals guy)",
+      "La Resistencia",
+      "El Hormiguero (he wasn't invited)"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de los siguientes papeles juega Benjamín Netanyahu en Israel?",
+    "questionEn": "Which of the following roles does Benjamin Netanyahu play in Israel?",
+    "optionsEs": [
+      "Ministro de los derechos humanos",
+      "Primer ministro",
+      "Director del consulado palestino",
+      "Presidente"
+    ],
+    "optionsEn": [
+      "Minister of Human Rights",
+      "Prime Minister",
+      "Director of the Palestinian consulate",
+      "President"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué célebre dictador político dijo la siguiente frase: \"Me visitan las mariposas, debe ser que me reconocen como un mariposón\"?",
+    "questionEn": "Which famous political dictator said the following: \"Me visitan las mariposas, debe ser que me reconocen como un mariposón\"?",
+    "optionsEs": [
+      "El Caudillo Francisco Franco",
+      "Platón",
+      "Nicolás Maduro",
+      "Ada Colau"
+    ],
+    "optionsEn": [
+      "\"El Caudillo\" Francisco Franco",
+      "Plato",
+      "Nicolás Maduro",
+      "Ada Colau"
+    ],
+    "correct": 3,
+    "active": true
+  },
+  {
+    "questionEs": "¿Quién dijo la célebre frase: \"Anotop At, perdón, Anotopat\"?",
+    "questionEn": "Who said the famous phrase: \"Anotop At, perdón, Anotopat\"?",
+    "optionsEs": [
+      "Es el saludo tradicional en Gambia",
+      "Alberto Núñez Feijóo",
+      "León XIV (Robert Francis Prevost)",
+      "Todas las anteriores son correctas"
+    ],
+    "optionsEn": [
+      "It's the traditional greeting in Gambia",
+      "Alberto Núñez Feijóo",
+      "Leo XIV (Robert Francis Prevost)",
+      "All of the above are correct"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué célebre personaje político dijo \"Yo no conozco de casi nada a Koldo García\", pero tenía más de 10 tuits felicitándolo?",
+    "questionEn": "Which famous politician said \"Yo no conozco de casi nada a Koldo García\", but had more than 10 tweets congratulating him?",
+    "optionsEs": [
+      "Thomas Edison",
+      "Abraham Lincoln",
+      "Pedro Sánchez Pérez-Castejón",
+      "Winston Churchill"
+    ],
+    "optionsEn": [
+      "Thomas Edison",
+      "Abraham Lincoln",
+      "Pedro Sánchez Pérez-Castejón",
+      "Winston Churchill"
+    ],
+    "correct": 3,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de las siguientes frases dijo el famoso político Nicolás Maduro?",
+    "questionEn": "Which of the following phrases did the famous politician Nicolás Maduro say?",
+    "optionsEs": [
+      "\"Vamos a repartir gratuitamente 35 millones de libros y libras para los escolares\"",
+      "\"Sería un autosuicidio colectivo de la economía del país\"",
+      "\"Meternos allí, multiplicarnos, así como Cristo multiplicó los penes…\"",
+      "Todas las anteriores son correctas"
+    ],
+    "optionsEn": [
+      "\"Vamos a repartir gratuitamente 35 millones de libros y libras para los escolares\"",
+      "\"Sería un autosuicidio colectivo de la economía del país\"",
+      "\"Meternos allí, multiplicarnos, así como Cristo multiplicó los penes…\"",
+      "All of the above are correct"
+    ],
+    "correct": 4,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué personaje político sugirió \"una inyección de desinfectante\" para tratar la covid?",
+    "questionEn": "Which politician suggested \"an injection of disinfectant\" to treat COVID?",
+    "optionsEs": [
+      "Donald John Trump",
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "Todas las anteriores son correctas"
+    ],
+    "optionsEn": [
+      "Donald John Trump",
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "All of the above are correct"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál es tu videojuego favorito?",
+    "questionEn": "What is your favourite video game?",
+    "optionsEs": [
+      "El teto",
+      "La galleta",
+      "GTA6",
+      "Nexo"
+    ],
+    "optionsEn": [
+      "El teto",
+      "La galleta",
+      "GTA6",
+      "Nexo"
+    ],
+    "correct": 4,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué app tienes abierta ahora mismo en el móvil?",
+    "questionEn": "Which app do you have open on your phone right now?",
+    "optionsEs": [
+      "GTA6 (no está ni para móvil, qué basura de juego)",
+      "Pokémon GO",
+      "Nexo",
+      "IntelliJ (no es un juego)"
+    ],
+    "optionsEn": [
+      "GTA6 (it's not even on mobile, what a garbage game)",
+      "Pokémon GO",
+      "Nexo",
+      "IntelliJ (it's not a game)"
+    ],
+    "correct": 3,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de las siguientes respuestas huele similar a la vainilla?",
+    "questionEn": "Which of the following smells similar to vanilla?",
+    "optionsEs": [
+      "El ano de un castor",
+      "Un brownie con mucha vainilla",
+      "Las semillas de la vainilla",
+      "Todas las anteriores son correctas"
+    ],
+    "optionsEn": [
+      "A beaver's anus",
+      "A brownie with lots of vanilla",
+      "Vanilla seeds",
+      "All of the above are correct"
+    ],
+    "correct": 4,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cómo se le llama al olor de la tierra mojada en la mañana?",
+    "questionEn": "What is the smell of wet earth in the morning called?",
+    "optionsEs": [
+      "Barro",
+      "Petricor",
+      "Rocío",
+      "Todas las anteriores son correctas"
+    ],
+    "optionsEn": [
+      "Mud",
+      "Petrichor",
+      "Dew",
+      "All of the above are correct"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál de las siguientes acciones ha realizado el presidente Pedro Sánchez en España?",
+    "questionEn": "Which of the following has President Pedro Sánchez done in Spain?",
+    "optionsEs": [
+      "Aumentar el PIB per cápita",
+      "Mejorar la seguridad ferroviaria",
+      "Apuntarse a clases de baile",
+      "Todas las anteriores son falsas"
+    ],
+    "optionsEn": [
+      "Increase GDP per capita",
+      "Improve railway safety",
+      "Sign up for dance classes",
+      "All of the above are false"
+    ],
+    "correct": 4,
+    "active": true
+  },
+  {
+    "questionEs": "¿Cuál es la mejor profesora de toda la ULPGC?",
+    "questionEn": "Who is the best teacher in the whole ULPGC?",
+    "optionsEs": [
+      "María Dolores Afonso Suárez",
+      "Domingo Juan Benítez Díaz",
+      "Juana de Arco",
+      "Frida Kahlo"
+    ],
+    "optionsEn": [
+      "María Dolores Afonso Suárez",
+      "Domingo Juan Benítez Díaz",
+      "Joan of Arc",
+      "Frida Kahlo"
+    ],
+    "correct": 1,
+    "active": true
+  },
+  {
+    "questionEs": "Completa la siguiente frase de la célebre política Isabel Natividad Díaz Ayuso: \"La próxima ley que intentarán ustedes saltarse es la de...\"",
+    "questionEn": "Complete the following sentence by the famous politician Isabel Natividad Díaz Ayuso: \"La próxima ley que intentarán ustedes saltarse es la de...\"",
+    "optionsEs": [
+      "los daños y perjuicios de la gente",
+      "la gravedad",
+      "los sindicatos que oprimen el género femenino",
+      "Ninguna de las anteriores"
+    ],
+    "optionsEn": [
+      "los daños y perjuicios de la gente",
+      "la gravedad",
+      "los sindicatos que oprimen el género femenino",
+      "None of the above"
+    ],
+    "correct": 2,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué ilustre político español destinó fondos públicos a financiar y probar burdeles por el país?",
+    "questionEn": "Which illustrious Spanish politician used public funds to finance and try out brothels around the country?",
+    "optionsEs": [
+      "Irene Montero",
+      "Ada Colau",
+      "José Luis Ábalos Meco",
+      "Justin Bieber"
+    ],
+    "optionsEn": [
+      "Irene Montero",
+      "Ada Colau",
+      "José Luis Ábalos Meco",
+      "Justin Bieber"
+    ],
+    "correct": 3,
+    "active": true
+  },
+  {
+    "questionEs": "¿Qué ilustre cantante/poeta escribió el verso: \"No me digas si te vas a venir, quiero que sea sorpresa\"?",
+    "questionEn": "Which illustrious singer/poet wrote the verse: \"No me digas si te vas a venir, quiero que sea sorpresa\"?",
+    "optionsEs": [
+      "Irene Montero",
+      "Juan Gabriel Rufián Romero",
+      "Mecano",
+      "De la Rose"
+    ],
+    "optionsEn": [
+      "Irene Montero",
+      "Juan Gabriel Rufián Romero",
+      "Mecano",
+      "De la Rose"
+    ],
+    "correct": 4,
+    "active": true
+  }
+]

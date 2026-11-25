@@ -13,6 +13,38 @@ data class Question(
     val correctIndex: Int,
 )
 
+/**
+ * Crea una pregunta a partir de los datos de Firestore (colección triviaQuestions), o null si
+ * están mal escritos: así una pregunta con errores se salta en vez de romper el juego.
+ *
+ * - Si falta el texto en un idioma, se usa el del otro (también en las respuestas).
+ * - [correctNumber] es la respuesta correcta empezando en 1 (1 = la primera).
+ * - Hacen falta entre 2 y 6 respuestas, ninguna vacía.
+ */
+fun questionFromCloud(
+    questionEs: String?,
+    questionEn: String?,
+    optionsEs: List<String>,
+    optionsEn: List<String>,
+    correctNumber: Int?,
+): Question? {
+    val es = questionEs?.trim().orEmpty()
+    val en = questionEn?.trim().orEmpty()
+    if (es.isEmpty() && en.isEmpty()) return null
+
+    // Las respuestas en inglés son opcionales: si no están (o no son las mismas), se usan las de español
+    val optEs = optionsEs.map { it.trim() }
+    val optEn = optionsEn.map { it.trim() }.takeIf { it.size == optEs.size } ?: optEs
+    if (optEs.size !in 2..6 || optEs.any { it.isEmpty() } || optEn.any { it.isEmpty() }) return null
+    if (correctNumber == null || correctNumber !in 1..optEs.size) return null
+
+    return Question(
+        text = LocalizedText(es = es.ifEmpty { en }, en = en.ifEmpty { es }),
+        options = optEs.zip(optEn) { e, n -> LocalizedText(es = e, en = n) },
+        correctIndex = correctNumber - 1,
+    )
+}
+
 // --- Funciones para escribir el banco de preguntas (TriviaQuestionBank.kt) de forma cómoda ---
 
 /** Una respuesta posible. Si en inglés es igual (un nombre, un número...), basta con [es]. */

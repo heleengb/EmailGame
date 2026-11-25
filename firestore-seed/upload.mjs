@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs";
 import { initializeApp, cert } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 
-const ALL = ["riddles", "songLyrics", "countryPhotos", "chessPuzzles", "series"];
+const ALL = ["riddles", "songLyrics", "countryPhotos", "chessPuzzles", "series", "triviaQuestions"];
 const collections = process.argv.length > 2 ? process.argv.slice(2) : ALL;
 
 const here = (file) => new URL(file, import.meta.url);

@@ -71,5 +71,10 @@ service cloud.firestore {
     match /series/{id} {
       allow read: if signedIn();
     }
+
+    // --- Preguntas del Trivial (se editan desde la consola; la app solo las lee) ---
+    match /triviaQuestions/{id} {
+      allow read: if signedIn();
+    }
   }
 }

@@ -1,5 +1,7 @@
 package com.ulpgc.EmailGame.model.emailgame
 
+import androidx.annotation.StringRes
+import com.ulpgc.EmailGame.R
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -124,13 +126,60 @@ fun weekdayNames(date: LocalDate): List<String> {
     return listOf(WEEKDAYS_ES[index], WEEKDAYS_EN[index])
 }
 
-// --- Pokémon de tipo Normal y Hada (sacado de PokéAPI) ---
+// --- Pokémon con dos tipos ---
 
-val NORMAL_FAIRY_POKEMON = listOf("Jigglypuff", "Wigglytuff", "Igglybuff", "Azurill", "Mega Audino")
+/** Tipos Pokémon. El nombre traducido está en strings.xml. */
+enum class PokemonType(@StringRes val nameRes: Int) {
+    NORMAL(R.string.pokemon_type_normal),
+    FIRE(R.string.pokemon_type_fire),
+    WATER(R.string.pokemon_type_water),
+    GRASS(R.string.pokemon_type_grass),
+    ELECTRIC(R.string.pokemon_type_electric),
+    ICE(R.string.pokemon_type_ice),
+    GROUND(R.string.pokemon_type_ground),
+    FLYING(R.string.pokemon_type_flying),
+    POISON(R.string.pokemon_type_poison),
+    BUG(R.string.pokemon_type_bug),
+    ROCK(R.string.pokemon_type_rock),
+    GHOST(R.string.pokemon_type_ghost),
+    PSYCHIC(R.string.pokemon_type_psychic),
+    DRAGON(R.string.pokemon_type_dragon),
+    DARK(R.string.pokemon_type_dark),
+    STEEL(R.string.pokemon_type_steel),
+    FAIRY(R.string.pokemon_type_fairy),
+}
 
-// --- Series y su nota en IMDb (aproximada; actualízala si cambia mucho) ---
+/** Una combinación de dos tipos y los Pokémon que la tienen (vale cualquiera de ellos). */
+data class PokemonTypePair(val first: PokemonType, val second: PokemonType, val pokemon: List<String>)
 
-val SERIES_IMDB_RATINGS: Map<String, Double> = mapOf(
+/** Combinaciones que pueden salir en el reto del Pokémon (cada partida coge una al azar). */
+val POKEMON_TYPE_PAIRS: List<PokemonTypePair> = listOf(
+    PokemonTypePair(PokemonType.NORMAL, PokemonType.FAIRY, listOf("Jigglypuff", "Wigglytuff", "Igglybuff", "Azurill", "Mega Audino")),
+    PokemonTypePair(PokemonType.FIRE, PokemonType.FLYING, listOf("Charizard", "Moltres", "Ho-Oh", "Fletchinder", "Talonflame")),
+    PokemonTypePair(PokemonType.WATER, PokemonType.GROUND, listOf("Wooper", "Quagsire", "Marshtomp", "Swampert", "Barboach", "Whiscash", "Gastrodon", "Palpitoad", "Seismitoad")),
+    PokemonTypePair(PokemonType.GRASS, PokemonType.POISON, listOf("Bulbasaur", "Ivysaur", "Venusaur", "Oddish", "Gloom", "Vileplume", "Bellsprout", "Weepinbell", "Victreebel", "Roselia", "Roserade", "Budew", "Foongus", "Amoonguss")),
+    PokemonTypePair(PokemonType.BUG, PokemonType.FLYING, listOf("Butterfree", "Scyther", "Ledyba", "Ledian", "Yanma", "Beautifly", "Ninjask", "Mothim", "Vivillon")),
+    PokemonTypePair(PokemonType.GHOST, PokemonType.POISON, listOf("Gastly", "Haunter", "Gengar")),
+    PokemonTypePair(PokemonType.ROCK, PokemonType.GROUND, listOf("Geodude", "Graveler", "Golem", "Onix", "Rhyhorn", "Rhydon", "Rhyperior", "Larvitar")),
+    PokemonTypePair(PokemonType.WATER, PokemonType.FLYING, listOf("Gyarados", "Wingull", "Pelipper", "Mantine", "Mantyke", "Ducklett", "Swanna")),
+    PokemonTypePair(PokemonType.ELECTRIC, PokemonType.STEEL, listOf("Magnemite", "Magneton", "Magnezone", "Togedemaru")),
+    PokemonTypePair(PokemonType.PSYCHIC, PokemonType.FAIRY, listOf("Mr. Mime", "Mime Jr.", "Ralts", "Kirlia", "Gardevoir", "Tapu Lele", "Hatterene")),
+    PokemonTypePair(PokemonType.DRAGON, PokemonType.GROUND, listOf("Gible", "Gabite", "Garchomp", "Vibrava", "Flygon", "Zygarde")),
+    PokemonTypePair(PokemonType.ICE, PokemonType.FLYING, listOf("Articuno", "Delibird")),
+    PokemonTypePair(PokemonType.DARK, PokemonType.FLYING, listOf("Murkrow", "Honchkrow", "Vullaby", "Mandibuzz", "Yveltal")),
+    PokemonTypePair(PokemonType.STEEL, PokemonType.PSYCHIC, listOf("Bronzor", "Bronzong", "Beldum", "Metang", "Metagross", "Jirachi")),
+    PokemonTypePair(PokemonType.WATER, PokemonType.ICE, listOf("Lapras", "Dewgong", "Cloyster", "Spheal", "Sealeo", "Walrein")),
+    PokemonTypePair(PokemonType.BUG, PokemonType.STEEL, listOf("Scizor", "Forretress", "Escavalier", "Durant")),
+)
+
+// --- Series y su nota en IMDb ---
+
+/**
+ * Lista de reserva: las series de verdad se leen de Firestore (colección "series"), donde se
+ * pueden cambiar las notas sin sacar otra versión de la app. Esta solo se usa si Firestore falla
+ * o la colección está vacía.
+ */
+val DEFAULT_SERIES_IMDB_RATINGS: Map<String, Double> = mapOf(
     // Por encima de 9.0
     "Breaking Bad" to 9.5,
     "Planet Earth II" to 9.4,
@@ -217,9 +266,9 @@ fun isLeapYear(year: Long): Boolean = year > 0 && (year % 4 == 0L && (year % 100
 
 /** Palabras que pueden salir en el reto del morse. */
 val MORSE_WORDS = listOf(
-    "sigma", "mewing", "sixseven", "abascal", "rufian", "tralalero tralala",
-    "bombardiro crocodilo", "brainroot", "roblox", "keroro",
-    "Tung Tung Tung Tung Tung Tung Tung Tung Tung Sahur",
+    "pelete", "magua", "fisco", "fleje", "guagua", "papas arrugadas",
+    "baifo", "tolete", "enyescarse", "trancazo", "pan comido", "jilorio", "chacho",
+    "naife", "pella de gofio", "que emboste", "estoy enralado", "cotufas", "chicharrero", "conejero"
 )
 
 private val MORSE_CODE: Map<Char, String> = mapOf(
@@ -232,7 +281,6 @@ private val MORSE_CODE: Map<Char, String> = mapOf(
     '5' to ".....", '6' to "-....", '7' to "--...", '8' to "---..", '9' to "----.",
 )
 
-/** "sigma" → "... .. --. -- .-" (letras separadas por espacio y palabras por " / "). */
 fun toMorse(phrase: String): String =
     phrase.lowercase().trim().split(Regex("\\s+")).joinToString(" / ") { word ->
         word.mapNotNull { MORSE_CODE[it] }.joinToString(" ")
@@ -257,7 +305,7 @@ fun containsMorse(text: String, phrase: String): Boolean {
 // --- Alfabeto griego ---
 
 /** La 12ª letra del alfabeto griego (mu): minúscula, mayúscula y el "µ" (micro) de muchos teclados. */
-val GREEK_MU = listOf('μ', 'Μ', 'µ')
+val GREEK_MU = listOf('μ', 'µ')
 
 // --- Ajedrez ---
 

@@ -72,12 +72,6 @@ object RuleWeekday : Rule {
     override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(weekdayNames(ctx.today))
 }
 
-object RulePolitics : Rule {
-    override val id = 5
-    override val descriptionRes = R.string.rule_politics
-    override fun isValid(text: String, ctx: RuleContext) = text.contains("rajoy", ignoreCase = true)
-}
-
 object RuleMoonPhase : Rule {
     override val id = 9
     override val descriptionRes = R.string.rule_moon
@@ -96,10 +90,13 @@ object RuleDigitSum : Rule {
     }
 }
 
+/** Cada partida pide una combinación de tipos distinta (sale al azar de [POKEMON_TYPE_PAIRS]). */
 object RulePokemon : Rule {
     override val id = 11
     override val descriptionRes = R.string.rule_pokemon
-    override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(NORMAL_FAIRY_POKEMON)
+    override fun descriptionArgs(ctx: RuleContext) =
+        listOf(StringArg(ctx.pokemonTypes.first.nameRes), StringArg(ctx.pokemonTypes.second.nameRes))
+    override fun isValid(text: String, ctx: RuleContext) = text.containsAnyNormalized(ctx.pokemonTypes.pokemon)
 }
 
 object RuleLeapYear : Rule {
@@ -187,8 +184,11 @@ object RuleSeries : Rule {
     override val id = 20
     override val descriptionRes = R.string.rule_series
     override fun descriptionArgs(ctx: RuleContext) = listOf(MIN_RATING.toString())
+    override fun availability(ctx: RuleContext) = ctx.seriesRatings.availability
     override fun isValid(text: String, ctx: RuleContext) =
-        text.containsAnyNormalized(SERIES_IMDB_RATINGS.filterValues { it >= MIN_RATING }.keys)
+        ctx.seriesRatings.valueOrNull()
+            ?.let { ratings -> text.containsAnyNormalized(ratings.filterValues { it >= MIN_RATING }.keys) }
+            ?: false
 }
 
 object RuleMorse : Rule {
@@ -281,7 +281,6 @@ val ALL_RULES: List<Rule> = listOf(
     RuleDomainName,
     // Nivel 2
     RuleWeekday,
-    RulePolitics,
     RuleMoonPhase,
     RuleDigitSum,
     RulePokemon,

@@ -12,3 +12,7 @@ local.properties
 # Solo se comparte el estilo de código, para formatear igual.
 /.idea/*
 !/.idea/codeStyles/
+
+# Script de subida a Firestore: la clave es secreta
+firestore-seed/serviceAccount.json
+firestore-seed/node_modules/

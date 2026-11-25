@@ -103,6 +103,22 @@ class ChallengeRepository(
             .randomOrNull()
     }.orNullLogging("la canción")
 
+    /**
+     * Todas las series con su nota de IMDb: nombre → nota.
+     * Documento: { names: ["The Simpsons", "Los Simpson"], rating: 8.7 }
+     * (en "names" van todos los nombres que valen: original, en español...).
+     * Devuelve null si falla o si la colección está vacía.
+     */
+    suspend fun seriesRatings(): Map<String, Double>? = runCatching {
+        db.collection(SERIES).get().await().documents
+            .flatMap { doc ->
+                val rating = doc.getDouble("rating") ?: return@flatMap emptyList()
+                doc.stringList("names").filter { it.isNotBlank() }.map { it to rating }
+            }
+            .toMap()
+            .takeIf { it.isNotEmpty() }
+    }.orNullLogging("las series")
+
     private fun com.google.firebase.firestore.DocumentSnapshot.stringList(field: String): List<String> =
         (get(field) as? List<*>)?.filterIsInstance<String>().orEmpty()
 

@@ -10,3 +10,4 @@ internal const val COUNTRY_PHOTOS = "countryPhotos" // retos del juego del email
 internal const val RIDDLES = "riddles"
 internal const val CHESS_PUZZLES = "chessPuzzles"
 internal const val SONG_LYRICS = "songLyrics"
+internal const val SERIES = "series"

@@ -1,0 +1,11 @@
+{
+  "name": "emailgame-firestore-seed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "upload": "node upload.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

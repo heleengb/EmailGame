@@ -69,5 +69,8 @@ service cloud.firestore {
     match /songLyrics/{id} {
       allow read: if signedIn();
     }
+    match /series/{id} {
+      allow read: if signedIn();
+    }
   }
 }

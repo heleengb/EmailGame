@@ -27,6 +27,7 @@ object SnakeMiniGame : MiniGame {
     override val descriptionRes = R.string.game_snake_description
     override val categories = setOf(GameCategory.CLASSIC, GameCategory.QUICK)
     override val badgeRes = R.string.badge_classic
+    override val musicRes = R.raw.snake_music // en bucle mientras se juega
 
     /** Una serpiente en forma de "S" persiguiendo una manzana. */
     @Composable

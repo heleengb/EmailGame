@@ -39,6 +39,7 @@ object MinesweeperGame : MiniGame {
     override val descriptionRes = R.string.game_minesweeper_description
     override val categories = setOf(GameCategory.CLASSIC, GameCategory.BRAIN)
     override val badgeRes = R.string.badge_classic
+    override val musicRes = R.raw.minesweeper_music // en bucle mientras se juega
 
     /** Un trozo de tablero de 3×3: números, una bandera y casillas tapadas. */
     @Composable

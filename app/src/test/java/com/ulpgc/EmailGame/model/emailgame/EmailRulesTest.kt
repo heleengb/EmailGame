@@ -28,6 +28,7 @@ class EmailRulesTest {
             )
         ),
         songLyric = Remote.Ready(SongLyric("Bryant Myers", "Canción", "empieza así", "uno dos tres cuatro cinco seis")),
+        seriesRatings = Remote.Ready(mapOf("Breaking Bad" to 9.5, "Arcane" to 9.0, "Friends" to 8.9)),
         morseWord = "sigma",
         wordleWord = Remote.Ready("moral"),
         raeWord = Remote.Ready("cúneo"),
@@ -80,7 +81,7 @@ class EmailRulesTest {
     @Test
     fun letraGriega_esLaMu() {
         assertTrue(RuleGreekLetter.isValid("aμb", ctx))
-        assertTrue(RuleGreekLetter.isValid("Μ", ctx))   // mayúscula griega
+        assertFalse(RuleGreekLetter.isValid("Μ", ctx))  // la mayúscula griega no vale (se confunde con la M)
         assertTrue(RuleGreekLetter.isValid("µ", ctx))   // micro del teclado
         assertFalse(RuleGreekLetter.isValid("mu", ctx))
         assertFalse(RuleGreekLetter.isValid("λ", ctx))  // la 11ª
@@ -205,11 +206,31 @@ class EmailRulesTest {
         assertFalse(RulePrimeLength.isValid("abcd", ctx))
     }
 
+    @Test
+    fun series_usaLasNotasDeFirestore() {
+        assertTrue(RuleSeries.isValid("vi arcane ayer", ctx))
+        assertFalse(RuleSeries.isValid("friends", ctx)) // 8.9 < 9
+        // Si la nota sube en Firestore, pasa a valer sin cambiar la app
+        val subida = ctx.copy(seriesRatings = Remote.Ready(mapOf("Friends" to 9.1)))
+        assertTrue(RuleSeries.isValid("friends", subida))
+        assertEquals(Availability.LOADING, RuleSeries.availability(ctx.copy(seriesRatings = Remote.Loading)))
+    }
+
+    @Test
+    fun pokemon_dependeDeLosTiposDeLaPartida() {
+        val fuegoVolador = ctx.copy(pokemonTypes = POKEMON_TYPE_PAIRS.first { it.first == PokemonType.FIRE })
+        assertTrue(RulePokemon.isValid("xxCharizardxx", fuegoVolador))
+        assertFalse(RulePokemon.isValid("Azurill", fuegoVolador))
+        // Todas las combinaciones son distintas y tienen algún Pokémon
+        assertEquals(POKEMON_TYPE_PAIRS.size, POKEMON_TYPE_PAIRS.map { setOf(it.first, it.second) }.toSet().size)
+        assertTrue(POKEMON_TYPE_PAIRS.all { it.pokemon.isNotEmpty() && it.first != it.second })
+    }
+
     /** Comprueba que el juego se puede ganar: hay un email que cumple TODAS las reglas a la vez. */
     @Test
     fun existeUnEmailQueCumpleTodasLasReglas() {
         var email = listOf(
-            "guau", "domingo", "rajoy", moonPhaseEmoji(ctx.today),
+            "guau", "domingo", moonPhaseEmoji(ctx.today),
             "2024x92",            // año bisiesto · dígitos: 2+0+2+4+9+2 + el 7 de Qxf7 = 26 (2 × 13)
             "azurill", "abcdef",  // Pokémon y captcha
             "sombra", "cuneo", "brunomars", "espana", "blindinglights", "arcane", "moral",

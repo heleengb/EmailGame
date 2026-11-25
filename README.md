@@ -179,7 +179,8 @@ leaderboards/{gameId}/players/{uid} → bestScore, dayKey, dayBest,
 countryPhotos/{id}               → imageUrl, answers: ["españa", "spain"], is360 (opcional) (reto: adivina el país)
 riddles/{id}                     → questionEs, questionEn, answers: ["sombra", "shadow"] (reto: acertijo)
 chessPuzzles/{id}                → fen (o imageUrl), side: "white"|"black", answers: ["Qxf7#", "Dxf7#"] (reto: ajedrez)
-songLyrics/{id}                  → artist, song, prompt, answer (mín. 6 palabras)  (reto: continúa la canción)
+songLyrics/{id}                  → artist, song, prompt, answer (mín. 5 palabras)  (reto: continúa la canción)
+series/{id}                      → names: ["The Simpsons", "Los Simpson"], rating: 8.7 (reto: serie con nota ≥ 9 en IMDb)
 ```
 
 Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Ese archivo es la copia oficial: al cambiarlo, hay que pegarlo también en *Firebase Console → Firestore Database → Reglas* y pulsar *Publicar*.
@@ -188,11 +189,12 @@ Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Es
 
 **Amigos:** se añaden por ID de jugador y con solicitud. Enviar crea `friendRequests/{yo}_{él}`; al aceptar se escriben los dos `friends` a la vez y se borra la solicitud (`model/repository/FriendRepository.kt`). Las reglas impiden añadirse como amigo sin una solicitud previa.
 
-`countryPhotos`, `riddles`, `chessPuzzles` y `songLyrics` los usa EmailG@me: cada partida coge un documento al azar. En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios; **en el ajedrez sí importan las mayúsculas**, porque `Bc4` es un alfil y `bc4` un peón). Las reglas de seguridad de Firestore deben permitir **leer** estas colecciones a cualquier usuario con sesión iniciada.
+`countryPhotos`, `riddles`, `chessPuzzles` y `songLyrics` los usa EmailG@me: cada partida coge un documento al azar. `series` se lee entero: para cambiar una nota de IMDb basta con editar su documento (si la colección falla o está vacía, se usa la lista de reserva de `ChallengeData.kt`). En `answers` van todas las respuestas válidas (da igual mayúsculas, tildes o espacios; **en el ajedrez sí importan las mayúsculas**, porque `Bc4` es un alfil y `bc4` un peón). Las reglas de seguridad de Firestore deben permitir **leer** estas colecciones a cualquier usuario con sesión iniciada.
 
 - **Fotos 360º:** pon `is360: true` (tipo *boolean*) en el documento. La foto tiene que ser equirectangular (el doble de ancha que de alta), que es el formato que dan las cámaras 360 y Google Street View.
 - **Ajedrez:** la posición se escribe en [FEN](https://es.wikipedia.org/wiki/Notaci%C3%B3n_de_Forsyth-Edwards) y la app dibuja el tablero (no hace falta subir fotos). Si prefieres una foto, deja `fen` vacío y pon `imageUrl`. Pon las respuestas en inglés (`Q`, `R`, `B`, `N`, `K`) y en español (`D`, `T`, `A`, `C`, `R`).
 - En `firestore-seed/` hay documentos de ejemplo para copiar en la consola (cada objeto del JSON es un documento; los campos `_comentario` no hace falta copiarlos).
+- Para subirlos de golpe (sustituyendo lo que haya): guarda la clave de la cuenta de servicio como `firestore-seed/serviceAccount.json` y ejecuta `npm install` y `node upload.mjs riddles songLyrics` dentro de `firestore-seed/` (sin argumentos sube todas: `riddles`, `songLyrics`, `countryPhotos`, `chessPuzzles` y `series`).
 
 ### Retos de EmailG@me
 
@@ -200,7 +202,7 @@ Están en `model/emailgame/EmailRules.kt`, ordenados de más fácil a más difí
 
 | Reto | De dónde sale el dato |
 |---|---|
-| Foto de un país (normal o 360º), acertijo, ajedrez, continúa la canción | Firestore (`countryPhotos`, `riddles`, `chessPuzzles`, `songLyrics`) |
+| Foto de un país (normal o 360º), acertijo, ajedrez, continúa la canción, series de IMDb | Firestore (`countryPhotos`, `riddles`, `chessPuzzles`, `songLyrics`, `series`) |
 | Palabra del día de Wordle | `wordle.global/es` (campo `todays_word` de la página) |
 | Palabra del día de la RAE | Portada de `dle.rae.es` |
 | Artista con más oyentes / canción más escuchada de Spotify | `kworb.net` (Spotify no tiene API pública sin clave) |

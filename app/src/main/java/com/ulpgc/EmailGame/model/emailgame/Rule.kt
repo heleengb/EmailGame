@@ -21,7 +21,10 @@ interface Rule {
     @get:StringRes
     val descriptionRes: Int
 
-    /** Valores que rellenan los %1$s, %2$d... del texto (p. ej. la duración del vídeo). */
+    /**
+     * Valores que rellenan los %1$s, %2$d... del texto (p. ej. la duración del vídeo).
+     * Si un valor tiene que traducirse (p. ej. el nombre de un tipo Pokémon), usa [StringArg].
+     */
     fun descriptionArgs(ctx: RuleContext): List<Any> = emptyList()
 
     /** Devuelve true si el texto cumple la regla. */
@@ -36,6 +39,9 @@ interface Rule {
     /** Algo extra que pintar en la tarjeta: una foto, un captcha, un acertijo... */
     fun extra(ctx: RuleContext): RuleExtra? = null
 }
+
+/** Un valor de [Rule.descriptionArgs] que es a su vez un texto de strings.xml (la View lo traduce). */
+data class StringArg(@StringRes val id: Int)
 
 enum class Availability { READY, LOADING, UNAVAILABLE }
 

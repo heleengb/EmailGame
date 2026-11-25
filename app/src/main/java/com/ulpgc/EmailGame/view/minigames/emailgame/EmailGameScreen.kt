@@ -21,6 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ulpgc.EmailGame.R
 import com.ulpgc.EmailGame.model.emailgame.RuleExtra
 import com.ulpgc.EmailGame.model.emailgame.RuleGreekLetter
+import com.ulpgc.EmailGame.model.emailgame.StringArg
 import com.ulpgc.EmailGame.view.components.PlaySoundWhenTrue
 import com.ulpgc.EmailGame.view.components.GradientButton
 import com.ulpgc.EmailGame.viewmodel.EmailGameViewModel
@@ -137,8 +138,10 @@ fun RuleCard(
                         tint = contentColor
                     )
                 }
+                // Los StringArg (p. ej. los tipos Pokémon) se traducen antes de meterlos en el texto
+                val args = ruleItem.descriptionArgs.map { if (it is StringArg) stringResource(it.id) else it }
                 Text(
-                    text = stringResource(ruleItem.rule.descriptionRes, *ruleItem.descriptionArgs.toTypedArray()),
+                    text = stringResource(ruleItem.rule.descriptionRes, *args.toTypedArray()),
                     style = MaterialTheme.typography.bodyMedium,
                     color = contentColor
                 )

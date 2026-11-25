@@ -47,7 +47,7 @@ data class ChessPuzzle(
 data class SongLyric(val artist: String, val song: String, val prompt: String, val answer: String)
 
 /** Palabras mínimas que tiene que escribir el jugador para continuar la canción. */
-const val MIN_SONG_WORDS = 6
+const val MIN_SONG_WORDS = 5
 
 /**
  * Lo que las reglas necesitan saber además del texto.
@@ -64,8 +64,12 @@ data class RuleContext(
     val riddle: Remote<Riddle> = Remote.Loading,
     val chessPuzzle: Remote<ChessPuzzle> = Remote.Loading,
     val songLyric: Remote<SongLyric> = Remote.Loading,
+    /** Nombre de cada serie → su nota en IMDb (colección "series" de Firestore). */
+    val seriesRatings: Remote<Map<String, Double>> = Remote.Loading,
     /** Palabra que hay que escribir en morse (sale al azar de [MORSE_WORDS]). */
     val morseWord: String = "",
+    /** Tipos que tiene que tener el Pokémon (salen al azar de [POKEMON_TYPE_PAIRS]). */
+    val pokemonTypes: PokemonTypePair = POKEMON_TYPE_PAIRS.first(),
     val wordleWord: Remote<String> = Remote.Loading,
     val raeWord: Remote<String> = Remote.Loading,
     val spotifyTopArtist: Remote<String> = Remote.Loading,

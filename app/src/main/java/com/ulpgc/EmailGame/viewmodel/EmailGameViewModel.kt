@@ -3,7 +3,9 @@ package com.ulpgc.EmailGame.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ulpgc.EmailGame.model.emailgame.ALL_RULES
+import com.ulpgc.EmailGame.model.emailgame.DEFAULT_SERIES_IMDB_RATINGS
 import com.ulpgc.EmailGame.model.emailgame.MORSE_WORDS
+import com.ulpgc.EmailGame.model.emailgame.POKEMON_TYPE_PAIRS
 import com.ulpgc.EmailGame.model.emailgame.Availability
 import com.ulpgc.EmailGame.model.emailgame.Remote
 import com.ulpgc.EmailGame.model.emailgame.Rule
@@ -49,6 +51,7 @@ class EmailGameViewModel(
         captcha = newCaptcha(),
         videoTargetSeconds = randomVideoSeconds(),
         morseWord = MORSE_WORDS.random(),
+        pokemonTypes = POKEMON_TYPE_PAIRS.random(),
     )
 
     private var unlockedRulesCount = 1
@@ -77,6 +80,8 @@ class EmailGameViewModel(
         load({ repository.randomRiddle() }) { ctx, value -> ctx.copy(riddle = value) }
         load({ repository.randomChessPuzzle() }) { ctx, value -> ctx.copy(chessPuzzle = value) }
         load({ repository.randomSongLyric() }) { ctx, value -> ctx.copy(songLyric = value) }
+        // Si Firestore falla, se usa la lista que viene con la app (así el reto no se salta)
+        load({ repository.seriesRatings() ?: DEFAULT_SERIES_IMDB_RATINGS }) { ctx, value -> ctx.copy(seriesRatings = value) }
         load({ repository.wordleWordOfTheDay() }) { ctx, value -> ctx.copy(wordleWord = value) }
         load({ repository.raeWordOfTheDay() }) { ctx, value -> ctx.copy(raeWord = value) }
         load({ repository.spotifyTopArtist() }) { ctx, value -> ctx.copy(spotifyTopArtist = value) }

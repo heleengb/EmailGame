@@ -112,8 +112,8 @@ Capturas tomadas en un emulador con Android 17. Los datos de los usuarios están
 
 ## Instalar la app (APK)
 
-1. Descarga `Nexo-v1.0.0.apk` desde la [release v1.0.0](https://github.com/heleengb/EmailGame/releases/tag/v1.0.0). Necesitas **Android 8.0 o superior**.
-2. Abre el archivo en el móvil y permite la instalación desde esa fuente cuando Android lo pida. También puedes usar `adb install Nexo-v1.0.0.apk`.
+1. Descarga `Nexo-v1.0.1.apk` desde la [release v1.0.1](https://github.com/heleengb/EmailGame/releases/tag/v1.0.1). Necesitas **Android 8.0 o superior**.
+2. Abre el archivo en el móvil y permite la instalación desde esa fuente cuando Android lo pida. También puedes usar `adb install Nexo-v1.0.1.apk`.
 3. Abre Nexo con conexión a Internet y crea una cuenta.
 
 Si ya tienes otra compilación de Nexo firmada con una clave distinta, desinstálala antes.
@@ -425,7 +425,7 @@ Además se probaron a mano, en un emulador con Android 17, los cuatro juegos, el
 - **Tomás:** arquitectura, Firebase, acceso, pantallas principales, idiomas, amistades, clasificaciones, catálogo, música, integración continua y Trivial.
 - **Helen:** creación del repositorio, reglas y funcionamiento de EmailG@me, datos de los retos, Buscaminas, Snake y reparto diario.
 
-Al ser dos personas y tener cada una su rama, nos coordinamos mediante ramas, sin issues ni pull requests. La versión entregada está identificada con la etiqueta [`v1.0.0`](https://github.com/heleengb/EmailGame/releases/tag/v1.0.0).
+Al ser dos personas y tener cada una su rama, nos coordinamos mediante ramas, sin issues ni pull requests. La versión entregada está identificada con la etiqueta [`v1.0.1`](https://github.com/heleengb/EmailGame/releases/tag/v1.0.1).
 
 ## Uso de IA generativa
 

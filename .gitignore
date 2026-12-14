@@ -16,3 +16,8 @@ local.properties
 # Script de subida a Firestore: la clave es secreta
 firestore-seed/serviceAccount.json
 firestore-seed/node_modules/
+
+# Claves de firma de la app y APK/AAB generados para repartir: NUNCA en GitHub
+*.jks
+*.keystore
+app/release/

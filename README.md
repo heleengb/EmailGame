@@ -7,16 +7,48 @@
 - Cristian Tomás Vega Appelqvist
 - Helen González Báez
 
-## Introducción
+## Índice
+
+- [Introducción y objetivos](#introducción-y-objetivos)
+- [Capturas de pantalla](#capturas-de-pantalla)
+- [Instalar la app (APK)](#instalar-la-app-apk)
+- [Abrir, compilar y ejecutar el proyecto](#abrir-compilar-y-ejecutar-el-proyecto)
+- [Arquitectura](#arquitectura)
+- [Pruebas](#pruebas)
+- [Organización del trabajo](#organización-del-trabajo)
+- [Uso de IA generativa](#uso-de-ia-generativa)
+- [Recursos y licencias](#recursos-y-licencias)
+- [Limitaciones y trabajo pendiente](#limitaciones-y-trabajo-pendiente)
+
+## Introducción y objetivos
 
 **Nexo** es una aplicación móvil para Android, desarrollada en Kotlin, que combina una red social con minijuegos. *Pequeños juegos. Grandes piques.*
 
 El usuario juega a distintos minijuegos y obtiene una puntuación en cada partida. Después compara sus resultados con los de sus amigos en un ranking por día, mes o de siempre.
 
+Trabajo final de **Programación de Aplicaciones Móviles Nativas** (ULPGC, curso 2026/2027).
+
+**Objetivos:**
+
+- Crear un sistema de acertijos progresivos que exija ingenio y conocimientos variados.
+- Ofrecer varios minijuegos dentro de una estructura que permita añadir más.
+- Permitir la competición mediante amistades y clasificaciones.
+- Fomentar la rejugabilidad con retos diarios, récords y rachas.
+- Separar la lógica de la interfaz con una arquitectura clara.
+
+### Funcionalidades
+
+- Registro, inicio y cierre de sesión y recuperación de la contraseña.
+- Cuatro minijuegos, con un catálogo filtrable por categorías.
+- Amigos por ID de jugador: enviar, aceptar, rechazar y cancelar solicitudes, y eliminar amigos.
+- Clasificación global y de amigos para cada juego, por día, mes e histórico.
+- Racha de días seguidos jugando.
+- App en español e inglés, y volumen separado para la música y los efectos.
+
 ### Minijuegos
 
-- **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…). Cada día salen 10 retos al azar, distintos para cada jugador (para que no se copien), repartidos como una baraja para que se repitan lo menos posible (`model/emailgame/DailyChallenges.kt`). Cada reto tiene 100 s desde que aparece y, al conseguirlo, da 1 punto por cada segundo que sobraba. Si se acaba el tiempo hay que cumplirlo igual, pero ese reto da 0 puntos (`model/emailgame/Scoring.kt`).
-- **Trivial**: preguntas sobre el correo electrónico.
+- **EmailG@me**: crear un email que cumpla reglas cada vez más difíciles (adivinar un país, un acertijo, la palabra del día…). Cada día salen 15 retos: 5 fijos, que aparecen siempre los primeros, y 10 al azar, distintos para cada jugador (para que no se copien) y repartidos como una baraja para que se repitan lo menos posible (`model/emailgame/DailyChallenges.kt`). Cada reto tiene 100 s desde que aparece y, al conseguirlo, da 1 punto por cada segundo que sobraba. Si se acaba el tiempo hay que cumplirlo igual, pero ese reto da 0 puntos (`model/emailgame/Scoring.kt`).
+- **Trivial**: 10 preguntas de cultura general y humor, con 100 s para cada una. Cada acierto da 1 punto por segundo que sobraba.
 - **Buscaminas**: tablero de 8×10 con 12 minas. El primer toque nunca es mina. Mantener pulsado (o el modo Bandera) marca una mina. Puntos: 5 por casilla descubierta y, si ganas, 500 más 2 por cada segundo por debajo de 300.
 - **Snake**: se controla deslizando el dedo por el tablero o con las flechas. Cada comida da 10 puntos y la serpiente va cada vez más rápido.
 
@@ -29,6 +61,113 @@ El usuario juega a distintos minijuegos y obtiene una puntuación en cada partid
 - **Ajustes**: nombre de usuario, idioma, sonidos, invitar amigos, feedback, términos y cerrar sesión.
 
 > El proyecto, la carpeta y el paquete de Android se siguen llamando `EmailGame` / `com.ulpgc.EmailGame` porque así se creó (cambiar el paquete obligaría a registrar la app de nuevo en Firebase). El nombre que ve el usuario es **Nexo** (`app_name` en `res/values/strings.xml`).
+
+## Capturas de pantalla
+
+### Acceso y navegación
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/capturas/acceso.png" alt="Pantalla de inicio de sesión" width="200"><br>Inicio de sesión</td>
+    <td align="center" width="25%"><img src="docs/capturas/registro.png" alt="Pantalla de registro" width="200"><br>Registro</td>
+    <td align="center" width="25%"><img src="docs/capturas/jugar.png" alt="Pantalla principal Jugar" width="200"><br>Jugar</td>
+    <td align="center" width="25%"><img src="docs/capturas/modo-arcade.png" alt="Catálogo de minijuegos" width="200"><br>Modo Arcade</td>
+  </tr>
+</table>
+
+### Minijuegos en marcha
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/capturas/emailgame.png" alt="EmailG@me con cinco retos cumplidos y uno pendiente" width="200"><br>EmailG@me</td>
+    <td align="center" width="25%"><img src="docs/capturas/trivia.png" alt="Pregunta del Trivial" width="200"><br>Trivial</td>
+    <td align="center" width="25%"><img src="docs/capturas/buscaminas.png" alt="Tablero del Buscaminas" width="200"><br>Buscaminas</td>
+    <td align="center" width="25%"><img src="docs/capturas/snake.png" alt="Partida de Snake" width="200"><br>Snake</td>
+  </tr>
+</table>
+
+### Resultado, amigos y ajustes
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/capturas/resultado.png" alt="Panel de fin de partida" width="200"><br>Fin de partida</td>
+    <td align="center" width="25%"><img src="docs/capturas/amigos.png" alt="Clasificación de amigos" width="200"><br>Clasificación</td>
+    <td align="center" width="25%"><img src="docs/capturas/ajustes.png" alt="Pantalla de ajustes" width="200"><br>Ajustes</td>
+    <td align="center" width="25%"><img src="docs/capturas/sonidos.png" alt="Panel de volumen" width="200"><br>Sonidos</td>
+  </tr>
+</table>
+
+### Errores y adaptación
+
+<p align="center">
+  <img src="docs/capturas/error-id.png" alt="Aviso al buscar un ID de jugador no válido" width="360"><br>
+  Aviso al buscar un ID con formato incorrecto
+</p>
+<p align="center">
+  <img src="docs/capturas/emailgame-horizontal.png" alt="EmailG@me en horizontal" width="600"><br>
+  Al girar el móvil se conservan el texto y los puntos
+</p>
+
+Capturas tomadas en un emulador con Android 17. Los datos de los usuarios están difuminados.
+
+## Instalar la app (APK)
+
+1. Descarga `Nexo-v1.0.0.apk` desde la [release v1.0.0](https://github.com/heleengb/EmailGame/releases/tag/v1.0.0). Necesitas **Android 8.0 o superior**.
+2. Abre el archivo en el móvil y permite la instalación desde esa fuente cuando Android lo pida. También puedes usar `adb install Nexo-v1.0.0.apk`.
+3. Abre Nexo con conexión a Internet y crea una cuenta.
+
+Si ya tienes otra compilación de Nexo firmada con una clave distinta, desinstálala antes.
+
+## Abrir, compilar y ejecutar el proyecto
+
+### Requisitos
+
+| Herramienta | Versión |
+|---|---|
+| Android Studio | Compatible con Android Gradle Plugin 9.5.1 |
+| Android SDK Platform | 37.1 (*SDK Manager → SDK Platforms*) |
+| JDK | 25 para Gradle (`gradle/gradle-daemon-jvm.properties`; Gradle puede descargarlo) |
+| Gradle | 9.9.2, incluido con `gradlew` |
+| Dispositivo | Móvil o emulador con Android 8.0 (API 26) o superior |
+
+### Con Android Studio
+
+1. Clona el repositorio: `git clone https://github.com/heleengb/EmailGame.git`
+2. *File → Open* y elige la carpeta `EmailGame`.
+3. Espera a que termine la sincronización de Gradle. Si pide el SDK 37.1, instálalo.
+4. Elige un emulador o un móvil con la depuración USB activada y pulsa *Run*.
+
+### Por terminal
+
+Indica dónde está el SDK de Android, con la variable `ANDROID_HOME` o con `sdk.dir=/ruta/al/Android/Sdk` en `local.properties`. En Windows, usa `gradlew.bat` en lugar de `./gradlew`.
+
+```bash
+git clone https://github.com/heleengb/EmailGame.git
+cd EmailGame
+./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew installDebug         # la instala en el móvil o emulador conectado
+./gradlew testDebugUnitTest    # tests unitarios
+```
+
+### Configuración de Firebase
+
+**Para probar la app no hay que configurar nada**: `app/google-services.json` ya está en el repositorio. Contiene los identificadores de cliente del proyecto, no claves de administración; el acceso a los datos lo controlan las reglas de `firestore.rules`.
+
+Para usar **tu propio proyecto** de Firebase:
+
+1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com/) y registra una app Android con el paquete `com.ulpgc.EmailGame`.
+2. Sustituye `app/google-services.json` por el tuyo.
+3. Activa *Authentication → Correo electrónico/contraseña* y crea una base de datos de Cloud Firestore.
+4. Publica las reglas de `firestore.rules`.
+5. Sube los datos iniciales: guarda la clave de la cuenta de servicio como `firestore-seed/serviceAccount.json` y ejecuta:
+
+```bash
+cd firestore-seed
+npm install
+node upload.mjs    # sustituye los documentos que haya en cada colección
+```
+
+`serviceAccount.json`, los almacenes de claves (`*.jks`, `*.keystore`) y `local.properties` están en `.gitignore`: **no deben subirse nunca**.
 
 ## Arquitectura
 
@@ -78,11 +217,11 @@ Todas las versiones están centralizadas en `gradle/libs.versions.toml` (y la de
 
 ### Calidad del código (CI y SonarQube)
 
-En cada *push*, **GitHub Actions** (`.github/workflows/android.yml`, pestaña *Actions* del repositorio) ejecuta los tests unitarios, lint, la compilación *debug* (y *release* en las *pull requests* y en `master`) y el análisis de **SonarQube Cloud**.
+En cada *push*, **GitHub Actions** (`.github/workflows/android.yml`, pestaña *Actions* del repositorio) ejecuta los tests unitarios, lint, la compilación *debug* (y *release* en las *pull requests* y en `master`) y, si está configurada su clave, el análisis de **SonarQube Cloud**.
 
 - **SonarQube Cloud** (sonarcloud.io) muestra bugs probables, *code smells*, problemas de seguridad, código duplicado y cobertura de tests, con notas de la A a la E. La configuración está en `build.gradle.kts` (bloque `sonar { }`).
 - **Cobertura:** la mide **Kover** (`./gradlew koverXmlReportDebug`, informe en `app/build/reports/kover/`).
-- El token de Sonar se guarda como secreto `SONAR_TOKEN` en GitHub (*Settings → Secrets and variables → Actions*). Sin él, el paso de Sonar se salta.
+- El token de Sonar se guarda como secreto `SONAR_TOKEN` en GitHub (*Settings → Secrets and variables → Actions*). Sin él, el paso de Sonar se salta: **es la situación actual**. La revisión se ha hecho con el plugin de Android Studio.
 - En Android Studio, el plugin **SonarQube for IDE** muestra los mismos problemas mientras se escribe (se puede conectar al proyecto de SonarQube Cloud para usar sus mismas reglas).
 
 ### Estructura
@@ -200,7 +339,7 @@ Las **reglas de seguridad** están en `firestore.rules` (raíz del proyecto). Es
 - **Fotos 360º:** pon `is360: true` (tipo *boolean*) en el documento. La foto tiene que ser equirectangular (el doble de ancha que de alta), que es el formato que dan las cámaras 360 y Google Street View.
 - **Ajedrez:** la posición se escribe en [FEN](https://es.wikipedia.org/wiki/Notaci%C3%B3n_de_Forsyth-Edwards) y la app dibuja el tablero (no hace falta subir fotos). Si prefieres una foto, deja `fen` vacío y pon `imageUrl`. Pon las respuestas en inglés (`Q`, `R`, `B`, `N`, `K`) y en español (`D`, `T`, `A`, `C`, `R`).
 - En `firestore-seed/` hay documentos de ejemplo para copiar en la consola (cada objeto del JSON es un documento; los campos `_comentario` no hace falta copiarlos).
-- Para subirlos de golpe (sustituyendo lo que haya): guarda la clave de la cuenta de servicio como `firestore-seed/serviceAccount.json` y ejecuta `npm install` y `node upload.mjs riddles songLyrics` dentro de `firestore-seed/` (sin argumentos sube todas: `riddles`, `songLyrics`, `countryPhotos`, `chessPuzzles` y `series`).
+- Para subirlos de golpe (sustituyendo lo que haya): guarda la clave de la cuenta de servicio como `firestore-seed/serviceAccount.json` y ejecuta `npm install` y `node upload.mjs riddles songLyrics` dentro de `firestore-seed/` (sin argumentos sube todas: `riddles`, `songLyrics`, `countryPhotos`, `chessPuzzles`, `series` y `triviaQuestions`).
 
 ### Preguntas del Trivial
 
@@ -252,9 +391,68 @@ Si un dato no se puede conseguir (sin Internet, colección vacía, la web ha cam
 
 Al terminar, el minijuego llama a `onFinish(score)` y la app guarda la puntuación en Firebase.
 
-### Pendiente
+## Pruebas
 
-- **Reto del día** dinámico (ahora es fijo).
-- Decidir cuántos **puntos** da cada minijuego (ahora son muy pocos para un ranking).
-- Decidir si la app funciona **sin conexión** (ahora, guardar sin Internet se queda cargando).
-- Antes de publicar: email y web reales de **feedback** y **términos** (ahora son de ejemplo) y no exponer los **emails** de los usuarios a los demás.
+Hay **84 tests unitarios** (JUnit) en `app/src/test`:
+
+| Área | Tests | Qué comprueban |
+|---|---|---|
+| EmailG@me | 37 | Reglas, puntos, reparto diario y que existe un email que las cumple todas |
+| Trivial | 15 | Selección, puntos, traducciones y preguntas mal escritas |
+| Buscaminas | 6 | Primer toque, banderas, victoria y derrota |
+| Snake | 6 | Crecimiento, choques y velocidad |
+| Usuario, racha, marcas y sonido | 20 | Cambios de día y mes, ID públicos y volumen |
+
+```bash
+./gradlew testDebugUnitTest     # informe en app/build/reports/tests/
+./gradlew koverLogDebug         # muestra la cobertura
+./gradlew lintDebug             # errores típicos de Android
+```
+
+La cobertura es del 18 % de las líneas. Se concentra en la lógica de los juegos: las pantallas, los ViewModels y los repositorios no tienen tests automatizados.
+
+Además se probaron a mano, en un emulador con Android 17, los cuatro juegos, el giro de pantalla, los errores al buscar amigos, el cambio de idioma, el cierre de sesión y el modo avión.
+
+## Organización del trabajo
+
+| Rama | Uso |
+|---|---|
+| `tomas` | Trabajo de Tomás |
+| `helen` | Trabajo de Helen |
+| `developer` | Integración de ambos |
+| `master` | Versión estable |
+
+- **Tomás:** arquitectura, Firebase, acceso, pantallas principales, idiomas, amistades, clasificaciones, catálogo, música, integración continua y Trivial.
+- **Helen:** creación del repositorio, reglas y funcionamiento de EmailG@me, datos de los retos, Buscaminas, Snake y reparto diario.
+
+Al ser dos personas y tener cada una su rama, nos coordinamos mediante ramas, sin issues ni pull requests. La versión entregada está identificada con la etiqueta [`v1.0.0`](https://github.com/heleengb/EmailGame/releases/tag/v1.0.0).
+
+## Uso de IA generativa
+
+- **Gemini:** prototipos y estilo visual.
+- **Claude Code:** la mayor parte del código, además de tests, depuración y documentación, a partir de nuestras instrucciones.
+
+Los resultados se revisaron en el emulador, con el plugin de SonarQube y con los tests. La memoria del proyecto incluye ejemplos de instrucciones y resultados.
+
+## Recursos y licencias
+
+| Recurso | Origen y licencia |
+|---|---|
+| Fuente Space Grotesk | SIL Open Font License 1.1 (`branding/fonts/SpaceGrotesk-OFL.txt`) |
+| Fotos de países | Enlazadas desde [Wikimedia Commons](https://commons.wikimedia.org), donde figura la licencia de cada una |
+| Música y fragmentos de canciones | De terceros; pueden tener derechos de autor. Solo para uso académico: hay que sustituirlos o licenciarlos antes de distribuir la app |
+| Datos diarios de los retos | wordle.global, RAE, rae-api.com, Merriam-Webster, kworb.net y YouTube |
+| Librerías | Las de la tabla [Versiones](#versiones), cada una con su propia licencia |
+
+El repositorio no incluye una licencia de código abierto para el código propio.
+
+## Limitaciones y trabajo pendiente
+
+- El **reto del día** de la pantalla principal es fijo y todavía no da puntos.
+- **Sin conexión**, las lecturas pueden usar la caché de Firestore, pero guardar una puntuación necesita Internet. Falta decidir el comportamiento definitivo.
+- Al abandonar una partida de **EmailG@me** no se guarda el progreso.
+- El **email** de cada usuario está en su perfil y puede leerlo cualquier usuario con sesión: hay que moverlo a un documento privado.
+- La **puntuación** se calcula en el móvil; para evitar trampas habría que validarla en un servidor.
+- Los datos de contacto de **feedback** y **términos** son de ejemplo.
+- Faltan tests de interfaz, de ViewModels y de las reglas de Firestore, y una prueba completa con TalkBack.
+- El texto del botón *Gestionar amigos* aparece cortado.
